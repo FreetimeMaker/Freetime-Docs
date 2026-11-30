@@ -28,7 +28,7 @@ cd Luma-Store-Android
 ./gradlew assembleDebug
 ```
 
-The inspected app is **4.4.3**, targets SDK 37, compiles against SDK 37 minor API level 2, and supports Android API 24 or later. The wrapper selects Gradle 9.9.3 and daemon criteria request JDK 21. Install the required Android SDK before building. See [Android build dependencies](./android.md#android-client-build-dependencies) for the JitPack repository and declared Freetime Core coordinates.
+The inspected app is **4.4.3**, targets SDK 37, compiles against SDK 37 minor API level 2, and supports Android API 24 or later. The wrapper selects Gradle 9.9.3 and daemon criteria request JDK 21. Install the required Android SDK before building. See [Android build dependencies](./android.md#android-client-build-dependencies) for the current unfiltered JitPack declaration and declared Freetime Core coordinates.
 
 ## Website and Developer Dashboard
 

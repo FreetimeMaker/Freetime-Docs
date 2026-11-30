@@ -7,7 +7,7 @@ The API contract below retains the historical backend pin, not a new backend HEA
 ## Source code
 
 - [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/blob/e7010ad906104bd8e597634c6e0cf7718b88fd5e/src/v2/lumastore/store.js) — backend contract.
-- [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android/tree/4ea4c29121531d7b1e9e1296888d175674c98d2a) — native client and F-Droid adapters.
+- [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android/tree/a9936572f7749dccbd188f2098f5d3510a088256) — native client and F-Droid adapters.
 - [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website/tree/ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4) — web client and developer workflow.
 
 ## Public API

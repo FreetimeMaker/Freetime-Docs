@@ -1,6 +1,6 @@
 # Troubleshooting
 
-These are source-derived checks from local HEAD `909baf6`, reviewed on **2026-11-30**, not observed runtime results. See [Source review](./index.md#md-blog-source-review) for pinned evidence and scope. Start with the failing stage.
+These are source-derived checks from local HEAD `2636b06`, reviewed on **2026-11-30**, not observed runtime results. See [Source review](./index.md#md-blog-source-review) for pinned evidence and scope. Start with the failing stage.
 
 ## Build cannot discover posts
 
@@ -34,11 +34,11 @@ These are source-derived checks from local HEAD `909baf6`, reviewed on **2026-11
 
 **Action:** Verify that `/data/local-posts.json` is deployed and contains the expected local post. A successful API list omits local-only entries; the fallback is not a merge. If a local-only title path fails while live discovery succeeds, try its filename-slug alias. Fix API availability/CORS for live content. `no-cors` makes JSON unreadable and is not a fix. A working homepage does not prove blog requests work. Check the console's `[blog]` and `[blog routes]` errors without sharing sensitive data.
 
-## Unexpected post order or timestamp language
+## Unexpected post order, category order or timestamp language
 
-**Check:** Inspect `publishedAt` in the resolved list and any `Released on <t:...>` token in its Markdown.
+**Check:** Inspect `publishedAt` in the resolved list and any `Released on <t:...>` token in its Markdown. For category/filter titles, inspect the category strings passed in the URL and API/local category data.
 
-**Expected:** Runtime sorting is descending: numeric `publishedAt` means epoch seconds; string values use `Date.parse`. Only a missing/non-number/non-string value permits the Markdown token fallback. Missing or invalid dates sort last; equal dates keep input order. A successful API list is not enriched from local Markdown.
+**Expected:** Runtime sorting is descending: numeric `publishedAt` means epoch seconds; string values use `Date.parse`. Only a missing/non-number/non-string value permits the Markdown token fallback. Missing or invalid dates sort last; equal dates keep input order. Category labels and filter-page titles use case-insensitive, numeric English ordering (`Intl.Collator('en', { sensitivity: 'base', numeric: true })`). A successful API list is not enriched from local Markdown.
 
 **Action:** Correct the source date rather than relying on filename order. Rebuild for local Markdown changes. Timestamp labels intentionally use English (`en`), not the browser's preferred language; absolute times still use the viewer's time zone.
 

@@ -36,7 +36,7 @@ The response includes `source_url`, `provider`, latest release `version` / `titl
 
 ## Android catalog repositories
 
-The [Android repository layer](https://github.com/FreetimeMaker/Luma-Store-Android/blob/4ea4c29121531d7b1e9e1296888d175674c98d2a/app/src/main/java/com/freetime/lumastore/data/AppRepository.kt) enables the Luma Store catalog by default:
+The [Android repository layer](https://github.com/FreetimeMaker/Luma-Store-Android/blob/a9936572f7749dccbd188f2098f5d3510a088256/app/src/main/java/com/freetime/lumastore/data/AppRepository.kt) enables the Luma Store catalog by default:
 
 ```text
 https://api.free-time.me/v2/lumastore/apps?platform=android

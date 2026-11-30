@@ -23,9 +23,11 @@ Static local review on **2026-11-30** (developer-provided review date) at clean 
 
 | Package       | APT (`stable main`) | DNF / YUM                 |
 | ------------- | ------------------- | ------------------------- |
-| `license-gen` | `1.2.0` (`all`)     | `1.2.0-1.fc45` (`noarch`) |
-| XMRiGUI       | `2.1.0` (`amd64`)   | `2.1.0-1.fc45` (`x86_64`) |
+| `license-gen` | `1.3.0` (`all`)     | `1.3.0-1.fc45` (`noarch`) |
+| XMRiGUI       | `2.2.0` (`amd64`)   | `2.2.0-1.fc45` (`x86_64`) |
 
 The F-Droid, YUM and Maven trees, workflows and Linux public signing key files are unchanged from `28a73c7`; RPM versions above retain that review's evidence. Rechecked the local homepage/README endpoints, F-Droid configuration fingerprint, both Linux key files with `gpg --show-keys`, the deployment file selection and the `com.freetime:Core:4.0.2` POM. The endpoints and documented fingerprints remain unchanged. See [F-Droid build metadata and index status](./f-droid.md#build-metadata-and-index-status) for Android details.
 
-The previous 2026-11-27 review recorded matching hosted indexes at that time, not current hosted availability. This recheck used local files and Git history only, without fetching remotes, live requests, downloads, builds, package installation or dependency resolution. It does not verify signatures on repository metadata/packages, artifact integrity or reproducibility, or that production serves this snapshot.
+**Refreshed 2026-11-30** (developer-provided review date) against the clean local `../Repoitories` checkout at HEAD [`91882a1fb3cedef008034bebec61ec6d803c24a5`](https://github.com/FreetimeMaker/Repoitories/tree/91882a1fb3cedef008034bebec61ec6d803c24a5), origin `https://github.com/FreetimeMaker/Repoitories`. The full tracked diff from `2371081a3549bc51f832e2d51561fa65235ee844` changes only formatting/tooling files (`.gitignore`, Prettier configuration, repository homepage whitespace, `lefthook.yml`, `package.json` and `package-lock.json`). The APT, DNF/YUM, F-Droid and Maven package trees and publishing workflows are unchanged, so the indexed versions above retain their earlier checked-in evidence. This was a static local review only: no remote fetch, live request, download, build, package installation or dependency resolution. It does not establish that production serves this snapshot.
+
+The previous 2026-11-27 review recorded matching hosted indexes at that time, not current hosted availability. The 2026-11-30 rechecks used local files and Git history only. They do not verify signatures on repository metadata/packages, artifact integrity or reproducibility, or that production serves this snapshot.

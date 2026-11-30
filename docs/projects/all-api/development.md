@@ -39,7 +39,7 @@ node src/lib/sync-luma-metadata.js
 node src/lib/sync-luma-metadata.js --apply
 ```
 
-These commands run from the backend repository root and require configuration in the process environment; this CLI does not itself load dotenv. Even the default dry run reads the database and fetches GitHub metadata—it is not an offline preview. The default is a dry run over non-archived `store_apps`. `--apply` requires the dedicated `LUMASTORE_SUPABASE_SERVICE_ROLE_KEY`, not the generic project key. Synchronization validates complete metadata and checks snapshots/scalar guards before writes. App and platform writes are not a transaction: a partial failure must be retried. Do not infer atomicity from a successful first write.
+These commands run from the backend repository root. The CLI loads `.env` quietly through `dotenv` (existing process environment variables take precedence), so the required settings may come from either source. Even the default dry run reads the database and fetches GitHub metadata—it is not an offline preview. The default is a dry run over non-archived `store_apps`. `--apply` requires the dedicated `LUMASTORE_SUPABASE_SERVICE_ROLE_KEY`, not the generic project key. Synchronization validates complete metadata and checks snapshots/scalar guards before writes. App and platform writes are not a transaction: a partial failure must be retried. Do not infer atomicity from a successful first write.
 
 `POST /v2/lumastore/metadata/webhook` provides event-driven synchronization. Configure `LUMASTORE_METADATA_WEBHOOK_SECRET` and the dedicated service-role key on the server; see [API Reference](./api-reference.md). It awaits synchronization before replying rather than scheduling work after the response.
 

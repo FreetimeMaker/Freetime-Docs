@@ -4,7 +4,7 @@
 
 ## Build from source
 
-Use Android SDK 37 and an IDE compatible with Android Gradle Plugin 9.5.1. The checkout uses Gradle 9.9.1, Kotlin 2.4.21 and KSP 2.3.14. Its Gradle daemon criteria request JDK 25; app Java source and target compatibility are 17.
+Use Android SDK platform 37.2 (`compileSdk` is `release(37)` with `minorApiLevel = 2`) and an IDE compatible with Android Gradle Plugin 9.5.3. The checkout uses Gradle 9.9.3, Kotlin 2.4.21 and KSP 2.3.14. `targetSdk` remains 37 and `minSdk` is 24. Its Gradle daemon criteria request JDK 25; app Java source and target compatibility are 17.
 
 ```sh
 git clone https://github.com/FreetimeMaker/Dualist.git
@@ -12,7 +12,7 @@ cd Dualist
 ./gradlew :app:assembleDebug
 ```
 
-On Windows use `gradlew.bat :app:assembleDebug`. The build resolves Freetime 3.2.0 modules (`Core`, `Design`, `Browser`, `Donations`, `FreetimeWarn`, `Notifications`) under `com.freetime` from `https://repo.free-time.me/maven/`. If resolution fails, check the configured endpoint and artifact coordinates before changing the pin; other apps can use different versions or repositories.
+On Windows use `gradlew.bat :app:assembleDebug`. The build declares Freetime 4.0.2 modules (`Core`, `Design`, `Browser`, `Donations`, `FreetimeWarn`, `Notifications`) under `com.github.FreetimeMaker.Freetime-Core` from `https://jitpack.io`; the repository content filter is limited to that group, and `https://repo.free-time.me/maven/` is no longer configured in this checkout. A version-scoped rule in `settings.gradle.kts` replaces the published Android variants of all six modules with `<module>-4.0.2-android.aar`. The catalog also moves the Compose BOM to 2026.11.01, Material 3 to 1.5.0, lifecycle artifacts to 2.11.1 and Navigation 3 to 1.2.2. If resolution fails, check the JitPack endpoint, coordinates and metadata rule before changing the pin; other apps use different versions or repositories. These are source declarations, not verified artifact availability or a successful build.
 
 ## Code layout
 
