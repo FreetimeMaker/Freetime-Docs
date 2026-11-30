@@ -24,7 +24,7 @@ Static local review on **2026-11-30** (developer-provided review date) at clean 
 | Package       | APT (`stable main`) | DNF / YUM                 |
 | ------------- | ------------------- | ------------------------- |
 | `license-gen` | `1.3.0` (`all`)     | `1.3.0-1.fc45` (`noarch`) |
-| XMRiGUI       | `2.2.0` (`amd64`)   | `2.2.0-1.fc45` (`x86_64`) |
+| `xmrigui`     | `2.2.0` (`amd64`)   | `2.2.0-1.fc45` (`x86_64`) |
 
 The F-Droid, YUM and Maven trees, workflows and Linux public signing key files are unchanged from `28a73c7`; RPM versions above retain that review's evidence. Rechecked the local homepage/README endpoints, F-Droid configuration fingerprint, both Linux key files with `gpg --show-keys`, the deployment file selection and the `com.freetime:Core:4.0.2` POM. The endpoints and documented fingerprints remain unchanged. See [F-Droid build metadata and index status](./f-droid.md#build-metadata-and-index-status) for Android details.
 
