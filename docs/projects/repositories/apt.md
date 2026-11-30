@@ -8,8 +8,16 @@ E0C7B84FAF8A9BD74ED0D40592F06B1023F0829A
 
 Compare the full fingerprint before trusting a downloaded key. If it differs, stop and check for a key rotation in the upstream repository. Keep signature verification enabled.
 
-## Add the APT source
+## Apps in the APT repository
 
+| App                                                | Package name  | Indexed version | Package architecture | Purpose                                                       |
+| -------------------------------------------------- | ------------- | --------------- | -------------------- | ------------------------------------------------------------- |
+| [License Generator](../license-generator/index.md) | `license-gen` | `1.2.0`         | `all`                | Offline CLI and GUI for generating open-source license files. |
+| XMRiGUI                                            | `XMRiGUI`     | `2.1.0`         | `amd64`              | Graphical wrapper for XMRig.                                  |
+
+Source: the [checked-in `stable/main` package index](https://github.com/FreetimeMaker/Repoitories/blob/83a386adc6cfdf7a689ab7fe1a622e0e65124996/apt/dists/stable/main/binary-amd64/Packages). `all` describes the package, not the architectures supported by this repository source. Live availability and installation were not tested.
+
+## Add the APT source
 
 Check that `dpkg --print-architecture` reports `amd64`. Download and inspect the binary public key:
 

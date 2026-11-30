@@ -21,6 +21,14 @@ npx --no-install docmd dev --port 3000 --no-open
 
 The CLI is installed locally through `@docmd/core` (currently declared as `^0.10.2`), alongside matching `@docmd/plugin-iconify` and `@docmd/plugin-git` ranges. A global installation is not required for these commands. Use the committed lockfile for the exact dependency versions and update it together with `package.json`. There are no `dev`, `build` or test scripts in `package.json`; use the docmd CLI directly.
 
+## Formatting
+
+Lefthook runs Prettier before each commit on all staged files, including Markdown. It stages the formatting fixes automatically. Unsupported file types and `.prettierignore` entries are skipped; unstaged changes are not added to the commit.
+
+If the hook is missing after installing dependencies, run `npx --no-install lefthook install` once in your checkout.
+
+Prettier uses `.prettierrc`; `.prettierignore` excludes generated output, caches, dependencies and the npm lockfile.
+
 ## Build and validation
 
 ```bash
@@ -103,9 +111,9 @@ Navigation is maintained explicitly in each version's `navigation.json`:
 
 ```json
 {
-  "title": "Getting Started",
-  "path": "/getting-started/",
-  "icon": "iconify:lucide:rocket"
+    "title": "Getting Started",
+    "path": "/getting-started/",
+    "icon": "iconify:lucide:rocket"
 }
 ```
 
