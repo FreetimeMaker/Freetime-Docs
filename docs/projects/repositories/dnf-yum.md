@@ -13,7 +13,7 @@ Compare the full fingerprint before trusting a downloaded key. If it differs, st
 | App                                                | Package name  | Indexed version–release | Package architecture | Purpose                                          |
 | -------------------------------------------------- | ------------- | ----------------------- | -------------------- | ------------------------------------------------ |
 | [License Generator](../license-generator/index.md) | `license-gen` | `1.2.0-1.fc45`          | `noarch`             | Offline generator for open-source license files. |
-| XMRiGUI                                            | `xmrigui`     | `2.1.0-1.fc45`          | `x86_64`             | Graphical wrapper for XMRig.                     |
+| [XMRiGUI](../xmrigui/index.md)                     | `xmrigui`     | `2.1.0-1.fc45`          | `x86_64`             | Graphical wrapper for XMRig.                     |
 
 Source: the primary package metadata referenced by the [checked-in `x86_64` repository index](https://github.com/FreetimeMaker/Repoitories/blob/83a386adc6cfdf7a689ab7fe1a622e0e65124996/yum/x86_64/repodata/repomd.xml). The `fc45` suffix identifies the Fedora 45 build; it does not guarantee compatibility with other releases. Live availability and installation were not tested.
 

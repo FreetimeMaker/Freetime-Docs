@@ -13,7 +13,7 @@ Compare the full fingerprint before trusting a downloaded key. If it differs, st
 | App                                                | Package name  | Indexed version | Package architecture | Purpose                                                       |
 | -------------------------------------------------- | ------------- | --------------- | -------------------- | ------------------------------------------------------------- |
 | [License Generator](../license-generator/index.md) | `license-gen` | `1.2.0`         | `all`                | Offline CLI and GUI for generating open-source license files. |
-| XMRiGUI                                            | `XMRiGUI`     | `2.1.0`         | `amd64`              | Graphical wrapper for XMRig.                                  |
+| [XMRiGUI](../xmrigui/index.md)                     | `XMRiGUI`     | `2.1.0`         | `amd64`              | Graphical wrapper for XMRig.                                  |
 
 Source: the [checked-in `stable/main` package index](https://github.com/FreetimeMaker/Repoitories/blob/83a386adc6cfdf7a689ab7fe1a622e0e65124996/apt/dists/stable/main/binary-amd64/Packages). `all` describes the package, not the architectures supported by this repository source. Live availability and installation were not tested.
 

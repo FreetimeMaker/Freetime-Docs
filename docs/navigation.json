@@ -1,342 +1,378 @@
 [
-  {
-    "title": "Freetime Docs",
-    "path": "/",
-    "icon": "iconify:lucide:book-open"
-  },
-  {
-    "title": "Getting Started",
-    "path": "/getting-started/",
-    "icon": "iconify:lucide:rocket"
-  },
-  {
-    "title": "Projects",
-    "collapsible": true,
-    "children": [
-      {
+    {
+        "title": "Freetime Docs",
+        "path": "/",
+        "icon": "iconify:lucide:book-open"
+    },
+    {
+        "title": "Getting Started",
+        "path": "/getting-started/",
+        "icon": "iconify:lucide:rocket"
+    },
+    {
         "title": "Projects",
-        "path": "/projects/",
+        "collapsible": true,
+        "children": [
+            {
+                "title": "Projects",
+                "path": "/projects/",
+                "icon": "iconify:lucide:folder-open"
+            },
+            {
+                "title": "All API",
+                "children": [
+                    {
+                        "title": "All API",
+                        "path": "/projects/all-api/",
+                        "icon": "iconify:lucide:server"
+                    },
+                    {
+                        "title": "Getting Started",
+                        "path": "/projects/all-api/getting-started/",
+                        "icon": "iconify:lucide:rocket"
+                    },
+                    {
+                        "title": "API Reference",
+                        "path": "/projects/all-api/api-reference/",
+                        "icon": "iconify:lucide:list"
+                    },
+                    {
+                        "title": "Authentication",
+                        "path": "/projects/all-api/authentication/",
+                        "icon": "iconify:lucide:key-round"
+                    },
+                    {
+                        "title": "Development",
+                        "path": "/projects/all-api/development/",
+                        "icon": "iconify:lucide:code"
+                    },
+                    {
+                        "title": "Troubleshooting",
+                        "path": "/projects/all-api/troubleshooting/",
+                        "icon": "iconify:lucide:wrench"
+                    },
+                    {
+                        "title": "Using All API",
+                        "path": "/projects/all-api/using-the-api/",
+                        "icon": "iconify:lucide:plug"
+                    }
+                ],
+                "collapsible": true,
+                "icon": "iconify:lucide:server"
+            },
+            {
+                "title": "Dualist",
+                "collapsible": true,
+                "icon": "iconify:lucide:list-todo",
+                "children": [
+                    {
+                        "title": "Dualist",
+                        "path": "/projects/dualist/",
+                        "icon": "iconify:lucide:list-todo"
+                    },
+                    {
+                        "title": "Getting Started",
+                        "path": "/projects/dualist/getting-started/",
+                        "icon": "iconify:lucide:rocket"
+                    },
+                    {
+                        "title": "Development",
+                        "path": "/projects/dualist/development/",
+                        "icon": "iconify:lucide:code"
+                    }
+                ]
+            },
+            {
+                "title": "Freetime Core",
+                "children": [
+                    {
+                        "title": "Freetime Core",
+                        "path": "/projects/freetime-core/",
+                        "icon": "iconify:lucide:layers"
+                    },
+                    {
+                        "title": "Getting Started",
+                        "path": "/projects/freetime-core/getting-started/",
+                        "icon": "iconify:lucide:rocket"
+                    },
+                    {
+                        "title": "Design & Liquid Glass",
+                        "path": "/projects/freetime-core/design/",
+                        "icon": "iconify:lucide:palette"
+                    },
+                    {
+                        "title": "FreetimeWarn",
+                        "path": "/projects/freetime-core/freetime-warn/",
+                        "icon": "iconify:lucide:triangle-alert"
+                    },
+                    {
+                        "title": "Modules",
+                        "path": "/projects/freetime-core/modules/",
+                        "icon": "iconify:lucide:blocks"
+                    },
+                    {
+                        "title": "Troubleshooting",
+                        "path": "/projects/freetime-core/troubleshooting/",
+                        "icon": "iconify:lucide:wrench"
+                    }
+                ],
+                "collapsible": true,
+                "icon": "iconify:lucide:layers"
+            },
+            {
+                "title": "GeoWeather",
+                "children": [
+                    {
+                        "title": "GeoWeather",
+                        "path": "/projects/geoweather/",
+                        "icon": "iconify:lucide:cloud-sun"
+                    },
+                    {
+                        "title": "Getting Started",
+                        "path": "/projects/geoweather/getting-started/",
+                        "icon": "iconify:lucide:rocket"
+                    },
+                    {
+                        "title": "Architecture",
+                        "path": "/projects/geoweather/architecture/",
+                        "icon": "iconify:lucide:network"
+                    },
+                    {
+                        "title": "Configuration",
+                        "path": "/projects/geoweather/configuration/",
+                        "icon": "iconify:lucide:settings"
+                    },
+                    {
+                        "title": "Features",
+                        "path": "/projects/geoweather/features/",
+                        "icon": "iconify:lucide:sparkles"
+                    },
+                    {
+                        "title": "Installation & Build",
+                        "path": "/projects/geoweather/installation/",
+                        "icon": "iconify:lucide:hammer"
+                    },
+                    {
+                        "title": "Troubleshooting",
+                        "path": "/projects/geoweather/troubleshooting/",
+                        "icon": "iconify:lucide:wrench"
+                    }
+                ],
+                "collapsible": true,
+                "icon": "iconify:lucide:cloud-sun"
+            },
+            {
+                "title": "License Generator",
+                "collapsible": true,
+                "icon": "iconify:lucide:file-check",
+                "children": [
+                    {
+                        "title": "License Generator",
+                        "path": "/projects/license-generator/",
+                        "icon": "iconify:lucide:file-check"
+                    },
+                    {
+                        "title": "Getting Started",
+                        "path": "/projects/license-generator/getting-started/",
+                        "icon": "iconify:lucide:rocket"
+                    },
+                    {
+                        "title": "Development",
+                        "path": "/projects/license-generator/development/",
+                        "icon": "iconify:lucide:code"
+                    },
+                    {
+                        "title": "Troubleshooting",
+                        "path": "/projects/license-generator/troubleshooting/",
+                        "icon": "iconify:lucide:wrench"
+                    }
+                ]
+            },
+            {
+                "title": "Luma Store",
+                "children": [
+                    {
+                        "title": "Luma Store",
+                        "path": "/projects/luma-store/",
+                        "icon": "iconify:lucide:store"
+                    },
+                    {
+                        "title": "Getting Started",
+                        "path": "/projects/luma-store/getting-started/",
+                        "icon": "iconify:lucide:rocket"
+                    },
+                    {
+                        "title": "Android client",
+                        "path": "/projects/luma-store/android/",
+                        "icon": "iconify:lucide:smartphone"
+                    },
+                    {
+                        "title": "App submissions",
+                        "path": "/projects/luma-store/submissions/",
+                        "icon": "iconify:lucide:upload"
+                    },
+                    {
+                        "title": "Building custom Luma Store clients",
+                        "path": "/projects/luma-store/custom-clients/",
+                        "icon": "iconify:lucide:code"
+                    },
+                    {
+                        "title": "Developer Dashboard",
+                        "path": "/projects/luma-store/developer-dashboard/",
+                        "icon": "iconify:lucide:layout-dashboard"
+                    },
+                    {
+                        "title": "Linux Developer Console",
+                        "path": "/projects/luma-store/linux/",
+                        "icon": "iconify:lucide:monitor"
+                    },
+                    {
+                        "title": "Sources",
+                        "path": "/projects/luma-store/sources/",
+                        "icon": "iconify:lucide:database"
+                    },
+                    {
+                        "title": "Troubleshooting",
+                        "path": "/projects/luma-store/troubleshooting/",
+                        "icon": "iconify:lucide:wrench"
+                    }
+                ],
+                "collapsible": true,
+                "icon": "iconify:lucide:store"
+            },
+            {
+                "title": "MD-Blog",
+                "children": [
+                    {
+                        "title": "MD-Blog",
+                        "path": "/projects/md-blog/",
+                        "icon": "iconify:lucide:file-text"
+                    },
+                    {
+                        "title": "Getting Started",
+                        "path": "/projects/md-blog/getting-started/",
+                        "icon": "iconify:lucide:rocket"
+                    },
+                    {
+                        "title": "Architecture",
+                        "path": "/projects/md-blog/architecture/",
+                        "icon": "iconify:lucide:network"
+                    },
+                    {
+                        "title": "Troubleshooting",
+                        "path": "/projects/md-blog/troubleshooting/",
+                        "icon": "iconify:lucide:wrench"
+                    }
+                ],
+                "collapsible": true,
+                "icon": "iconify:lucide:file-text"
+            },
+            {
+                "title": "Multi AI Chat",
+                "children": [
+                    {
+                        "title": "Multi AI Chat",
+                        "path": "/projects/multi-ai-chat/",
+                        "icon": "iconify:lucide:messages-square"
+                    },
+                    {
+                        "title": "Getting Started",
+                        "path": "/projects/multi-ai-chat/getting-started/",
+                        "icon": "iconify:lucide:rocket"
+                    },
+                    {
+                        "title": "Development",
+                        "path": "/projects/multi-ai-chat/development/",
+                        "icon": "iconify:lucide:code"
+                    },
+                    {
+                        "title": "Troubleshooting",
+                        "path": "/projects/multi-ai-chat/troubleshooting/",
+                        "icon": "iconify:lucide:wrench"
+                    }
+                ],
+                "collapsible": true,
+                "icon": "iconify:lucide:messages-square"
+            },
+            {
+                "title": "Repositories",
+                "collapsible": true,
+                "icon": "iconify:lucide:package",
+                "children": [
+                    {
+                        "title": "Repositories",
+                        "path": "/projects/repositories/"
+                    },
+                    { "title": "APT", "path": "/projects/repositories/apt/" },
+                    {
+                        "title": "DNF/YUM",
+                        "path": "/projects/repositories/dnf-yum/"
+                    },
+                    {
+                        "title": "F-Droid",
+                        "path": "/projects/repositories/f-droid/"
+                    },
+                    {
+                        "title": "Maven/Gradle",
+                        "path": "/projects/repositories/maven-gradle/"
+                    }
+                ]
+            },
+            {
+                "title": "SuperSMP Companion",
+                "children": [
+                    {
+                        "title": "SuperSMP Companion",
+                        "path": "/projects/supersmp-companion/",
+                        "icon": "iconify:lucide:gamepad-2"
+                    },
+                    {
+                        "title": "Getting Started",
+                        "path": "/projects/supersmp-companion/getting-started/",
+                        "icon": "iconify:lucide:rocket"
+                    },
+                    {
+                        "title": "Development",
+                        "path": "/projects/supersmp-companion/development/",
+                        "icon": "iconify:lucide:code"
+                    },
+                    {
+                        "title": "Troubleshooting",
+                        "path": "/projects/supersmp-companion/troubleshooting/",
+                        "icon": "iconify:lucide:wrench"
+                    }
+                ],
+                "collapsible": true,
+                "icon": "iconify:lucide:gamepad-2"
+            },
+            {
+                "title": "XMRiGUI",
+                "collapsible": true,
+                "icon": "iconify:lucide:cpu",
+                "children": [
+                    {
+                        "title": "XMRiGUI",
+                        "path": "/projects/xmrigui/",
+                        "icon": "iconify:lucide:cpu"
+                    },
+                    {
+                        "title": "Getting Started",
+                        "path": "/projects/xmrigui/getting-started/",
+                        "icon": "iconify:lucide:rocket"
+                    },
+                    {
+                        "title": "Development",
+                        "path": "/projects/xmrigui/development/",
+                        "icon": "iconify:lucide:code"
+                    },
+                    {
+                        "title": "Troubleshooting",
+                        "path": "/projects/xmrigui/troubleshooting/",
+                        "icon": "iconify:lucide:wrench"
+                    }
+                ]
+            }
+        ],
         "icon": "iconify:lucide:folder-open"
-      },
-      {
-        "title": "All API",
-        "children": [
-          {
-            "title": "All API",
-            "path": "/projects/all-api/",
-            "icon": "iconify:lucide:server"
-          },
-          {
-            "title": "Getting Started",
-            "path": "/projects/all-api/getting-started/",
-            "icon": "iconify:lucide:rocket"
-          },
-          {
-            "title": "API Reference",
-            "path": "/projects/all-api/api-reference/",
-            "icon": "iconify:lucide:list"
-          },
-          {
-            "title": "Authentication",
-            "path": "/projects/all-api/authentication/",
-            "icon": "iconify:lucide:key-round"
-          },
-          {
-            "title": "Development",
-            "path": "/projects/all-api/development/",
-            "icon": "iconify:lucide:code"
-          },
-          {
-            "title": "Troubleshooting",
-            "path": "/projects/all-api/troubleshooting/",
-            "icon": "iconify:lucide:wrench"
-          },
-          {
-            "title": "Using All API",
-            "path": "/projects/all-api/using-the-api/",
-            "icon": "iconify:lucide:plug"
-          }
-        ],
-        "collapsible": true,
-        "icon": "iconify:lucide:server"
-      },
-      {
-        "title": "Dualist",
-        "collapsible": true,
-        "icon": "iconify:lucide:list-todo",
-        "children": [
-          {
-            "title": "Dualist",
-            "path": "/projects/dualist/",
-            "icon": "iconify:lucide:list-todo"
-          },
-          {
-            "title": "Getting Started",
-            "path": "/projects/dualist/getting-started/",
-            "icon": "iconify:lucide:rocket"
-          },
-          {
-            "title": "Development",
-            "path": "/projects/dualist/development/",
-            "icon": "iconify:lucide:code"
-          }
-        ]
-      },
-      {
-        "title": "Freetime Core",
-        "children": [
-          {
-            "title": "Freetime Core",
-            "path": "/projects/freetime-core/",
-            "icon": "iconify:lucide:layers"
-          },
-          {
-            "title": "Getting Started",
-            "path": "/projects/freetime-core/getting-started/",
-            "icon": "iconify:lucide:rocket"
-          },
-          {
-            "title": "Design & Liquid Glass",
-            "path": "/projects/freetime-core/design/",
-            "icon": "iconify:lucide:palette"
-          },
-          {
-            "title": "FreetimeWarn",
-            "path": "/projects/freetime-core/freetime-warn/",
-            "icon": "iconify:lucide:triangle-alert"
-          },
-          {
-            "title": "Modules",
-            "path": "/projects/freetime-core/modules/",
-            "icon": "iconify:lucide:blocks"
-          },
-          {
-            "title": "Troubleshooting",
-            "path": "/projects/freetime-core/troubleshooting/",
-            "icon": "iconify:lucide:wrench"
-          }
-        ],
-        "collapsible": true,
-        "icon": "iconify:lucide:layers"
-      },
-      {
-        "title": "GeoWeather",
-        "children": [
-          {
-            "title": "GeoWeather",
-            "path": "/projects/geoweather/",
-            "icon": "iconify:lucide:cloud-sun"
-          },
-          {
-            "title": "Getting Started",
-            "path": "/projects/geoweather/getting-started/",
-            "icon": "iconify:lucide:rocket"
-          },
-          {
-            "title": "Architecture",
-            "path": "/projects/geoweather/architecture/",
-            "icon": "iconify:lucide:network"
-          },
-          {
-            "title": "Configuration",
-            "path": "/projects/geoweather/configuration/",
-            "icon": "iconify:lucide:settings"
-          },
-          {
-            "title": "Features",
-            "path": "/projects/geoweather/features/",
-            "icon": "iconify:lucide:sparkles"
-          },
-          {
-            "title": "Installation & Build",
-            "path": "/projects/geoweather/installation/",
-            "icon": "iconify:lucide:hammer"
-          },
-          {
-            "title": "Troubleshooting",
-            "path": "/projects/geoweather/troubleshooting/",
-            "icon": "iconify:lucide:wrench"
-          }
-        ],
-        "collapsible": true,
-        "icon": "iconify:lucide:cloud-sun"
-      },
-      {
-        "title": "License Generator",
-        "collapsible": true,
-        "icon": "iconify:lucide:file-check",
-        "children": [
-          {
-            "title": "License Generator",
-            "path": "/projects/license-generator/",
-            "icon": "iconify:lucide:file-check"
-          },
-          {
-            "title": "Getting Started",
-            "path": "/projects/license-generator/getting-started/",
-            "icon": "iconify:lucide:rocket"
-          },
-          {
-            "title": "Development",
-            "path": "/projects/license-generator/development/",
-            "icon": "iconify:lucide:code"
-          },
-          {
-            "title": "Troubleshooting",
-            "path": "/projects/license-generator/troubleshooting/",
-            "icon": "iconify:lucide:wrench"
-          }
-        ]
-      },
-      {
-        "title": "Luma Store",
-        "children": [
-          {
-            "title": "Luma Store",
-            "path": "/projects/luma-store/",
-            "icon": "iconify:lucide:store"
-          },
-          {
-            "title": "Getting Started",
-            "path": "/projects/luma-store/getting-started/",
-            "icon": "iconify:lucide:rocket"
-          },
-          {
-            "title": "Android client",
-            "path": "/projects/luma-store/android/",
-            "icon": "iconify:lucide:smartphone"
-          },
-          {
-            "title": "App submissions",
-            "path": "/projects/luma-store/submissions/",
-            "icon": "iconify:lucide:upload"
-          },
-          {
-            "title": "Building custom Luma Store clients",
-            "path": "/projects/luma-store/custom-clients/",
-            "icon": "iconify:lucide:code"
-          },
-          {
-            "title": "Developer Dashboard",
-            "path": "/projects/luma-store/developer-dashboard/",
-            "icon": "iconify:lucide:layout-dashboard"
-          },
-          {
-            "title": "Linux Developer Console",
-            "path": "/projects/luma-store/linux/",
-            "icon": "iconify:lucide:monitor"
-          },
-          {
-            "title": "Sources",
-            "path": "/projects/luma-store/sources/",
-            "icon": "iconify:lucide:database"
-          },
-          {
-            "title": "Troubleshooting",
-            "path": "/projects/luma-store/troubleshooting/",
-            "icon": "iconify:lucide:wrench"
-          }
-        ],
-        "collapsible": true,
-        "icon": "iconify:lucide:store"
-      },
-      {
-        "title": "MD-Blog",
-        "children": [
-          {
-            "title": "MD-Blog",
-            "path": "/projects/md-blog/",
-            "icon": "iconify:lucide:file-text"
-          },
-          {
-            "title": "Getting Started",
-            "path": "/projects/md-blog/getting-started/",
-            "icon": "iconify:lucide:rocket"
-          },
-          {
-            "title": "Architecture",
-            "path": "/projects/md-blog/architecture/",
-            "icon": "iconify:lucide:network"
-          },
-          {
-            "title": "Troubleshooting",
-            "path": "/projects/md-blog/troubleshooting/",
-            "icon": "iconify:lucide:wrench"
-          }
-        ],
-        "collapsible": true,
-        "icon": "iconify:lucide:file-text"
-      },
-      {
-        "title": "Multi AI Chat",
-        "children": [
-          {
-            "title": "Multi AI Chat",
-            "path": "/projects/multi-ai-chat/",
-            "icon": "iconify:lucide:messages-square"
-          },
-          {
-            "title": "Getting Started",
-            "path": "/projects/multi-ai-chat/getting-started/",
-            "icon": "iconify:lucide:rocket"
-          },
-          {
-            "title": "Development",
-            "path": "/projects/multi-ai-chat/development/",
-            "icon": "iconify:lucide:code"
-          },
-          {
-            "title": "Troubleshooting",
-            "path": "/projects/multi-ai-chat/troubleshooting/",
-            "icon": "iconify:lucide:wrench"
-          }
-        ],
-        "collapsible": true,
-        "icon": "iconify:lucide:messages-square"
-      },
-      {
-        "title": "Repositories",
-        "collapsible": true,
-        "icon": "iconify:lucide:package",
-        "children": [
-          { "title": "Repositories", "path": "/projects/repositories/" },
-          { "title": "APT", "path": "/projects/repositories/apt/" },
-          { "title": "DNF/YUM", "path": "/projects/repositories/dnf-yum/" },
-          { "title": "F-Droid", "path": "/projects/repositories/f-droid/" },
-          {
-            "title": "Maven/Gradle",
-            "path": "/projects/repositories/maven-gradle/"
-          }
-        ]
-      },
-      {
-        "title": "SuperSMP Companion",
-        "children": [
-          {
-            "title": "SuperSMP Companion",
-            "path": "/projects/supersmp-companion/",
-            "icon": "iconify:lucide:gamepad-2"
-          },
-          {
-            "title": "Getting Started",
-            "path": "/projects/supersmp-companion/getting-started/",
-            "icon": "iconify:lucide:rocket"
-          },
-          {
-            "title": "Development",
-            "path": "/projects/supersmp-companion/development/",
-            "icon": "iconify:lucide:code"
-          },
-          {
-            "title": "Troubleshooting",
-            "path": "/projects/supersmp-companion/troubleshooting/",
-            "icon": "iconify:lucide:wrench"
-          }
-        ],
-        "collapsible": true,
-        "icon": "iconify:lucide:gamepad-2"
-      }
-    ],
-    "icon": "iconify:lucide:folder-open"
-  }
+    }
 ]

@@ -55,7 +55,7 @@ They cover relative units, future and invalid dates, page-mount events, periodic
 ## Repository structure
 
 - `docmd.config.json` — Site metadata, template, theme, CSS, versions and plugin configuration.
-- `docs/` — Current documentation (`v2`), including the homepage, Getting Started, nine project guides and package-repository documentation.
+- `docs/` — Current documentation (`v2`), including the homepage, Getting Started, ten project guides and package-repository documentation.
 - `docs-v1/` — Archived documentation (`v1`), including historical project guides.
 - `docs/navigation.json` and `docs-v1/navigation.json` — Independent sidebar navigation for each version.
 - `assets/images/` — Shared logos and favicons.
@@ -76,6 +76,7 @@ They cover relative units, future and invalid dates, page-mount events, periodic
 - [MD-Blog](docs/projects/md-blog/index.md) — Static Markdown blog with API-backed content and a bundled local fallback.
 - [Multi AI Chat](docs/projects/multi-ai-chat/index.md) — Multi-provider chat plugin for JetBrains IDEs.
 - [SuperSMP Companion](docs/projects/supersmp-companion/index.md) — Unofficial Android companion for SuperSMP.
+- [XMRiGUI](docs/projects/xmrigui/index.md) — Linux desktop frontend for XMRig.
 
 [Repositories](docs/projects/repositories/index.md) documents F-Droid, APT, DNF/YUM and Maven/Gradle setup. Start with the [project directory](docs/projects/index.md) or the [documentation introduction](docs/getting-started/index.md).
 
