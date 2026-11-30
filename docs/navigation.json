@@ -61,6 +61,28 @@
         "icon": "iconify:lucide:server"
       },
       {
+        "title": "Dualist",
+        "collapsible": true,
+        "icon": "iconify:lucide:list-todo",
+        "children": [
+          {
+            "title": "Dualist",
+            "path": "/projects/dualist/",
+            "icon": "iconify:lucide:list-todo"
+          },
+          {
+            "title": "Getting Started",
+            "path": "/projects/dualist/getting-started/",
+            "icon": "iconify:lucide:rocket"
+          },
+          {
+            "title": "Development",
+            "path": "/projects/dualist/development/",
+            "icon": "iconify:lucide:code"
+          }
+        ]
+      },
+      {
         "title": "Freetime Core",
         "children": [
           {

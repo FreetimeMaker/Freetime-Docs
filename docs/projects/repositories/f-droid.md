@@ -8,20 +8,18 @@ Open the [repository homepage](https://repo.free-time.me/) and choose **Add to F
 
 Refresh the index and search for the app. If you have an old repository URL, add and verify the new entry before removing the old one.
 
-## Build metadata and index status
+## Apps in the main repository
 
-Historical review on 2026-11-27 against [repository revision `28a73c7`](https://github.com/FreetimeMaker/Repoitories/tree/28a73c79b4ae9b2d8e383569fbe5f50432f8aefd). Build metadata describes what CI should build; indexes describe what the repository lists. Compared with `5178f9f`, the two recipes were reformatted without changing their current versions or build entries. The checked-in main v1 and v2 indexes changed their repository timestamps, not their package entries. The hosted v1 and v2 index contents matched the pinned copies at review.
+The main F-Droid repository lists four apps and eight versions. Version codes are in parentheses. The anti-feature labels apply to every listed version of the corresponding app; “None listed” means the index declares no anti-features for those versions.
 
-| App                                    | Current metadata (version/code) | Highest in checked-in main v1/v2 indexes | Hosted main v1/v2 at 2026-11-27 review |
-| -------------------------------------- | ------------------------------- | ---------------------------------------- | -------------------------------------- |
-| GeoWeather (`com.freetime.geoweather`) | `4.7.6` / `95`                  | `4.7.6` / `95`                           | `4.7.6` / `95`                         |
-| Luma Store (`com.freetime.lumastore`)  | `4.4.2` / `32`                  | `4.4.2` / `32`                           | `4.4.2` / `32`                         |
+| App                                                  | Package ID                | Listed versions (code)                         | Anti-features                                                                                                                                              |
+| ---------------------------------------------------- | ------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Dualist](../dualist/index.md)                       | `com.freetime.dualist`    | `1.1.8` (`10`), `1.1.7` (`9`)                  | None listed                                                                                                                                                |
+| [GeoWeather](../geoweather/index.md)                 | `com.freetime.geoweather` | `4.7.6` (`95`), `4.7.3` (`92`), `4.7.2` (`91`) | `TetheredNet`: relies on Open-Meteo (`open-meteo.com`).                                                                                                    |
+| [Luma Store](../luma-store/index.md)                 | `com.freetime.lumastore`  | `4.4.2` (`32`), `4.4.1` (`31`)                 | `NonFreeNet`: offers Google sign-in for users and GitHub or GitLab sign-in for developer features. Browsing and installing apps do not require an account. |
+| [SuperSMP Companion](../supersmp-companion/index.md) | `com.freetime.ssmpc`      | `2.0.1` (`23`)                                 | `NonFreeNet`: depends on the SuperSMP server (`supersmp.fun`).                                                                                             |
 
-**Static local recheck 2026-11-30** (developer-provided review date) at clean [`2371081a3549bc51f832e2d51561fa65235ee844`](https://github.com/FreetimeMaker/Repoitories/tree/2371081a3549bc51f832e2d51561fa65235ee844): the entire F-Droid tree and publishing/update workflows are unchanged from `28a73c7`. Rechecked the two recipes' current version declarations, the checked-in v1 index entries and the configured repository URL/fingerprint. The v2 and CI descriptions retain the historical review's evidence, supported by the unchanged files. No hosted indexes, APK downloads, builds or installations were checked in this recheck; the hosted column is historical, not a current availability claim.
-
-The earlier GeoWeather `4.7.4` / `93` and Luma Store `4.4.3` / `33` recipes are no longer in the metadata, and neither version appeared in the indexes checked. APK downloads and installations were not tested. The Pages workflow deploys the main F-Droid index and its files, not the separate archive.
-
-Luma Store's metadata retains the `NonFreeNet` anti-feature for optional Google sign-in and GitHub or GitLab sign-in for developer features. Browsing and installing apps do not require an account.
+The versions and anti-features match the [hosted index v2](https://repo.free-time.me/fdroid/repo/index-v2.json) and the [checked-in index v2](https://github.com/FreetimeMaker/Repoitories/blob/83a386adc6cfdf7a689ab7fe1a622e0e65124996/fdroid/repo/index-v2.json) at revision `83a386a`. The former separate archive has been removed and is not part of this list. APK downloads and installations were not tested.
 
 ## Build CI changes
 
