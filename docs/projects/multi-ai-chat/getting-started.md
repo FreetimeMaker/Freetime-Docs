@@ -1,14 +1,14 @@
 # Getting Started
 
-Source reviewed on **2026-11-25**. See [Source review](./index.md#multi-ai-chat-source-review) for the pinned commit and validation limits.
+Source reviewed directly from the available, clean local checkout at HEAD `e233c077` on **2026-11-30**. See [Source review](./index.md#multi-ai-chat-source-review) for the pinned commit and validation limits.
 
 ## Prerequisites
 
-| Scope           | Prerequisite                                                                                                                                                                                                                                       |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Required        | A compatible JetBrains IDE, an installed plugin archive, network access and an API key/account with access to a model offered by the plugin. Provider billing or quota may be required.                                                            |
-| Optional        | For source builds: Git, the Gradle wrapper and a JDK that can run Gradle 9.9.1 and the IntelliJ Platform build tooling. The build declares Java 17 source/target compatibility and targets IDEA 2026.1; these declarations do not specify the Gradle runtime JDK. |
-| Publishing only | Plugin distribution access and any credentials required by your chosen release process; not needed to install from disk.                                                                                                                           |
+| Scope           | Prerequisite                                                                                                                                                                                                                                                      |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Required        | A compatible JetBrains IDE, an installed plugin archive, network access and an API key/account with access to a model offered by the plugin. Provider billing or quota may be required.                                                                           |
+| Optional        | For source builds: Git, the Gradle wrapper and a JDK that can run Gradle 9.7.1 and the IntelliJ Platform build tooling. The build declares Java 17 source/target compatibility and targets IDEA 2026.1; these declarations do not specify the Gradle runtime JDK. |
+| Publishing only | Plugin distribution access and any credentials required by your chosen release process; not needed to install from disk.                                                                                                                                          |
 
 ## Test one provider response
 
@@ -43,4 +43,4 @@ For a development IDE, run `./gradlew runIde` instead of installing the archive 
 
 ## Credentials and privacy
 
-Keys are currently persisted in `MultiAiChatSettings.xml` as plain strings. Keep that file private. Chat prompts and code selections leave the IDE for the selected provider, and requests may incur charges. Check bundled model IDs against provider availability. When older settings load, saved Gemini IDs starting with `gemini-1.5` or `gemini-2.5` migrate to `gemini-3.6-flash`, including former Pro selections. Select `gemini-3.6-pro` explicitly if desired and supported by your account.
+Keys are currently persisted in `MultiAiChatSettings.xml` as plain strings. Keep that file private. Gemini also places its key in the request URL query string; redact URLs and error bodies before sharing diagnostics. Chat prompts and code selections leave the IDE for the selected provider, and requests may incur charges. Check bundled model IDs against provider availability. When older settings load, saved Gemini IDs starting with `gemini-1.5` or `gemini-2.5` migrate to `gemini-3.6-flash`, including former Pro selections. Select `gemini-3.6-pro` explicitly if desired and supported by your account.

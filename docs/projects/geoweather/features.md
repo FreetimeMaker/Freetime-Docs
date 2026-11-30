@@ -37,4 +37,6 @@ Share a weather card as an image with its data timestamp and source. The share d
 
 JSON backup/restore preserves saved locations, their notification/change-alert settings and the default-location flag. It excludes rebuildable weather caches and is not a full application-preferences backup. Room and bundled SQLite hold structured local data; Multiplatform Settings handles lightweight preferences.
 
+Source check **2026-11-30**: [planner](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/app/src/main/java/com/freetime/geoweather/WeatherDayPlanner.kt), [rain policy](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/app/src/main/java/com/freetime/geoweather/RainAlertPolicy.kt) and [notification configuration](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/app/src/main/java/com/freetime/geoweather/FreetimeNotificationConfiguration.kt). Features are source-derived, not device-tested delivery or availability guarantees; see the [review limits](./index.md#geoweather-source-review).
+
 Next: configure [user settings](./configuration.md#configuration-user-settings), then use [Troubleshooting](./troubleshooting.md) when freshness or delivery differs from expectations.

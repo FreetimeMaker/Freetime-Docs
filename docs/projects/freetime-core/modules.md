@@ -2,14 +2,14 @@
 
 Freetime Core **4.0.2** provides six selectable Android/desktop JVM libraries. Use case-sensitive `com.freetime:<Module>:4.0.2` coordinates only after complete publication is verified; for now prefer the local sample. [Getting Started](./getting-started.md) covers repositories and KMP metadata.
 
-| Module | Android | Desktop JVM |
-| --- | --- | --- |
-| `Core` | SharedPreferences and Android helpers | Java Preferences; no Context helper |
-| `Design` | Shared Compose UI; Material You on API 31+ | Shared UI with regular color schemes |
-| `Browser` | WebView and Context-bound intents | External browser action, not embedded HTML |
-| `Donations` | Clipboard and wallet intents | AWT clipboard/registered URI handlers |
-| `FreetimeWarn` | Shared UI; SharedPreferences | Shared UI; Java Preferences |
-| `Notifications` | WorkManager, DataStore, native channels | In-process polling, atomic JSON, AWT tray |
+| Module          | Android                                    | Desktop JVM                                |
+| --------------- | ------------------------------------------ | ------------------------------------------ |
+| `Core`          | SharedPreferences and Android helpers      | Java Preferences; no Context helper        |
+| `Design`        | Shared Compose UI; Material You on API 31+ | Shared UI with regular color schemes       |
+| `Browser`       | WebView and Context-bound intents          | External browser action, not embedded HTML |
+| `Donations`     | Clipboard and wallet intents               | AWT clipboard/registered URI handlers      |
+| `FreetimeWarn`  | Shared UI; SharedPreferences               | Shared UI; Java Preferences                |
+| `Notifications` | WorkManager, DataStore, native channels    | In-process polling, atomic JSON, AWT tray  |
 
 ## Core
 
@@ -56,7 +56,7 @@ Reusable donation targets and Material 3 Compose UI for links and wallet address
 
 ## FreetimeWarn
 
-Reusable Material 3 warning dialogs with a required non-blank app name, configurable text and a host-controlled Learn more action. Supports `ONCE`, `ONCE_PER_VERSION` and `ALWAYS`; acknowledgements use private SharedPreferences.
+Reusable Material 3 warning dialogs with a required non-blank app name, configurable text and a host-controlled Learn more action. Supports `ONCE`, `ONCE_PER_VERSION` and `ALWAYS`; acknowledgements use private SharedPreferences on Android and Java Preferences on desktop.
 
 See [FreetimeWarn](./freetime-warn.md) for state and dialog examples.
 
@@ -109,7 +109,7 @@ Desktop uses atomic JSON storage and AWT tray delivery, not WorkManager or nativ
 
 Periodic polling defaults to six hours, with a 15-minute minimum, and Android can delay execution. DataStore persists configuration and up to 500 seen IDs per source/category. The first successful check is a silent baseline by default, even for an empty feed; failed fetches do not establish it. Permission/channel-blocked or posting-limit-deferred entries remain pending after that baseline. This bounded history is not a complete archive.
 
-Requests require HTTPS without embedded credentials. Public services receive ordinary network requests and the device's public IP; unauthenticated GitHub rate limits apply. No tracking token is needed. Inspect `failures` instead of interpreting an empty notification tray as proof of no new content. See the pinned [upstream integration guide](https://github.com/FreetimeMaker/Freetime-Core/blob/2bb88da626d82b77bd612f1f3eca857346c30e71/Notifications/README.md) for full configuration and networking limits.
+Requests require HTTPS without embedded credentials. Public services receive ordinary network requests and the device's public IP; unauthenticated GitHub rate limits apply. No tracking token is needed. Inspect `failures` instead of interpreting an empty notification tray as proof of no new content. See the pinned [upstream integration guide](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/Notifications/README.md) for full configuration and networking limits.
 
 ## Sample
 
@@ -118,3 +118,5 @@ Requests require HTTPS without embedded credentials. Public services receive ord
 ## Independence
 
 No module requires a Freetime account or Luma Store installation. Apps can adopt only the modules they need. Notifications needs network access to its configured public sources; its optional developer-message source defaults to the Freetime blog API, not a notification backend.
+
+Source check **2026-11-30**: [module/platform guide](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/README.md). Platform capabilities and examples describe source contracts, not tested runtime behavior or verified downloads; see the [review limits](./index.md#freetime-core-source-review).

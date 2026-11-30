@@ -4,15 +4,15 @@ GeoWeather is an Android app for API 26+. The local source declares version **4.
 
 ## Prerequisites
 
-| Scope           | Requirement                                                             | Purpose                                                                                                 |
-| --------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Required        | Git checkout, Android SDK 37.2 and configured SDK path                    | Build the single `:app` module.                                                                         |
-| Required        | Repository Gradle 9.9.2 wrapper and JDK 21 available to the daemon            | Daemon criteria request 21; Kotlin bytecode targets JVM 11.                                             |
-| Required        | Running API 26+ emulator or USB-debugging device and SDK Platform Tools | Install and launch; `adb devices` should show one authorized target as `device`.                        |
-| Required        | Network access                                                          | Resolve dependencies initially and search/fetch weather from Open-Meteo on first use.                   |
-| Optional        | Android Studio                                                          | Import the checkout and run the app through the IDE.                                                    |
-| Optional        | Notifications and a launcher supporting widgets                         | Explore alerts and widgets after the basic forecast check. Configure each widget's location separately. |
-| Publishing only | Distribution-account access and release-signing setup                   | Not needed for this debug-build walkthrough; no publishing credentials are required here.               |
+| Scope           | Requirement                                                                  | Purpose                                                                                                 |
+| --------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Required        | Git checkout, Android SDK API 37 (minor API level 2) and configured SDK path | Build the single `:app` module.                                                                         |
+| Required        | Repository Gradle 9.9.2 wrapper and JDK 21 available to the daemon           | Daemon criteria request 21; Kotlin bytecode targets JVM 11.                                             |
+| Required        | Running API 26+ emulator or USB-debugging device and SDK Platform Tools      | Install and launch; `adb devices` should show one authorized target as `device`.                        |
+| Required        | Network access                                                               | Resolve dependencies initially and search/fetch weather from Open-Meteo on first use.                   |
+| Optional        | Android Studio                                                               | Import the checkout and run the app through the IDE.                                                    |
+| Optional        | Notifications and a launcher supporting widgets                              | Explore alerts and widgets after the basic forecast check. Configure each widget's location separately. |
+| Publishing only | Distribution-account access and release-signing setup                        | Not needed for this debug-build walkthrough; no publishing credentials are required here.               |
 
 ## Build and save a first location
 
@@ -44,8 +44,10 @@ If search, installation or refresh fails, follow [Troubleshooting](./troubleshoo
 
 Choose units and startup/display preferences in Settings. Saved forecasts remain readable offline, but check their update timestamps. Configure notifications and each widget's location separately when using those features.
 
-The dependency catalog currently pins Freetime Core **4.0.1** under `com.github.FreetimeMaker.Freetime-Core`, resolved through JitPack. Do not substitute library versions as part of this walkthrough. If resolution fails, diagnose repository availability before changing the pin.
+The dependency catalog currently pins Freetime Core **4.0.1** under `com.github.FreetimeMaker.Freetime-Core`, resolved through JitPack. Do not substitute library versions as part of this walkthrough. All six modules (Core, Design, Browser, Donations, FreetimeWarn and Notifications) use that version and group. Keep the version-scoped Android API/runtime AAR correction in `settings.gradle.kts`; it selects `<Module>-4.0.1-android.aar` while retaining module metadata. If resolution fails, diagnose repository availability and the rule before changing the pin. Do not copy Core's separate 4.0.2 Maven setup into this app.
 
 ## Next steps
+
+Source check **2026-11-30**: [Android build](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/app/build.gradle.kts) and [repository/metadata rules](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/settings.gradle.kts). The walkthrough was not executed and JitPack availability was not tested; see the [review limits](./index.md#geoweather-source-review).
 
 Continue with [Installation & Build](./installation.md), [Features](./features.md), [Architecture](./architecture.md), [Configuration](./configuration.md) and [Troubleshooting](./troubleshooting.md).

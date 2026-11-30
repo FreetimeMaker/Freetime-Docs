@@ -44,6 +44,18 @@ sudo apt install ./license-gen_*_all.deb
 sudo dnf install ./license-gen-*.noarch.rpm
 ```
 
+Alternatively, configure the signed [Freetime APT repository](../repositories/apt.md) or [DNF/YUM repository](../repositories/dnf-yum.md), verify its key fingerprint, and refresh package metadata before installing:
+
+```bash
+# Debian or Ubuntu, after APT repository setup
+sudo apt install license-gen
+
+# Fedora, after DNF/YUM repository setup
+sudo dnf install license-gen
+```
+
+The upstream README and the linked APT guide both document manually editing the source file and scope the repository key with `signed-by`. The local repository snapshot lists APT 1.2.0 and RPM 1.2.0-1.fc45; this does not establish live availability or compatibility with every distribution release.
+
 Both package types depend on PyQt6, even if you use only the CLI. The installed commands `license-gen` and `generate-license` invoke the same application:
 
 ```bash

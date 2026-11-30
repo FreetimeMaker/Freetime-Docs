@@ -24,7 +24,6 @@ The CLI is installed locally through `@docmd/core`; a global installation is not
 ## Build and validation
 
 ```bash
-
 npx --no-install docmd validate
 npx --no-install docmd build
 ```
@@ -47,9 +46,7 @@ A successful build is not a browser test, accessibility audit or verification of
 - `docs/navigation.json` and `docs-v1/navigation.json` — Independent sidebar navigation for each version.
 - `assets/images/` — Shared logos and favicons.
 - `assets/css/material3.css` — Shared Material 3 Expressive-inspired presentation.
-
 - `assets/css/custom.css` — Sidebar cursor and collapsible hover overrides.
-
 - `.github/workflows/deploy.yml` — GitHub Pages build and deployment.
 
 The current project guides cover All API, Freetime Core, GeoWeather, License Generator, Luma Store, MD-Blog, Multi AI Chat and SuperSMP Companion.
@@ -76,7 +73,7 @@ Navigation is maintained explicitly in each version's `navigation.json`:
 
 - Keep the **Projects** overview link first inside the **Projects** group.
 - Sort the remaining project groups alphabetically by title.
-- Inside each project group, keep its project overview first and sort the remaining subpages alphabetically by title.
+- Inside each project group, keep its project overview first and Getting Started next where available; sort the remaining subpages alphabetically by title.
 - Preserve version-specific pages rather than copying the current navigation into the archive.
 - Give every navigation entry an appropriate icon.
 
@@ -112,8 +109,9 @@ When recording a review:
 1. Inspect the source repository and check its working-tree status.
 2. Verify the relevant instructions against actual source files and record the full commit ID.
 3. State the review date, scope and any unavailable or unverified components. Claim a clean checkout only if it was clean when inspected.
-4. Distinguish source declarations from published versions, available artifacts, successful builds and live-service behavior.
-5. Update related setup, configuration and troubleshooting pages when the reviewed changes affect them.
+4. Distinguish source declarations from published versions, available artifacts, successful builds and live-service behavior. Record whether a remote fetch was performed; a local HEAD is not proof of the current remote or deployed revision.
+5. Keep unavailable clients and earlier live-service checks explicitly historical. Rechecking a backend does not revalidate its separate frontend, desktop client or deployment.
+6. Update related setup, configuration and troubleshooting pages when the reviewed changes affect them.
 
 Keep internal links and assets valid, and do not use historical screenshots as evidence of the current UI.
 

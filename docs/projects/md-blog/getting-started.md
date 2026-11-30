@@ -1,5 +1,7 @@
 # Getting Started
 
+Source reviewed on **2026-11-30** at local HEAD `909baf6`; see [Source review](./index.md#md-blog-source-review) for pinned evidence and scope.
+
 ## Prerequisites
 
 Use Git, npm and a Node runtime compatible with the dependency lockfile. The Pages workflow selects **Node 26**; the README's Node 24 guidance differs. Installation needs npm registry access. Builds attempt API discovery and can continue with local posts if it fails. A browser needs JavaScript; live content also needs API CORS access.
@@ -19,7 +21,7 @@ There is no watcher. Edit the homepage, stop the process, rerun `npm run dev` an
 
 ## Publish content or change the backend
 
-Publish posts through the external API's content process. For bundled fallback content, add or edit Markdown under `public/blogs/` (nested directories are supported), then rebuild and deploy. The filename stem supplies the legacy slug, the first H1 supplies the title (otherwise the filename stem with hyphens and underscores replaced by spaces), and a `Categories:` line supplies comma-separated categories. Keep filename slugs unique across directories. Bundled posts are not published to the API or appended to a successful API listing. New title paths need a deployment to receive HTTP 200.
+Publish posts through the external API's content process. For bundled fallback content, add or edit Markdown under `public/blogs/` (nested directories are supported), then rebuild and deploy. The filename stem supplies the legacy slug, the first H1 supplies the title (otherwise the filename stem with hyphens and underscores replaced by spaces), and a `Categories:` line supplies comma-separated categories. Keep filename slugs unique across directories (case-insensitively). A `Released on <t:...>` token supplies the local publication time; undated posts sort last. The build validates local routes before attempting API discovery and writes the content to `dist/data/local-posts.json`. Local route shells are generated even when API discovery succeeds. Bundled posts are not published to the API or appended to a successful API listing. New title paths need a deployment to receive HTTP 200.
 
 To change the backend, edit `API` in both `scripts/post-pages.js` and `public/scripts/blog.js`, then rebuild. `ALL_API_URL` is unused. The preview serves static files only and cannot proxy requests or repair API CORS headers. Never put a secret in frontend constants.
 

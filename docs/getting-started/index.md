@@ -10,7 +10,7 @@ See [Repositories](../projects/repositories/index.md) if you need to set up F-Dr
 
 ## Find your way around
 
-Open **Projects** in the sidebar and expand a project group. Its first link opens the project overview, followed by the available guides in alphabetical order. Use the page outline to jump to a section or the search box to find a topic.
+Open **Projects** in the sidebar and expand a project group. Its first link opens the project overview, followed by Getting Started where available and the remaining guides in alphabetical order. Use the page outline to jump to a section or the search box to find a topic.
 
 The Summer theme provides native navigation, search and code-block copy controls. Appearance follows your system by default; use the theme switch to choose light or dark mode. The GitHub link opens the documentation repository. AI integration and whole-page copy widgets are disabled in this site's configuration.
 
@@ -20,7 +20,7 @@ Use the native version selector at the top of the sidebar to choose **v2.x (Late
 
 ## Read the source context
 
-Project overviews include a static **Source review** section with the recorded review date, actual scope, inspected revisions and file links. These manually maintained records are independent of documentation edits and builds. They do not certify every guide, published release, successful build or live deployment.
+Project overviews include a static **Source review** section with the recorded review date, actual scope, inspected revisions and file links. These manually maintained records are independent of documentation edits and builds. A local-source review identifies the inspected local commit; it does not establish current remote HEAD. Historical checks of unavailable clients or hosted services remain separate from a new source review. Reviews do not certify every guide, published release, successful build or live deployment.
 
 Version numbers in project pages describe the inspected source state, not necessarily the latest downloadable release. Follow the source links when comparing your checkout or deployment with a guide.
 

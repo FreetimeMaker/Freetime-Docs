@@ -1,12 +1,12 @@
 # Troubleshooting
 
-These are source-derived checks, not observed runtime results. Start with the failing stage.
+These are source-derived checks from local HEAD `909baf6`, reviewed on **2026-11-30**, not observed runtime results. See [Source review](./index.md#md-blog-source-review) for pinned evidence and scope. Start with the failing stage.
 
 ## Build cannot discover posts
 
 **Check:** Read the error from `scripts/post-pages.js` and check access to `https://api.free-time.me/v2/blog/posts`.
 
-**Expected:** A valid `posts` array within 20 seconds, or a `[build] API unavailable; using local blog posts:` warning and a build using local routes. An explicitly empty API array is valid.
+**Expected:** A valid `posts` array within 20 seconds, or a `[build] API unavailable; using local blog posts:` warning and a build using local routes. HTTP/network failures, timeouts, invalid JSON and route-validation errors trigger this fallback; API failure alone is not fatal. An explicitly empty API array is valid, and local shells are still generated.
 
 **Action:** Restore API access or fix invalid metadata if you need shells for API-only posts. If the build stops before replacing `dist`, check local Markdown, filename slugs and routes first. Later failures can still leave a partial artifact. Do not deploy a partial `dist`.
 
@@ -33,6 +33,14 @@ These are source-derived checks, not observed runtime results. Start with the fa
 **Expected:** JavaScript assets load. The API permits credential-free CORS requests or the browser resolves a failed request using `/data/local-posts.json`. List rendering needs both posts and categories, even if they come from different sources.
 
 **Action:** Verify that `/data/local-posts.json` is deployed and contains the expected local post. A successful API list omits local-only entries; the fallback is not a merge. If a local-only title path fails while live discovery succeeds, try its filename-slug alias. Fix API availability/CORS for live content. `no-cors` makes JSON unreadable and is not a fix. A working homepage does not prove blog requests work. Check the console's `[blog]` and `[blog routes]` errors without sharing sensitive data.
+
+## Unexpected post order or timestamp language
+
+**Check:** Inspect `publishedAt` in the resolved list and any `Released on <t:...>` token in its Markdown.
+
+**Expected:** Runtime sorting is descending: numeric `publishedAt` means epoch seconds; string values use `Date.parse`. Only a missing/non-number/non-string value permits the Markdown token fallback. Missing or invalid dates sort last; equal dates keep input order. A successful API list is not enriched from local Markdown.
+
+**Action:** Correct the source date rather than relying on filename order. Rebuild for local Markdown changes. Timestamp labels intentionally use English (`en`), not the browser's preferred language; absolute times still use the viewer's time zone.
 
 ## Post renders with HTTP 404
 

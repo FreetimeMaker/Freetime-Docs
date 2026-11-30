@@ -8,22 +8,22 @@ All API is the Express backend for shared Freetime Maker services. A separate Ne
 
 ## Choose a task
 
-| You want to… | Start here |
+| You want to…                   | Start here                                                                            |
 | ------------------------------ | ------------------------------------------------------------------------------------- |
-| Run a local backend | [Getting Started](./getting-started.md) — install, configure and check process health |
-| Call a service | [Using the API](./using-the-api.md) — request helper and catalog/blog examples |
-| Look up a contract | [API Reference](./api-reference.md) — mounted routes, parameters and responses |
-| Authenticate a request | [Authentication](./authentication.md) — user, forge and webhook credentials |
-| Change or diagnose the backend | [Development](./development.md) or [Troubleshooting](./troubleshooting.md) |
+| Run a local backend            | [Getting Started](./getting-started.md) — install, configure and check process health |
+| Call a service                 | [Using the API](./using-the-api.md) — request helper and catalog/blog examples        |
+| Look up a contract             | [API Reference](./api-reference.md) — mounted routes, parameters and responses        |
+| Authenticate a request         | [Authentication](./authentication.md) — user, forge and webhook credentials           |
+| Change or diagnose the backend | [Development](./development.md) or [Troubleshooting](./troubleshooting.md)            |
 
 ## Verified scope and versions
 
-| Component | Source declaration / scope |
-| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node) | Package **2.8.1**, CommonJS, Express **^5.3.0**; `npm start`; no Node engine constraint declared |
-| Backend mounts | `/v1` and `/v2`: health, generic Supabase auth and Wallora; v2 additionally provides Luma Store and MD-Blog |
+| Component                                                             | Source declaration / scope                                                                                                                             |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node)         | Package **2.8.1**, CommonJS, Express **^5.3.0**; `npm start`; no Node engine constraint declared                                                       |
+| Backend mounts                                                        | `/v1` and `/v2`: health, generic Supabase auth and Wallora; v2 additionally provides Luma Store and MD-Blog                                            |
 | [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd) | Package **2.2.0**, Next.js **16.3.3**, React **19.2.8**; see [frontend setup](./getting-started.md#getting-started-optional-accountdashboard-frontend) |
-| Luma distribution | Android platform metadata and APK release assets; not a Linux/Windows package catalog |
+| Luma distribution                                                     | Android platform metadata and APK release assets; not a Linux/Windows package catalog                                                                  |
 
 Versions are source declarations, not release or deployment claims. The v1 version-info handler marks v1 deprecated; use v2 for new integrations. GeoWeather, F-Port and Sol Arcade are not mounted in the inspected backend.
 
@@ -43,4 +43,6 @@ The Android client uses `https://api.free-time.me/v2/lumastore`; the standalone 
 
 **Backend delta reviewed 2026-11-25**, read-only in a temporary clone of remote HEAD [All-API-Node `e7010ad906104bd8e597634c6e0cf7718b88fd5e`](https://github.com/FreetimeMaker/All-API-Node/tree/e7010ad906104bd8e597634c6e0cf7718b88fd5e). Compared with local HEAD `f743d19fd760a7a337e23e1af8ddff9fa1c3708b`: only `CNAME` and `package.json` changed; handler source was unchanged and was not re-reviewed.
 
-No app builds, app tests, dependency installs, database operations or live API calls were run. No local secret environment files were read.
+**Local backend recheck 2026-11-30** (developer-provided review date), static and read-only at clean HEAD [`e7010ad906104bd8e597634c6e0cf7718b88fd5e`](https://github.com/FreetimeMaker/All-API-Node/tree/e7010ad906104bd8e597634c6e0cf7718b88fd5e). Read all seven pages in this documentation section and checked the current package, entry point, v2 mounts, Supabase configuration, auth callback and Luma route definitions. A full tracked diff from `f743d19` confirms that only `package.json` (Axios ^1.21.1 and dotenv ^18.0.10) and the deleted `CNAME` changed; handler source is unchanged. Existing frontend and other client claims retain the separate historical reviews above; those projects were not re-inspected in this recheck.
+
+No app builds, app tests, dependency installs, database operations, downloads or live API calls were run for this recheck. No local secret environment files were read. Local HEAD was inspected without fetching remotes; it is not evidence of current remote HEAD or a deployed version.

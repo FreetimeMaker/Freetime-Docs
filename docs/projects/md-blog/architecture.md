@@ -1,12 +1,14 @@
 # Architecture
 
+Source reviewed on **2026-11-30** at local HEAD `909baf6`; see [Source review](./index.md#md-blog-source-review) for pinned evidence and scope.
+
 ## Build and request flow
 
 `scripts/build.js` first loads and validates local routes via `scripts/local-posts.js`, then calls `loadPostRoutes()` against `https://api.free-time.me/v2/blog/posts` with a 20-second timeout. API discovery or validation failure logs a warning and uses local routes. Invalid local input fails before `dist` is removed; later copy/render failures can still leave a partial artifact.
 
 The build renders `public/md/index.md`, copies browser assets, bundles Marked/DOMPurify locally and generates list/post shells plus `404.html`, `CNAME` and `.nojekyll`. It writes local Markdown and metadata to `dist/data/local-posts.json` but does not snapshot API post bodies. Local shells are emitted even with successful API discovery; on a shared output path the API entry wins.
 
-At runtime, `public/scripts/blog.js` requests posts and categories concurrently. Both must resolve, but each falls back independently on request or response-validation failure, so a list can mix API metadata and locally derived categories. A successful empty response does not trigger fallback. Category matching is case-insensitive and requires every selected category; displayed categories use case-insensitive, numeric English ordering. Posts sort newest first from `publishedAt` (epoch seconds or a date string), or a `Released on` timestamp in available Markdown when no numeric/string date is supplied. Unknown dates sort last; ties keep input order.
+At runtime, `public/scripts/blog.js` requests posts and categories concurrently. Both must resolve, but each falls back independently on HTTP errors, network/CORS failures, timeouts, invalid JSON or response-validation failure, so a list can mix API metadata and locally derived categories. A successful empty response does not trigger fallback. Category matching is case-insensitive and requires every selected category; displayed categories use case-insensitive, numeric English ordering. Posts sort newest first from `publishedAt` (epoch seconds or a date string), or a `Released on` timestamp in available Markdown when no numeric/string date is supplied. Unknown or invalid dates sort last; ties keep input order. An invalid numeric/string `publishedAt` does not retry the Markdown timestamp. The local loader derives numeric seconds from `Released on <t:...>` and sorts equal dates by English slug order before bundling.
 
 Post discovery maps title paths to slugs using whichever list resolves; the body request independently tries the API then local Markdown by slug. If live discovery succeeds but omits a local post, its title path cannot use the local title-to-slug mapping; a direct filename-slug link can still reach the local copy. An API 404 can also fall back to a matching local copy. Requests omit credentials and each fetch has a 20-second timeout.
 
@@ -28,7 +30,7 @@ Post rendering (live or bundled) removes H1 lines and lines containing `Categori
 The homepage is rendered by Marked at build time **without DOMPurify**. Raw HTML can become executable deployed content. Restrict write access to `public/md/index.md` and review HTML changes; the browser post sanitizer does not protect this build-time path.
 :::
 
-Timestamps use English formatting and refresh every 30 seconds. The homepage prose is readable without JavaScript, but timestamp text is populated by JavaScript. Theme preference is stored under local-storage key `theme`.
+Timestamps explicitly use locale `en`, not the browser's preferred locale, and refresh every 30 seconds. No time zone is specified, so absolute formatting still uses the viewer's environment time zone. The homepage prose is readable without JavaScript, but timestamp text is populated by JavaScript. Theme preference is stored under local-storage key `theme`.
 
 Browser requests expose network information to the API. The stylesheet imports Google Fonts, adding external requests; sanitized Markdown may also reference remote resources. There are no API secrets required by this public frontend. Do not embed credentials in static assets.
 

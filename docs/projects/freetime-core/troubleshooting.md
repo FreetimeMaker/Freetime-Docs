@@ -19,11 +19,11 @@ cat local.properties
 
 ## A consumer cannot resolve a library
 
-**Check:** compare repository, root artifact names and variant metadata with [Getting Started](./getting-started.md). The source disables remote publishing; 4.0.2 public availability is not verified. Upstream reports an incomplete 4.0.0 upload.
+**Check:** compare repository, root artifact names and variant metadata with [Getting Started](./getting-started.md). The source rejects the legacy remote uploader; 4.0.2 public availability is not verified. The root README no longer carries its old 4.0.0 warning, while the Notifications guide retains the historical incomplete-upload notice. Neither observation verifies repaired or republished artifacts.
 
 **Expected:** a usable KMP publication includes `.module` metadata and both Android/desktop artifacts, not just a POM/root JAR. Android/desktop selection comes from the root coordinate, not a separately named target package.
 
-**Fix:** use local projects/sample until a complete release is verified. Keep Gradle Module Metadata enabled and align module versions. Do not use 4.0.0, add publisher credentials to public consumers, or interpret a working local sample as proof of Maven availability.
+**Fix:** use local projects/sample until a complete release is verified. Keep Gradle Module Metadata enabled and align module versions. Do not fall back to unsupported 4.0.0, add publisher credentials to public consumers, or interpret a working local sample as proof of Maven availability.
 
 ## Notifications are silent or delayed
 
@@ -70,3 +70,5 @@ adb shell am start -n com.freetime.sample/.MainActivity
 **Expected:** desktop has no Material You, embedded browser engine or OS background notification scheduler. The Context-free browser facade is desktop-capable, but Android shared UI must use the remembered launcher. A desktop process that has exited cannot keep polling.
 
 **Fix:** run GUI integrations in a supported graphical session, show returned failures to the user, use one notification instance per directory and call suspending `shutdown()` on UI teardown. Do not call blocking `close()` on the AWT event thread or promise delivery while the app is closed.
+
+Source check **2026-11-30**: [root README](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/README.md), [Notifications guide](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/Notifications/README.md) and [publication tasks](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/build.gradle.kts). Diagnostic commands were not run; see the [review limits](./index.md#freetime-core-source-review).

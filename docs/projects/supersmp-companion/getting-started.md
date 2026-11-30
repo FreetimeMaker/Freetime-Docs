@@ -44,7 +44,7 @@ If a checkpoint differs, use [Troubleshooting](./troubleshooting.md). Do not use
 
 The navigation graph provides home/server status, command reference, saved coordinates, links, shop, map and settings. Coordinates are stored locally in Room. Voting links, shop and map need their remote websites; server status uses a separate Ktor API request.
 
-The six Freetime modules, including Notifications, are pinned to `4.0.1` via JitPack. See [Development](./development.md) for the exact coordinates.
+The six Freetime modules, including Notifications, are pinned to `4.0.2` via JitPack. See [Development](./development.md) for the exact coordinates.
 
 ## Enable release notifications
 

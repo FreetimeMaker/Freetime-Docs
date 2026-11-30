@@ -3,7 +3,7 @@
 Freetime Core **4.0.2** targets Android API 24+ and desktop JVM. Android compilation uses SDK 37; iOS and web are not supported.
 
 ::: callout warning "Use local targets before verified publication"
-The 4.0.2 coordinates below describe intended publications, not verified downloads. The source disables remote publishing, and upstream reports incomplete 4.0.0 artifacts. Upstream classifies versions below 4.0.1 as unsupported and JitPack-only; that hosting was not verified. Keep Gradle Module Metadata enabled; an AAR/POM-only release is insufficient for KMP. See the [review scope](./index.md#freetime-core-source-review).
+The 4.0.2 coordinates below describe intended publications, not verified downloads. The source stages locally and rejects the legacy remote uploader. The current root README removed its old 4.0.0 warning, but that does not prove an artifact repair; the Notifications guide still records the incomplete historical upload. Versions below 4.0.1 are classified upstream as unsupported and JitPack-only; hosting was not verified. Keep Gradle Module Metadata enabled; an AAR/POM-only release is insufficient for KMP. See the [2026-11-30 review and pinned sources](./index.md#freetime-core-source-review).
 :::
 
 ## Prerequisites
@@ -121,3 +121,5 @@ Introduced in 3.1.0 and retained in 4.0.2 are copyable classic Material 3 and Ex
 - [Design & Liquid Glass](./design.md)
 - [FreetimeWarn](./freetime-warn.md)
 - [Troubleshooting](./troubleshooting.md)
+
+Source check **2026-11-30**: [settings](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/settings.gradle.kts) and [publication tasks](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/build.gradle.kts). Commands and UI checkpoints are instructions, not executed validation; see the [review limits](./index.md#freetime-core-source-review).

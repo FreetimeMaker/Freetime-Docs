@@ -2,6 +2,8 @@
 
 Luma Store has two distinct source mechanisms: tracked release URLs in the website and catalog repositories in the Android client.
 
+Backend behavior on this page retains the historical `e7010ad906104bd8e597634c6e0cf7718b88fd5e` evidence, not a fresh backend review. Android and Website pins and static-review limits are recorded in [Source review](./index.md#luma-store-source-review).
+
 ## Tracked release sources
 
 The [website's sources page](https://github.com/FreetimeMaker/Luma-Store-Website/blob/ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4/app/sources/page.tsx) accepts a source URL and currently fixes the platform to **Android**. Supported forge hosts are:
@@ -34,7 +36,7 @@ The response includes `source_url`, `provider`, latest release `version` / `titl
 
 ## Android catalog repositories
 
-The [Android repository layer](https://github.com/FreetimeMaker/Luma-Store-Android/blob/4ca4752c99d0d95fae5c92cc16d925050d187b91/app/src/main/java/com/freetime/lumastore/data/AppRepository.kt) enables the Luma Store catalog by default:
+The [Android repository layer](https://github.com/FreetimeMaker/Luma-Store-Android/blob/4ea4c29121531d7b1e9e1296888d175674c98d2a/app/src/main/java/com/freetime/lumastore/data/AppRepository.kt) enables the Luma Store catalog by default:
 
 ```text
 https://api.free-time.me/v2/lumastore/apps?platform=android
@@ -48,11 +50,11 @@ Built-in Freetime F-Droid, F-Droid and IzzyOnDroid repositories are disabled by 
 
 ## Keep source types separate
 
-| Source type | Stored where | What refresh means |
-| --- | --- | --- |
-| Website tracked URL | Browser local storage | Resolve the latest forge release or direct HTTPS asset again |
-| Android catalog repository | Client repository preferences | Fetch and parse the selected Luma or F-Droid catalog |
-| Published store listing | Server-side store tables | Read catalog metadata; publication is a separate developer workflow |
+| Source type                | Stored where                  | What refresh means                                                  |
+| -------------------------- | ----------------------------- | ------------------------------------------------------------------- |
+| Website tracked URL        | Browser local storage         | Resolve the latest forge release or direct HTTPS asset again        |
+| Android catalog repository | Client repository preferences | Fetch and parse the selected Luma or F-Droid catalog                |
+| Published store listing    | Server-side store tables      | Read catalog metadata; publication is a separate developer workflow |
 
 Removing a website tracked URL does not archive a published app. Enabling an Android repository does not submit any of its apps for review.
 

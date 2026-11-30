@@ -44,9 +44,11 @@ A project name changes only the suggested filename, not the license text. The up
 
 ## Source review
 
-Last checked against source: **2026-11-27**.
+Last checked against local source: **2026-11-30** (developer-provided review date).
 
-**Review scope:** Static delta review in a clean temporary clone: SPDX fetching and fallback, multi-license editing, Git-derived defaults and GUI save targets, version and packaging changes, and related test definitions.
+**Current review scope:** Static, read-only review of all four documentation pages against clean local HEAD [`68963060d44216649b46a597c6bea616623f6e1b`](https://github.com/FreetimeMaker/License-Generator/tree/68963060d44216649b46a597c6bea616623f6e1b). Checked CLI text fetching, validation and options, GUI target handling, the 187 template files, Makefile, RPM spec, Debian control file and changelog. The full tracked diff from `8f87bad` changes only `README.md`: APT setup now separates key installation, manual source-file editing and package installation. Application code, templates, tests and packaging remain unchanged; version 1.2.0 still applies.
+
+**Previous review, 2026-11-27:** Static delta review in a clean temporary clone covering SPDX fetching and fallback, multi-license editing, Git-derived defaults and GUI save targets, version and packaging changes, and related test definitions. The following links retain that historical review's pinned evidence.
 
 Inspected revision: [`8f87bad5ef8a6be2308d3b501b18df6caeacb4f2`](https://github.com/FreetimeMaker/License-Generator/tree/8f87bad5ef8a6be2308d3b501b18df6caeacb4f2) (`v1.2.0`), compared with the previously documented revision `5363c352e37da599ee0a9a91a3b4b57b19d51c99`.
 
@@ -56,4 +58,6 @@ Inspected revision: [`8f87bad5ef8a6be2308d3b501b18df6caeacb4f2`](https://github.
 - [`Makefile`](https://github.com/FreetimeMaker/License-Generator/blob/8f87bad5ef8a6be2308d3b501b18df6caeacb4f2/Makefile)
 - [`test_license_gen.py`](https://github.com/FreetimeMaker/License-Generator/blob/8f87bad5ef8a6be2308d3b501b18df6caeacb4f2/test_license_gen.py)
 
-This is a static source review, not a successful application test, GUI launch, package installation or verification of published downloads.
+The current changelog records 1.0.0 on 2026-11-24, 1.1.0 on 2026-11-25 and 1.2.0 on 2026-11-27; these are source declarations, not independently verified release dates.
+
+This is a static source review, not a successful application test, GUI launch, build, package installation or verification of published downloads. No application commands, network requests or downloads were run. Local HEAD was inspected without fetching remotes; current remote HEAD and hosted package availability were not verified.

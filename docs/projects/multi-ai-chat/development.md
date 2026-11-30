@@ -1,13 +1,13 @@
 # Development
 
-Source reviewed on **2026-11-25**. See [Source review](./index.md#multi-ai-chat-source-review) for the pinned commit and validation limits.
+Source reviewed directly from the available, clean local checkout at HEAD `e233c077` on **2026-11-30**. See [Source review](./index.md#multi-ai-chat-source-review) for the pinned commit and validation limits.
 
 Multi AI Chat is a JetBrains IDE plugin rather than a standalone desktop application.
 
 ## Toolchain
 
 - Kotlin JVM and serialization plugins 2.4.20
-- Gradle wrapper 9.9.1
+- Gradle wrapper 9.7.1
 - Java source and target compatibility: 17 (not the Gradle runtime requirement)
 - IntelliJ Platform Gradle Plugin 2.18.1
 - IntelliJ IDEA 2026.1 target
@@ -22,7 +22,7 @@ Provider-specific clients and settings are kept behind the plugin interface so u
 
 `AppSettingsState` persists provider keys, models, selected provider and the last seen plugin version in `MultiAiChatSettings.xml`. Keys are plain persistent-state strings rather than Password Safe entries; treat this file as sensitive.
 
-`AiClient.kt` implements the provider clients and exposes `Flow<String>` response streams. OpenAI uses `/v1/chat/completions`, Anthropic uses `/v1/messages`, and Gemini uses `v1beta/models/<model>:streamGenerateContent`. Provider model availability must be checked independently of the bundled defaults.
+`AiClient.kt` implements the provider clients and exposes `Flow<String>` response streams. OpenAI uses `/v1/chat/completions`, Anthropic uses `/v1/messages`, and Gemini uses `v1beta/models/<model>:streamGenerateContent`. OpenAI and Anthropic use authentication headers; Gemini appends `?key=<api-key>` to its URL. Redact query strings and error bodies from shared diagnostics. Provider model availability must be checked independently of the bundled defaults.
 
 ## Build
 

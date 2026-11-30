@@ -19,11 +19,13 @@ The repository homepage shows expandable package catalogs and setup instructions
 
 ## Repository review
 
-Reviewed on 2026-11-27 by comparing [remote HEAD `28a73c7`](https://github.com/FreetimeMaker/Repoitories/tree/28a73c79b4ae9b2d8e383569fbe5f50432f8aefd) with the previous review at [`5178f9f`](https://github.com/FreetimeMaker/Repoitories/tree/5178f9fc901f83d0485819f580cd3623f6a4e0a5). The pinned APT and RPM indexes replaced the previous `license-gen` and XMRiGUI versions. The hosted APT package list and RPM primary metadata were checked separately and listed the same versions:
+Static local review on **2026-11-30** (developer-provided review date) at clean HEAD [`2371081a3549bc51f832e2d51561fa65235ee844`](https://github.com/FreetimeMaker/Repoitories/tree/2371081a3549bc51f832e2d51561fa65235ee844). Read all five documentation pages and compared the full tracked tree with the previously documented revision [`28a73c79b4ae9b2d8e383569fbe5f50432f8aefd`](https://github.com/FreetimeMaker/Repoitories/tree/28a73c79b4ae9b2d8e383569fbe5f50432f8aefd). Changes are limited to APT metadata/package replacement, its source-state record and the homepage's split manual APT setup instructions. The checked-in APT package list now replaces `license-gen` 1.1.0 with 1.2.0. Current local snapshot entries are:
 
 | Package       | APT (`stable main`) | DNF / YUM                 |
 | ------------- | ------------------- | ------------------------- |
-| `license-gen` | `1.1.0` (`all`)     | `1.2.0-1.fc45` (`noarch`) |
+| `license-gen` | `1.2.0` (`all`)     | `1.2.0-1.fc45` (`noarch`) |
 | XMRiGUI       | `2.1.0` (`amd64`)   | `2.1.0-1.fc45` (`x86_64`) |
 
-The Maven package tree and Linux public signing key files are unchanged between the two revisions. See [F-Droid build metadata and index status](./f-droid.md#build-metadata-and-index-status) for the separate Android checks. Package installation and dependency resolution were not tested.
+The F-Droid, YUM and Maven trees, workflows and Linux public signing key files are unchanged from `28a73c7`; RPM versions above retain that review's evidence. Rechecked the local homepage/README endpoints, F-Droid configuration fingerprint, both Linux key files with `gpg --show-keys`, the deployment file selection and the `com.freetime:Core:4.0.2` POM. The endpoints and documented fingerprints remain unchanged. See [F-Droid build metadata and index status](./f-droid.md#build-metadata-and-index-status) for Android details.
+
+The previous 2026-11-27 review recorded matching hosted indexes at that time, not current hosted availability. This recheck used local files and Git history only, without fetching remotes, live requests, downloads, builds, package installation or dependency resolution. It does not verify signatures on repository metadata/packages, artifact integrity or reproducibility, or that production serves this snapshot.

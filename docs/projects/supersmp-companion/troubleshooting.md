@@ -43,7 +43,7 @@ cat settings.gradle.kts
 
 **Expected:** daemon criteria request JDK 21, Java/Kotlin output targets 17, and the app compiles against SDK 37.2 and targets API 37. The minimum SDK is 26, despite older API-24 wording in the upstream README. The launcher reported by `java -version` is not necessarily the selected daemon.
 
-**Fix:** use the Gradle 9.9.2 wrapper, configure SDK 37.2 and make JDK 21 available. Check `https://jitpack.io/` and the `com.github.FreetimeMaker.Freetime-Core` module coordinates if dependency resolution fails. The version is `4.0.1` without a `v` prefix; KSP is pinned to `2.3.14`. Do not substitute the older `com.freetime` coordinates when diagnosing this revision.
+**Fix:** use the Gradle 9.9.3 wrapper, configure SDK 37.2 and make JDK 21 available. Check `https://jitpack.io/` and the `com.github.FreetimeMaker.Freetime-Core` module coordinates if dependency resolution fails. The version is `4.0.2` without a `v` prefix; KSP is pinned to `2.3.14`. AGP is `9.5.3` and Ktor is `3.6.2`. For missing AAR files, inspect the version-specific Android variant metadata rule in `settings.gradle.kts`; it redirects all six modules' published Android variants to `<module>-4.0.2-android.aar`. Do not substitute the older `com.freetime` coordinates when diagnosing this revision. Artifact publication and resolution were not tested.
 
 ## Expected release notifications are absent
 

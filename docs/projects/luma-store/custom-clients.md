@@ -2,11 +2,13 @@
 
 A custom mobile, desktop, CLI or web client can browse the public catalog without reusing the official UI. The host platform does not change the current catalog's Android-only distribution scope.
 
+The API contract below retains the historical backend pin, not a new backend HEAD/status or deployment check. Android and Website local revisions were checked on 2026-11-30; see [review scope](./index.md#luma-store-source-review).
+
 ## Source code
 
 - [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/blob/e7010ad906104bd8e597634c6e0cf7718b88fd5e/src/v2/lumastore/store.js) — backend contract.
-- [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android) — native client and F-Droid adapters.
-- [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website) — web client and developer workflow.
+- [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android/tree/4ea4c29121531d7b1e9e1296888d175674c98d2a) — native client and F-Droid adapters.
+- [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website/tree/ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4) — web client and developer workflow.
 
 ## Public API
 

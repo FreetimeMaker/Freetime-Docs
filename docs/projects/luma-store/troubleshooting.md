@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Work from the symptom below. Commands are suggested local checks, not outputs observed during this documentation review. Use your configured ports/origins; never include credentials in shared logs.
+Work from the symptom below. Commands are suggested local checks, not outputs observed during this documentation review. Use your configured ports/origins; never include credentials in shared logs. Android and Website are covered by the [2026-11-30 review](./index.md#luma-store-source-review); backend-specific expectations retain historical pinned evidence and were not revalidated in this pass.
 
 ## A source shows no apps or assets
 
@@ -76,7 +76,7 @@ The current public catalog contains Android platform rows only. Tracked release 
 
 **Check:** Compare the version catalog and configured Maven repositories with [Android build dependencies](./android.md#android-client-build-dependencies).
 
-**Expected configuration:** Gradle 9.9.2, daemon JDK 21, compile SDK 37 with minor API level 2, and Core/Design/FreetimeWarn 4.0.2 from JitPack under `com.github.FreetimeMaker.Freetime-Core`. For missing AARs, check the Android variant metadata rule in `settings.gradle.kts`.
+**Expected configuration:** Gradle 9.9.3, daemon JDK 21, compile SDK 37 with minor API level 2, and Core/Design/FreetimeWarn 4.0.2 from JitPack under `com.github.FreetimeMaker.Freetime-Core`. AGP is 9.5.3 and Ktor is 3.6.2. For missing AARs, check the version-4.0.2 Android variant metadata rule in `settings.gradle.kts`.
 
 **Next step:** Inspect the specific unresolved artifact, SDK requirement or JDK error. This review did not resolve dependencies or establish that every declared artifact is published; do not treat configuration as a passing build.
 

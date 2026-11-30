@@ -4,7 +4,7 @@ GeoWeather is a native Android app with one Gradle module, `:app`, under package
 
 ## UI and state
 
-Jetpack Compose and Material 3 render weather, location, settings and radar screens. ViewModels expose screen state. The app pins Freetime Core 4.0.1 for Core, Design, Browser, Donations, FreetimeWarn and Notifications functionality, using the expressive `FreetimeTheme`.
+Jetpack Compose and Material 3 render weather, location, settings and radar screens. ViewModels expose screen state. The app pins Freetime Core 4.0.1 for Core, Design, Browser, Donations, FreetimeWarn and Notifications functionality, using the expressive `FreetimeTheme`. All six dependencies use the JitPack group `com.github.FreetimeMaker.Freetime-Core`, not the `com.freetime` coordinates documented for Core's current source. The version-scoped Android AAR metadata correction remains in GeoWeather's settings; see [Configuration](./configuration.md).
 
 ## Networking
 
@@ -29,3 +29,5 @@ WorkManager workers handle notifications, weather-change work and widget refresh
 Coroutines coordinate asynchronous work, Coil 3 with Ktor integration loads images, and osmdroid supports map UI.
 
 For a concrete serialization boundary, see [Location backup API](./configuration.md#configuration-location-backup-api). For behavioral limitations rather than implementation detail, see [Features](./features.md).
+
+Source check **2026-11-30**: [app wiring](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/app/src/main/java/com/freetime/geoweather/App.kt), [API endpoints](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/app/src/main/java/com/freetime/geoweather/ApiConstants.kt) and [app dependencies](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/app/build.gradle.kts). Architecture describes source wiring, not verified live services or runtime behavior; see the [review limits](./index.md#geoweather-source-review).

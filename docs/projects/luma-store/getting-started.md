@@ -5,7 +5,7 @@
 | Scope           | Prerequisite                                                                                                                                                                                                                                                       |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Required        | For the quick start: an already installed Android client on Android API 24+, network access and a reachable, configured public catalog.                                                                                                                            |
-| Optional        | For Android source builds: Git and the repository-compatible Gradle JDK/Android SDK (compile SDK 37, minor API level 2). For website development: Node.js/npm, a browser and configured public Supabase values.                                                                       |
+| Optional        | For Android source builds: Git and the repository-compatible Gradle JDK/Android SDK (compile SDK 37, minor API level 2). For website development: Node.js/npm, a browser and configured public Supabase values.                                                    |
 | Publishing only | A developer Supabase session, a supported public forge repository with verified ownership/write access, Android APK data and the dashboard/backend schema and policies. Deployment/email/webhook operations also need their corresponding server-only credentials. |
 
 ## First success in five minutes
@@ -28,7 +28,7 @@ cd Luma-Store-Android
 ./gradlew assembleDebug
 ```
 
-The inspected app is **4.4.3**, targets SDK 37, compiles against SDK 37 minor API level 2, and supports Android API 24 or later. The wrapper selects Gradle 9.9.2 and daemon criteria request JDK 21. Install the required Android SDK before building. See [Android build dependencies](./android.md#android-client-build-dependencies) for the JitPack repository and declared Freetime Core coordinates.
+The inspected app is **4.4.3**, targets SDK 37, compiles against SDK 37 minor API level 2, and supports Android API 24 or later. The wrapper selects Gradle 9.9.3 and daemon criteria request JDK 21. Install the required Android SDK before building. See [Android build dependencies](./android.md#android-client-build-dependencies) for the JitPack repository and declared Freetime Core coordinates.
 
 ## Website and Developer Dashboard
 
@@ -58,6 +58,8 @@ Use the same intended Supabase project across clients and dashboard. Public disc
 Never place privileged values in `NEXT_PUBLIC_*` variables.
 
 ## Public store API
+
+Backend statements below retain the [historical pinned review](./index.md#luma-store-source-review); the backend was not revalidated on 2026-11-30.
 
 The [All API backend](https://github.com/FreetimeMaker/All-API-Node) mounts:
 

@@ -18,12 +18,28 @@ curl -fSLo freetime-repository.gpg https://repo.free-time.me/public.gpg
 gpg --show-keys --with-fingerprint freetime-repository.gpg
 ```
 
-After verifying the fingerprint, install the key and refresh the repository:
+After verifying the fingerprint, install the key:
 
 ```sh
 sudo install -d -m 0755 /etc/apt/keyrings
 sudo install -m 0644 freetime-repository.gpg /etc/apt/keyrings/freetime-repository.gpg
-printf '%s\n' 'deb [arch=amd64 signed-by=/etc/apt/keyrings/freetime-repository.gpg] https://repo.free-time.me/apt/ stable main' | sudo tee /etc/apt/sources.list.d/freetime-repository.list
+```
+
+After installing the Key add the repository file:
+
+```sh
+sudo nano /etc/apt/sources.list.d/freetime-repository.list
+```
+
+Then paste following:
+
+```text
+deb [arch=amd64 signed-by=/etc/apt/keyrings/freetime-repository.gpg] https://repo.free-time.me/apt/ stable main
+```
+
+Then update the repository
+
+```sh
 sudo apt update
 ```
 

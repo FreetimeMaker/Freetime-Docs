@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Source reviewed on **2026-11-25**. See [Source review](./index.md#multi-ai-chat-source-review) for the pinned commit and validation limits.
+Source reviewed directly from the available, clean local checkout at HEAD `e233c077` on **2026-11-30**. See [Source review](./index.md#multi-ai-chat-source-review) for the pinned commit and validation limits.
 
 Work from the symptom below. Commands are suggested local checks, not outputs observed during this documentation review. When sharing diagnostics, never include credentials in shared logs.
 
@@ -48,7 +48,7 @@ Locate the plugin JAR, then inspect its `META-INF/plugin.xml` for the generated 
 
 **Check:** If `build_plugin.sh` fails on `./gradle`, use the wrapper directly.
 
-**Fix:** Run `./gradlew clean buildPlugin` from the source root, or `gradlew.bat clean buildPlugin` on Windows. The shell helper targets the `gradle` directory rather than the `gradlew` executable; helper execution and dependency resolution were not tested in this review.
+**Fix:** Run `./gradlew clean buildPlugin` from the source root, or `gradlew.bat clean buildPlugin` on Windows. The shell helper targets the `gradle` directory rather than the `gradlew` executable. The inspected wrapper declares Gradle 9.7.1; check that version's runtime JDK requirements, not just the Java 17 compilation target. Helper execution and dependency resolution were not tested in this review.
 
 ## Credentials appeared in exported settings
 

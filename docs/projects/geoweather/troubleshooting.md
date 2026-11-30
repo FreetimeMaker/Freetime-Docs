@@ -69,8 +69,10 @@ cat gradle/libs.versions.toml
 cat settings.gradle.kts
 ```
 
-**Expected:** daemon criteria request JDK 21, the app compiles with SDK 37.2, targets API 37 and emits JVM 11 bytecode, and Freetime Core 4.0.1 uses `com.github.FreetimeMaker.Freetime-Core` coordinates from JitPack. `java -version` shows the launcher, not necessarily Gradle's selected daemon. SDK 26+ is required on the device.
+**Expected:** daemon criteria request JDK 21, the app compiles with API 37 and `minorApiLevel = 2`, targets API 37 and emits JVM 11 bytecode, and Freetime Core 4.0.1 uses `com.github.FreetimeMaker.Freetime-Core` coordinates from JitPack. `java -version` shows the launcher, not necessarily Gradle's selected daemon. SDK 26+ is required on the device.
 
-**Fix:** use the repository’s Gradle 9.9.2 wrapper with SDK 37.2 configured and JDK 21 available. Distinguish repository/dependency-resolution failures from compiler errors. If Gradle reports a missing Freetime Android AAR, check that `settings.gradle.kts` still applies the 4.0.1 metadata correction to the Android API and runtime variants. Do not bypass Gradle module metadata, silently replace the pinned Core dependency or change the JVM target to match the daemon version.
+**Fix:** use the repository’s Gradle 9.9.2 wrapper with SDK API 37 (minor API level 2) configured and JDK 21 available. Distinguish repository/dependency-resolution failures from compiler errors. If Gradle reports a missing Freetime Android AAR, check that `settings.gradle.kts` still applies the 4.0.1 metadata correction to `androidApiElements-published` and `androidRuntimeElements-published` for all six modules: Core, Design, Browser, Donations, FreetimeWarn and Notifications. Each corrected filename is `<Module>-4.0.1-android.aar`; a configured rule does not prove that JitPack serves it. Do not bypass Gradle module metadata, silently replace the pinned Core dependency or change the JVM target to match the daemon version.
+
+Source check **2026-11-30**: [version catalog](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/gradle/libs.versions.toml) and [metadata correction](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/settings.gradle.kts). Diagnostic commands, HTTP requests and device checks were not executed; see the [review limits](./index.md#geoweather-source-review).
 
 Return to [Getting Started](./getting-started.md) or see [Installation & Build](./installation.md).

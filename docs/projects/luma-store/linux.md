@@ -7,21 +7,21 @@ title: Linux Developer Console
 The [Luma Store desktop repository](https://github.com/FreetimeMaker/Luma-Store-Dekstop) contains a JVM desktop app titled **Luma Store · Developer Console**. The spelling `Dekstop` is part of the Git remote. This is the developer client with Linux packaging configured, not a Linux package store or a port of the [Android client](./android.md).
 
 :::callout info Source status
-Linux package formats are declared in Gradle. No installer, supported distribution or CPU architecture, or published release was verified. These package formats distribute the Developer Console itself; they do not enable Linux app submissions or Linux packages in the public store API.
+This page retains historical evidence from 2026-11-25 at commit `b765c2d5d4075ce4c4459773421f7b74701fd9a9`. No Desktop checkout was identified or revalidated for the 2026-11-30 review; its current HEAD and working-tree status are unknown. All implementation and build statements below refer to that historical snapshot. Linux package formats were declared in Gradle. No installer, supported distribution or CPU architecture, or published release was verified. These package formats distribute the Developer Console itself; they do not enable Linux app submissions or Linux packages in the public store API.
 :::
 
 The [APT](../repositories/apt.md) and [DNF / YUM](../repositories/dnf-yum.md) guides configure the generic Freetime package sources; they do not establish that the Developer Console is published there.
 
 ## Build configuration
 
-| Item | Source declaration |
-| --- | --- |
-| Modules and target | `:desktopApp` uses Kotlin/JVM and Compose Desktop; `:shared` uses Kotlin Multiplatform with only `jvm()` declared |
-| Build tools | Gradle wrapper **9.9.2**, Azul **JDK 21** Gradle daemon criteria, Kotlin **2.4.21**, Compose Multiplatform **1.12.2** |
-| Package | `com.freetime.lumadevs`, package version **1.0.0** |
-| Distribution formats | Linux `Deb` and `Rpm`; Windows `Exe` and `Msi`; no macOS package format declared |
+| Item                 | Source declaration                                                                                                    |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Modules and target   | `:desktopApp` uses Kotlin/JVM and Compose Desktop; `:shared` uses Kotlin Multiplatform with only `jvm()` declared     |
+| Build tools          | Gradle wrapper **9.9.2**, Azul **JDK 21** Gradle daemon criteria, Kotlin **2.4.21**, Compose Multiplatform **1.12.2** |
+| Package              | `com.freetime.lumadevs`, package version **1.0.0**                                                                    |
+| Distribution formats | Linux `Deb` and `Rpm`; Windows `Exe` and `Msi`; no macOS package format declared                                      |
 
-No Android SDK or Android target is declared in this checkout. The daemon JDK setting is not a minimum runtime or distribution support guarantee. The [repository README](https://github.com/FreetimeMaker/Luma-Store-Dekstop/blob/b765c2d5d4075ce4c4459773421f7b74701fd9a9/README.md) documents running from source with `./gradlew :desktopApp:run`; this is a development command, not an installer or a tested result.
+No Android SDK or Android target was declared in that historical snapshot. The daemon JDK setting is not a minimum runtime or distribution support guarantee. The [repository README](https://github.com/FreetimeMaker/Luma-Store-Dekstop/blob/b765c2d5d4075ce4c4459773421f7b74701fd9a9/README.md) documents running from source with `./gradlew :desktopApp:run`; this is a development command, not an installer or a tested result.
 
 ## Accounts and data
 
@@ -39,4 +39,4 @@ For the web workflow, see [Developer Dashboard](./developer-dashboard.md) and [A
 
 ## Source review
 
-**Reviewed 2026-11-25**, read-only, at [commit `b765c2d5d4075ce4c4459773421f7b74701fd9a9`](https://github.com/FreetimeMaker/Luma-Store-Dekstop/tree/b765c2d5d4075ce4c4459773421f7b74701fd9a9) against the 2026-11-20 baseline `27f5f156e5188d255b22ca4346c3f84fc12dad22`. The checkout was clean. The follow-up covered changes to the README, wrapper and packaging, session persistence, submission and metadata workflows, profile/funding settings, analytics and status notifications. No dependencies were resolved and no build, app run, installer check or live service request was performed.
+**Historical review recorded for 2026-11-25**, read-only, at [commit `b765c2d5d4075ce4c4459773421f7b74701fd9a9`](https://github.com/FreetimeMaker/Luma-Store-Dekstop/tree/b765c2d5d4075ce4c4459773421f7b74701fd9a9) against the 2026-11-20 baseline `27f5f156e5188d255b22ca4346c3f84fc12dad22`. The earlier review recorded a clean checkout; this is not a current status check. The follow-up covered changes to the README, wrapper and packaging, session persistence, submission and metadata workflows, profile/funding settings, analytics and status notifications. No dependencies were resolved and no build, app run, installer check or live service request was performed.

@@ -2,7 +2,7 @@
 
 The Luma Store Android application is the native mobile store client. The inspected source declares **4.4.3** (version code **33**). See the [F-Droid repository guide](../repositories/f-droid.md#f-droid-build-metadata-and-index-status) for the separately checked package index.
 
-Source code: [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android), verified against the local Git remote.
+Source code: [Luma-Store-Android at `4ea4c29121531d7b1e9e1296888d175674c98d2a`](https://github.com/FreetimeMaker/Luma-Store-Android/tree/4ea4c29121531d7b1e9e1296888d175674c98d2a), a clean local checkout reviewed on **2026-11-30**. See [review scope](./index.md#luma-store-source-review).
 
 ## Platform
 
@@ -10,7 +10,7 @@ Source code: [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-An
 - Minimum SDK: 24
 - Compile SDK: 37, minor API level 2; target SDK: 37
 - Kotlin: 2.4.21
-- Android Gradle Plugin: 9.5.2
+- Android Gradle Plugin: 9.5.3
 - Compose BOM: 2026.11.01
 - Freetime Core: **4.0.2**
 
@@ -49,7 +49,7 @@ Eligible operations can fall back to Supabase during an API outage. Android 4.4.
 
 ## Build dependencies
 
-The wrapper selects Gradle **9.9.2**, and daemon criteria request JDK **21**. The Kotlin serialization library is **1.13.0**. `settings.gradle.kts` configures JitPack for the `com.github.FreetimeMaker.Freetime-Core` group, replacing the Freetime Maven repository in this checkout. The app uses `Core`, `Design` and `FreetimeWarn` from that group at **4.0.2**; `Notifications` is declared in the catalog but is not a direct app dependency. A component metadata rule points affected 4.0.2 Android variants at their `-android.aar` files. Dependency resolution/publication was not tested. JDK 21 is the daemon requirement; the app's Java source/target compatibility is separately set to Java 11.
+The wrapper selects Gradle **9.9.3**, and daemon criteria request JDK **21**. Ktor is **3.6.2** and the Kotlin serialization library is **1.13.0**. `settings.gradle.kts` configures JitPack for the `com.github.FreetimeMaker.Freetime-Core` group, replacing the Freetime Maven repository in this checkout. The app uses `Core`, `Design` and `FreetimeWarn` from that group at **4.0.2**; `Notifications` is declared in the catalog but is not a direct app dependency. The [component metadata rule](https://github.com/FreetimeMaker/Luma-Store-Android/blob/4ea4c29121531d7b1e9e1296888d175674c98d2a/settings.gradle.kts) covers Core, Design, Browser, Donations, FreetimeWarn and Notifications, but does not add them as dependencies. For version 4.0.2 only, it replaces files in `androidApiElements-published` and `androidRuntimeElements-published` with `<module>-4.0.2-android.aar`. Dependency resolution/publication was not tested. JDK 21 is the daemon requirement; the app's Java source/target compatibility is separately set to Java 11.
 
 ## Release CI
 

@@ -149,4 +149,6 @@ The dialog uses Material 3 `AlertDialog`, `Text`, `TextButton` and `MaterialThem
 
 FreetimeWarn intentionally does not make persistence/UI depend on one permanent policy statement. Platform and distribution requirements can change over time. Apps should keep their user-facing warning text and Learn more destination current for the information they intend to communicate.
 
-[Shared warning API](https://github.com/FreetimeMaker/Freetime-Core/blob/2bb88da626d82b77bd612f1f3eca857346c30e71/FreetimeWarn/src/commonMain/kotlin/com/freetime/warn/FreetimeWarn.kt) · [Integration setup](./getting-started.md)
+[Shared warning API](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/FreetimeWarn/src/commonMain/kotlin/com/freetime/warn/FreetimeWarn.kt) · [Integration setup](./getting-started.md)
+
+Source check **2026-11-30** at the revision linked above. Examples and persistence contracts were inspected statically, not compiled or exercised; dependency hosting was not checked. See the [review limits](./index.md#freetime-core-source-review).

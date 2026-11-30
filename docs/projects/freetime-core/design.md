@@ -69,6 +69,8 @@ Replace them with Material 3 surfaces and use the dedicated floating navigation 
 
 ## Explicit full-glass templates
 
-The separate `templates.material3glass`, `templates.expressiveglass` and `templates.fullglass` packages opt into glass content surfaces. They do not change the default theme rule or automatically restyle existing Material components. Keep caller-owned navigation state, insets and scroll behavior when using template wrappers. See the [source guide](https://github.com/FreetimeMaker/Freetime-Core/blob/2bb88da626d82b77bd612f1f3eca857346c30e71/Design/README.md) for the larger template API.
+The separate `templates.material3glass`, `templates.expressiveglass` and `templates.fullglass` packages opt into glass content surfaces. They do not change the default theme rule or automatically restyle existing Material components. Keep caller-owned navigation state, insets and scroll behavior when using template wrappers. See the [source guide](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/Design/README.md) for the larger template API.
 
 The navigation snippet above assumes host-owned `tabs`, `selectedIndex`, `searchItem`, background content and callbacks; it is a wiring fragment, not a complete screen. For a runnable implementation use the [local sample](./getting-started.md#getting-started-local-sample-targets).
+
+Source check **2026-11-30**: [shared theme](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/Design/src/commonMain/kotlin/com/freetime/design/Theme.kt) and [sample wiring](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/Sample/src/commonMain/kotlin/com/freetime/sample/SampleApp.kt). No compilation or visual testing was performed; see the [review limits](./index.md#freetime-core-source-review).

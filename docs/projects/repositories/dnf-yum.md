@@ -30,4 +30,10 @@ repo_gpgcheck=1
 gpgkey=https://repo.free-time.me/yum/x86_64/public.asc
 ```
 
-Run `sudo dnf --refresh makecache`. If prompted to trust metadata or package keys, compare the fingerprint with the verified key. Check that the RPM supports your distribution and release before installing; matching `x86_64` alone is not enough.
+Run
+
+```sh
+sudo dnf --refresh makecache
+```
+
+If prompted to trust metadata or package keys, compare the fingerprint with the verified key. Check that the RPM supports your distribution and release before installing; matching `x86_64` alone is not enough.
