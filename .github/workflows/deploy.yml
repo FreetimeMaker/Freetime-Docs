@@ -31,11 +31,8 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Install docmd
-        run: npm install -g @docmd/core@0.10.1
-
       - name: Build site
-        run: docmd build
+        run: npx docmd build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
