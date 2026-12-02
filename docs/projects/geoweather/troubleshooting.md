@@ -50,6 +50,14 @@ curl --fail --show-error --location --max-time 30 'https://geocoding-api.open-me
 
 **Fix:** correct permission/channel settings and inspect `PersistentWeatherNotification` / `WeatherForegroundService` errors for a failed service start or refresh. Freetime Updates/Changelogs/Developer messages are separate category settings and do not enable the weather notification.
 
+## Wear OS weather is missing or stale
+
+**Check:** verify the phone has a saved location, both devices have the same signed APK, and the initial manual transfer completed. For Bluetooth, check pairing, Bluetooth access (Nearby Devices on Android 12+), and that the phone app is open or background Bluetooth sync is running. If using Wi-Fi transfer, check that both devices are on the same IPv4 Wi-Fi network and enter a fresh code within 90 seconds.
+
+**Expected:** opening or refreshing the watch app or Tile can trigger a sync attempt, not a guaranteed update. Direct watch refresh needs transferred coordinates, connectivity and Data Saver disabled in the app. A snapshot with a temperature is considered fresh for 30 minutes for direct fetching; failure can leave the last snapshot visible.
+
+**Fix:** repeat [the initial transfer](./installation.md#installation-build-wear-os) if no snapshot is present or to change the location manually. Re-enable phone background sync after a reboot or force-stop if you need it; otherwise open the phone app or let the watch refresh independently when online.
+
 ## Local data behaves unexpectedly
 
 **Check:** inspect Room/bundled SQLite migration and persistence errors before clearing app data. Compare a JSON export's locations and their notification/change-alert/default settings with the saved list.
@@ -69,10 +77,10 @@ cat gradle/libs.versions.toml
 cat settings.gradle.kts
 ```
 
-**Expected:** daemon criteria request JDK 21, the app compiles with API 37 and `minorApiLevel = 2`, targets API 37 and emits JVM 11 bytecode, and Freetime Core 4.0.1 uses `com.github.FreetimeMaker.Freetime-Core` coordinates from JitPack. `java -version` shows the launcher, not necessarily Gradle's selected daemon. SDK 26+ is required on the device.
+**Expected:** daemon criteria request JDK 21, the app compiles with API 37 and `minorApiLevel = 2`, targets API 37 and emits JVM 11 bytecode, and Freetime Core 4.0.2 uses `com.github.FreetimeMaker.Freetime-Core` coordinates from JitPack. `java -version` shows the launcher, not necessarily Gradle's selected daemon. SDK 26+ is required on the device.
 
-**Fix:** use the repository’s Gradle 9.9.2 wrapper with SDK API 37 (minor API level 2) configured and JDK 21 available. Distinguish repository/dependency-resolution failures from compiler errors. If Gradle reports a missing Freetime Android AAR, check that `settings.gradle.kts` still applies the 4.0.1 metadata correction to `androidApiElements-published` and `androidRuntimeElements-published` for all six modules: Core, Design, Browser, Donations, FreetimeWarn and Notifications. Each corrected filename is `<Module>-4.0.1-android.aar`; a configured rule does not prove that JitPack serves it. Do not bypass Gradle module metadata, silently replace the pinned Core dependency or change the JVM target to match the daemon version.
+**Fix:** use the repository’s Gradle 9.9.3 wrapper with SDK API 37 (minor API level 2) configured and JDK 21 available. Distinguish repository/dependency-resolution failures from compiler errors. If Gradle reports a missing Freetime Android AAR, check that `settings.gradle.kts` still applies the 4.0.2 metadata correction to `androidApiElements-published` and `androidRuntimeElements-published` for all six modules: Core, Design, Browser, Donations, FreetimeWarn and Notifications. Each corrected filename is `<Module>-4.0.2-android.aar`; a configured rule does not prove that JitPack serves it. Do not bypass Gradle module metadata, silently replace the pinned Core dependency or change the JVM target to match the daemon version.
 
-Source check **2026-11-30**: [version catalog](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/gradle/libs.versions.toml) and [metadata correction](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/settings.gradle.kts). Diagnostic commands, HTTP requests and device checks were not executed; see the [review limits](./index.md#geoweather-source-review).
+Source check **2026-12-02**: [version catalog](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/gradle/libs.versions.toml) and [metadata correction](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/settings.gradle.kts). Diagnostic commands, HTTP requests and device checks were not executed; see the [review limits](./index.md#geoweather-source-review).
 
 Return to [Getting Started](./getting-started.md) or see [Installation & Build](./installation.md).

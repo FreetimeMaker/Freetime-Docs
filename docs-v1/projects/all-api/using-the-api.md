@@ -16,13 +16,17 @@ Use v2 for new Luma Store, MD-Blog and Sol Arcade integrations. Do not silently 
 const API_BASE = 'https://api.free-time.me'
 
 async function api(path, options = {}) {
-  const response = await fetch(API_BASE + path, {
-    ...options,
-    headers: { Accept: 'application/json', ...options.headers }
-  })
-  const body = await response.json().catch(() => null)
-  if (!response.ok) throw Object.assign(new Error(body?.message || `HTTP ${response.status}`), { body })
-  return body
+    const response = await fetch(API_BASE + path, {
+        ...options,
+        headers: { Accept: 'application/json', ...options.headers },
+    })
+    const body = await response.json().catch(() => null)
+    if (!response.ok)
+        throw Object.assign(
+            new Error(body?.message || `HTTP ${response.status}`),
+            { body }
+        )
+    return body
 }
 ```
 

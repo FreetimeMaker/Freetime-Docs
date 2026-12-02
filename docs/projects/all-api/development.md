@@ -2,8 +2,8 @@
 
 ## Source code and stack
 
-- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node): package **2.8.1**, CommonJS, Express ^5.3.0, Supabase JavaScript, Axios ^1.21.1, CORS, dotenv ^18.0.10, Helmet and JSON Web Tokens; esbuild is a development dependency.
-- [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd): package **2.2.0**, Next.js **16.3.3** App Router, React **19.2.8**, TypeScript, Tailwind CSS 4 and Supabase.
+- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/68258c4907d947ff5e34748dbf65120c15cd6d34): package **2.8.1**, CommonJS, Express ^5.3.0, Supabase JavaScript ^2.120.0, Axios ^1.21.1, CORS, dotenv ^18.0.10, Helmet and JSON Web Tokens; esbuild is a development dependency.
+- [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436): package **2.2.0**, Next.js **16.4.6** App Router, React **19.3.1**, TypeScript ^7, Tailwind CSS 4, Supabase SSR ^0.12.7 and Supabase JavaScript ^2.120.0.
 
 The backend package no longer declares Appwrite, TweetNaCl, Umi or Metaplex Bubblegum dependencies. The current routers do not mount GeoWeather, F-Port or Arcade.
 
@@ -49,7 +49,7 @@ Focused Node tests exist in `src/lib/luma-metadata.test.js`, `src/lib/sync-luma-
 
 Run `npm run lint` for ESLint and `npm run type-check` for `tsc --noEmit`. `npm run build` builds the Next.js app; `npm start` serves the production build. The package declares no test script. See [Getting Started](./getting-started.md#getting-started-optional-accountdashboard-frontend) for local configuration and [API Reference](./api-reference.md#api-reference-separate-frontend-routes) for the route inventory.
 
-Use the checked-in `.env.example`, `package.json` and route tree as the source of truth at the reviewed revision. The frontend README references `supabase/migrations/20260910_luma_submission_updates.sql` and `/dashboard/developer/status`, but neither is present at that revision. The [Luma website setup](../luma-store/getting-started.md#getting-started-website-and-developer-dashboard) is for a separate project.
+Use `package.json` for dependency and script declarations and the route tree for implemented endpoints. The checked-in `.env.example` covers only the backend origin and Supabase settings; see [frontend configuration](./getting-started.md#getting-started-optional-accountdashboard-frontend) for additional settings read by the code. The frontend README references `supabase/migrations/20260910_luma_submission_updates.sql` and `/dashboard/developer/status`, but neither is present at that revision. The [Luma website setup](../luma-store/getting-started.md#getting-started-website-and-developer-dashboard) is for a separate project.
 
 ## Secrets
 

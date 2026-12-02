@@ -3,19 +3,19 @@
 Freetime Core **4.0.2** targets Android API 24+ and desktop JVM. Android compilation uses SDK 37; iOS and web are not supported.
 
 ::: callout warning "Use local targets before verified publication"
-The 4.0.2 coordinates below describe intended publications, not verified downloads. The source stages locally and rejects the legacy remote uploader. The current root README removed its old 4.0.0 warning, but that does not prove an artifact repair; the Notifications guide still records the incomplete historical upload. Versions below 4.0.1 are classified upstream as unsupported and JitPack-only; hosting was not verified. Keep Gradle Module Metadata enabled; an AAR/POM-only release is insufficient for KMP. See the [2026-11-30 review and pinned sources](./index.md#freetime-core-source-review).
+The 4.0.2 coordinates below describe intended publications, not verified downloads. The source stages locally and rejects the legacy remote uploader. The current root README removed its old 4.0.0 warning, but that does not prove an artifact repair; the Notifications guide still records the incomplete historical upload. Versions below 4.0.1 are classified upstream as unsupported and JitPack-only; hosting was not verified. Keep Gradle Module Metadata enabled; an AAR/POM-only release is insufficient for KMP. See the [2026-12-02 review and pinned sources](./index.md#freetime-core-source-review).
 :::
 
 ## Prerequisites
 
-| Scope              | Requirement                                                                                   | Purpose                                                                                            |
-| ------------------ | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Required           | Git checkout, Android SDK 37, configured SDK path and the repository's Gradle wrapper (9.9.2) | Build the existing `:Sample-android` host against local modules.                                   |
-| Required           | JDK 25 available to Gradle                                                                    | `gradle/gradle-daemon-jvm.properties` requests 25; Java output targets 17.                         |
-| Required           | Running API 24+ emulator or USB-debugging device, Android SDK Platform Tools                  | Install and open the sample. `adb devices` should show one target as `device`.                     |
-| Required           | Network access for initial dependency resolution                                              | Download Gradle, plugins and dependencies before building.                                         |
-| Optional           | Android Studio with Compose support                                                           | Open the project and run the `Sample-android` configuration instead of using the CLI.              |
-| Local staging only | Python 3                                                                                      | Consolidate and verify KMP publications; no upload token is needed. Remote publishing is disabled. |
+| Scope | Requirement | Purpose |
+| --- | --- | --- |
+| Required | Git checkout, Android SDK 37, configured SDK path and the repository's Gradle wrapper (9.9.2) | Build the existing `:Sample-android` host against local modules. |
+| Required | JDK 25 available to Gradle | `gradle/gradle-daemon-jvm.properties` requests 25; Java output targets 17. |
+| Required | Running API 24+ emulator or USB-debugging device, Android SDK Platform Tools | Install and open the sample. `adb devices` should show one target as `device`. |
+| Required | Network access for initial dependency resolution | Download Gradle, plugins and dependencies before building. |
+| Optional | Android Studio with Compose support | Open the project and run the `Sample-android` configuration instead of using the CLI. |
+| Local staging only | Python 3 | Consolidate and verify KMP publications; no upload token is needed. Remote publishing is disabled. |
 
 ## Local sample targets
 
@@ -23,13 +23,13 @@ Goal: build the existing local sample, open it and trigger its snackbar without 
 
 1. From the Freetime Core checkout root, build and install the existing sample (no publication or consumer API scaffold is needed):
 
-   ```bash
-   ./gradlew :Sample-android:assembleDebug
-   adb install -r Sample/androidApp/build/outputs/apk/debug/Sample-android-debug.apk
-   adb shell am start -n com.freetime.sample/.MainActivity
-   ```
+    ```bash
+    ./gradlew :Sample-android:assembleDebug
+    adb install -r Sample/androidApp/build/outputs/apk/debug/Sample-android-debug.apk
+    adb shell am start -n com.freetime.sample/.MainActivity
+    ```
 
-   On Windows, replace `./gradlew` with `.\gradlew.bat`. If the APK filename differs, inspect `Sample/androidApp/build/outputs/apk/debug/` before installing.
+    On Windows, replace `./gradlew` with `.\gradlew.bat`. If the APK filename differs, inspect `Sample/androidApp/build/outputs/apk/debug/` before installing.
 
 2. Expected build/install result: Gradle ends with `BUILD SUCCESSFUL`, an APK is present in that directory, and adb installation reports `Success`. These are expected checkpoints, not results from an executed build in this documentation review.
 3. Expected UI: the sample displays **Freetime Core**, a **Material 3 Expressive** heading and **Design**, **Settings**, **Donate** and **Browser** navigation actions. On Design, press **Show message**: the snackbar should read **Hello from Material 3 Expressive**.
@@ -122,4 +122,4 @@ Introduced in 3.1.0 and retained in 4.0.2 are copyable classic Material 3 and Ex
 - [FreetimeWarn](./freetime-warn.md)
 - [Troubleshooting](./troubleshooting.md)
 
-Source check **2026-11-30**: [settings](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/settings.gradle.kts) and [publication tasks](https://github.com/FreetimeMaker/Freetime-Core/blob/1d064fa4a515ed331a52df723a5544907d5a4f10/build.gradle.kts). Commands and UI checkpoints are instructions, not executed validation; see the [review limits](./index.md#freetime-core-source-review).
+Source check **2026-12-02**: [settings](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/settings.gradle.kts) and [publication tasks](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/build.gradle.kts). Commands and UI checkpoints are instructions, not executed validation; see the [review limits](./index.md#freetime-core-source-review).

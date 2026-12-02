@@ -1,6 +1,6 @@
 # Developer Dashboard
 
-The [Luma Store Website](https://github.com/FreetimeMaker/Luma-Store-Website) combines public Discover pages with the authenticated developer experience. The clean local checkout and origin were checked on 2026-11-30 at unchanged HEAD [`ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4`](https://github.com/FreetimeMaker/Luma-Store-Website/tree/ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4); see [review scope and limits](./index.md#luma-store-source-review). It is separate from the developer pages in [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd).
+The [Luma Store Website](https://github.com/FreetimeMaker/Luma-Store-Website) combines public Discover pages with the authenticated developer experience. The 2026-12-02 review verified GitHub HEAD [`7b69d4a21343ba28d1e3dfe17c21566dacd6ad50`](https://github.com/FreetimeMaker/Luma-Store-Website/tree/7b69d4a21343ba28d1e3dfe17c21566dacd6ad50) in a clean temporary clone; see [review scope and limits](./index.md#luma-store-source-review). It is separate from the developer pages in [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd).
 
 The [Linux Developer Console](./linux.md) was documented as a separate Desktop JVM client for developer workflows at its historical 2026-11-25 pin; its current checkout, HEAD and status were not verified on 2026-11-30. The following Desktop description retains that historical evidence. It uses the same Luma Supabase project and calls the website API to submit already-hosted Android APKs and resubmit metadata edits. Its Linux packaging does not add Linux app publishing support. The [Android developer area](./android.md) shows published-app analytics and submission details, but no longer edits or resubmits listings.
 
@@ -10,7 +10,7 @@ The [Linux Developer Console](./linux.md) was documented as a separate Desktop J
 - React 19.3.1
 - TypeScript
 - Tailwind CSS (`^4.3.5`)
-- Supabase SSR (`^0.12.7`) / Supabase JavaScript client (`^2.119.2`)
+- Supabase SSR (`^0.12.7`) / Supabase JavaScript client (`^2.120.0`)
 
 ## Sign-in and repository verification
 
@@ -27,6 +27,10 @@ The submission backend verifies that the signed-in forge account owns the reposi
 Provider tokens are used for the matching forge only. A missing or expired provider authorization requires signing in with that provider again.
 
 The public navigation's **Developers** link opens `/login?next=/dashboard`. Its **Help** menu provides FAQs on browsing, source tracking, developer sign-in, submissions, updates, funding and privacy. Codeberg guidance explicitly asks developers to sign in with Codeberg and grant repository access for ownership/Write-access verification. This is source/UI guidance, not a verified OAuth or production-permissions test.
+
+## Publish a browser game
+
+Open **Browser games** from the dashboard to save or publish a listing for a game you host elsewhere. This is self-publishing, not Android APK submission or review. See [Browser games](./browser-games.md) for required fields, visibility and embedding constraints.
 
 ## A practical publishing path
 
@@ -61,7 +65,7 @@ Discover remains separate from developer authentication. Public app and develope
 
 ## Local development
 
-Configure `.env.local` from the repository's public `.env.example` first; see [Getting Started](./getting-started.md#getting-started-website-and-developer-dashboard). The following scripts are declared in the website package:
+Configure `.env.local` from the repository's public `.env.example` first; see [Getting Started](./getting-started.md#getting-started-website-and-developer-dashboard). The website package is named `luma-store-website` (version `1.0.0`). Lefthook runs Prettier on staged files and stages the formatting fixes. The Supabase CLI is no longer an npm dependency; obtain it separately if your migration workflow needs it. The package declares these scripts:
 
 ```bash
 npm install

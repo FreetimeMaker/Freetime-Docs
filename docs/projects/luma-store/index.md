@@ -4,36 +4,39 @@ title: Luma Store
 
 # Luma Store
 
-Luma Store combines an Android app-store client, public web discovery and an authenticated developer dashboard. Published catalog records, developer submissions and personally tracked release URLs are separate workflows—not three names for the same feed.
+Luma Store combines an Android app-store client, public web discovery, a browser-game catalog and an authenticated developer dashboard. Published catalog records, developer submissions and personally tracked release URLs are separate workflows—not three names for the same feed.
 
 ## Choose a task
 
-| You want to…                              | Start here                                                                                 |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Browse apps or set up a checkout          | [Getting Started](./getting-started.md)                                                    |
-| Explore the native clients                | [Android](./android.md) or [Linux Developer Console](./linux.md)                           |
-| Publish an Android app                    | [Developer Dashboard](./developer-dashboard.md), then [App submissions](./submissions.md)  |
-| Follow releases without submitting an app | [Sources](./sources.md)                                                                    |
-| Build another client                      | [Custom clients](./custom-clients.md) and the [API Reference](../all-api/api-reference.md) |
-| Diagnose a failure                        | [Troubleshooting](./troubleshooting.md)                                                    |
+| You want to… | Start here |
+| --- | --- |
+| Browse apps or set up a checkout | [Getting Started](./getting-started.md) |
+| Play or publish a browser game | [Browser games](./browser-games.md) |
+| Explore the native clients | [Android](./android.md) or [Linux Developer Console](./linux.md) |
+| Publish an Android app | [Developer Dashboard](./developer-dashboard.md), then [App submissions](./submissions.md) |
+| Follow releases without submitting an app | [Sources](./sources.md) |
+| Build another client | [Custom clients](./custom-clients.md) and the [API Reference](../all-api/api-reference.md) |
+| Diagnose a failure | [Troubleshooting](./troubleshooting.md) |
 
 ## Source baselines and versions
 
-| Component / source                                                        | Evidence scope                                                                                                                                      |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Component / source | Evidence scope |
+| --- | --- |
 | [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android) | **4.4.3 (33)**; Android API **24+**, compile **37** minor API level **2**, target **37**; Kotlin **2.4.21**, AGP **9.5.3**, Freetime Core **4.0.2** |
-| [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website) | Package **1.0.0**; Next.js **16.4.6**, React **19.3.1**; discovery, tracked sources and developer dashboard                                         |
-| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node)             | Historical pin only: package **2.8.1**; `/v2/lumastore` catalog, profiles, ratings/reviews, favorites and APK resolver                              |
-| [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd)     | Separate frontend; historically unavailable, current implementation/version unverified                                                              |
-| [Luma-Store-Dekstop](https://github.com/FreetimeMaker/Luma-Store-Dekstop) | Historical [Developer Console](./linux.md) pin only, package **1.0.0**; DEB/RPM and EXE/MSI declared then; current checkout/HEAD/status unknown     |
+| [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website) | Package **1.0.0**; Next.js **16.4.6**, React **19.3.1**; discovery, browser games, tracked sources and developer dashboard |
+| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node) | Package **2.8.1**, Supabase JS `^2.120.0`; `/v2/lumastore` catalog, profiles, ratings/reviews, favorites and APK resolver |
+| [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd) | Separate frontend; historically unavailable, current implementation/version unverified |
+| [Luma-Store-Dekstop](https://github.com/FreetimeMaker/Luma-Store-Dekstop) | Historical [Developer Console](./linux.md) pin only, package **1.0.0**; DEB/RPM and EXE/MSI declared then; current checkout/HEAD/status unknown |
 
-These are source declarations, not published release guarantees. The inspected catalog normalizes Android platform rows and the website accepts Android/APK submissions; neither establishes Linux/Windows package distribution.
+These are source declarations, not published release guarantees. The inspected catalog normalizes Android platform rows and the website accepts Android/APK app submissions; neither establishes Linux/Windows package distribution.
 
 ## How the pieces fit
 
 The Android client enables the Luma catalog by default and can additionally read F-Droid-compatible repositories. It provides discovery collections, app details, ratings and download metrics, APK installation and developer profile/funding tools. The developer area lists published-app analytics separately from submissions. Developer notification synchronization uses Android `JobService`.
 
 The website separates public app/developer pages from session-protected dashboard tools. Developers save drafts, verify a public forge repository, submit APK metadata for review, inspect status/history and manage profile/funding information. A `Pending` submission does not mean a published catalog record has changed.
+
+Browser games are hosted externally, listed separately on `/games` and self-published from `/dashboard/games`. They are not `store_apps` records or APK submissions.
 
 Tracked sources instead follow a latest forge release or a direct HTTPS APK URL. The website keeps this list in browser local storage; it is not the Android client's repository list or a submitted store listing.
 
@@ -43,7 +46,14 @@ Use a Luma Supabase user token for user-scoped operations, a matching forge toke
 
 ## Source review
 
-**2026-11-30 (current local source pass), static and read-only.** All nine Luma Store pages were reread. Local HEADs, configured Git origins and `git status --porcelain` were checked for the two locally available source repositories. These are local HEADs, not independently verified latest remote HEADs or deployed revisions; no fetch was performed.
+**2026-12-02 (GitHub source review), static and read-only.** Compared the previous documented pins with the default-branch HEADs in two clean temporary GitHub clones:
+
+- **Website (`main`):** [`ff8504f…7b69d4a` comparison](https://github.com/FreetimeMaker/Luma-Store-Website/compare/ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4...7b69d4a21343ba28d1e3dfe17c21566dacd6ad50), ending at [`7b69d4a21343ba28d1e3dfe17c21566dacd6ad50`](https://github.com/FreetimeMaker/Luma-Store-Website/tree/7b69d4a21343ba28d1e3dfe17c21566dacd6ad50). The delta adds browser games, removes email/webhook entries from `.env.example` without removing those settings from the handlers, adds staged Prettier formatting via Lefthook, and removes the npm Supabase CLI dependency. Next.js 16.4.6 and React 19.3.1 are unchanged; Supabase JS is now `^2.120.0`.
+- **Backend (`master`):** [`e7010ad…68258c4` comparison](https://github.com/FreetimeMaker/All-API-Node/compare/e7010ad906104bd8e597634c6e0cf7718b88fd5e...68258c4907d947ff5e34748dbf65120c15cd6d34), ending at [`68258c4907d947ff5e34748dbf65120c15cd6d34`](https://github.com/FreetimeMaker/All-API-Node/tree/68258c4907d947ff5e34748dbf65120c15cd6d34). Only `package.json` and `package-lock.json` changed: Supabase JS `^2.119.0` → `^2.120.0` with a lockfile sync. Package version 2.8.1, the Express route implementation and the Android-only catalog/resolver contract did not change in the source diff.
+
+Android, Desktop and the separate All-API-FrontEnd were not rechecked. No source builds, dependency installation, migration application, live API, OAuth or browser playback checks were performed. Verified GitHub HEADs do not identify deployed revisions.
+
+**2026-11-30 (previous local source pass), static and read-only.** All nine Luma Store pages were reread. Local HEADs, configured Git origins and `git status --porcelain` were checked for the two locally available source repositories. These are local HEADs, not independently verified latest remote HEADs or deployed revisions; no fetch was performed.
 
 - **Android:** `../Luma-Store-Android`, HEAD [`a9936572f7749dccbd188f2098f5d3510a088256`](https://github.com/FreetimeMaker/Luma-Store-Android/tree/a9936572f7749dccbd188f2098f5d3510a088256), origin `https://github.com/FreetimeMaker/Luma-Store-Android.git`, clean working tree. The complete delta from the previous documented full pin [`4ea4c29121531d7b1e9e1296888d175674c98d2a`](https://github.com/FreetimeMaker/Luma-Store-Android/tree/4ea4c29121531d7b1e9e1296888d175674c98d2a) is the single commit [`a9936572f7749dccbd188f2098f5d3510a088256` “Remove JitPack Group Filter”](https://github.com/FreetimeMaker/Luma-Store-Android/commit/a9936572f7749dccbd188f2098f5d3510a088256): [`settings.gradle.kts`](https://github.com/FreetimeMaker/Luma-Store-Android/blob/a9936572f7749dccbd188f2098f5d3510a088256/settings.gradle.kts) removed `content { includeGroup("com.github.FreetimeMaker.Freetime-Core") }`, leaving JitPack declared without a group filter. The [app build](https://github.com/FreetimeMaker/Luma-Store-Android/blob/a9936572f7749dccbd188f2098f5d3510a088256/app/build.gradle.kts), [version catalog](https://github.com/FreetimeMaker/Luma-Store-Android/blob/a9936572f7749dccbd188f2098f5d3510a088256/gradle/libs.versions.toml), [wrapper](https://github.com/FreetimeMaker/Luma-Store-Android/blob/a9936572f7749dccbd188f2098f5d3510a088256/gradle/wrapper/gradle-wrapper.properties) and [daemon JVM criteria](https://github.com/FreetimeMaker/Luma-Store-Android/blob/a9936572f7749dccbd188f2098f5d3510a088256/gradle/gradle-daemon-jvm.properties) were rechecked: version 4.4.3 (33), min SDK 24, compile SDK 37.2, target SDK 37, Kotlin 2.4.21, AGP 9.5.3, Freetime Core 4.0.2, Gradle 9.9.3 and daemon JVM 21 are unchanged. The component metadata rule is also unchanged; it still rewrites version-4.0.2 Android variant files to `<module>-4.0.2-android.aar` for the listed Freetime modules. That is a declaration, not proof of dependency resolution or artifact publication.
 - **Website:** `../Luma-Store-Website`, HEAD [`ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4`](https://github.com/FreetimeMaker/Luma-Store-Website/tree/ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4), origin `https://github.com/FreetimeMaker/Luma-Store-Website.git`, clean working tree. This is unchanged from the earlier documented pin. [Package declarations](https://github.com/FreetimeMaker/Luma-Store-Website/blob/ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4/package.json) were reread: Next.js 16.4.6, React 19.3.1 and Supabase JS `^2.119.2`. Dashboard, submissions and tracked-source descriptions retain evidence at this unchanged source pin, not a new end-to-end verification.

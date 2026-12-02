@@ -2,10 +2,10 @@
 
 ## Prerequisites
 
-| Scope           | Prerequisite                                                                                                                                                                                                                                                       |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Required        | For the quick start: an already installed Android client on Android API 24+, network access and a reachable, configured public catalog.                                                                                                                            |
-| Optional        | For Android source builds: Git and the repository-compatible Gradle JDK/Android SDK (compile SDK 37, minor API level 2). For website development: Node.js/npm, a browser and configured public Supabase values.                                                    |
+| Scope | Prerequisite |
+| --- | --- |
+| Required | For the quick start: an already installed Android client on Android API 24+, network access and a reachable, configured public catalog. |
+| Optional | For Android source builds: Git and the repository-compatible Gradle JDK/Android SDK (compile SDK 37, minor API level 2). For website development: Node.js/npm, a browser and configured public Supabase values. |
 | Publishing only | A developer Supabase session, a supported public forge repository with verified ownership/write access, Android APK data and the dashboard/backend schema and policies. Deployment/email/webhook operations also need their corresponding server-only credentials. |
 
 ## First success in five minutes
@@ -44,22 +44,22 @@ npm run dev
 
 The website uses Next.js **16.4.6**, React **19.3.1**, TypeScript and Tailwind CSS 4. Configure:
 
-| Variable                               | Purpose                               |
-| -------------------------------------- | ------------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`             | Public Supabase project URL           |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public client key                     |
-| `NEXT_PUBLIC_SITE_URL`                 | Site URL configuration                |
-| `SUPABASE_SERVICE_ROLE_KEY`            | Server-side privileged API operations |
-| `RESEND_API_KEY`, `EMAIL_FROM`         | Server-side email notifications       |
-| `LUMA_STATUS_WEBHOOK_SECRET`           | Status webhook authentication         |
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Public Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Public client key |
+| `NEXT_PUBLIC_SITE_URL` | Site URL configuration |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-side privileged API operations |
 
-Use the same intended Supabase project across clients and dashboard. Public discovery and developer operations rely on the corresponding schema, policies and RPCs; installing dependencies does not provision those automatically.
+The example no longer lists `RESEND_API_KEY`, `EMAIL_FROM` or `LUMA_STATUS_WEBHOOK_SECRET`. The email provider and status webhook still read those server-only settings; configure them separately if you use those features.
+
+Use the same intended Supabase project across clients and dashboard. Public discovery and developer operations rely on the corresponding schema, policies and RPCs; installing dependencies does not provision those automatically. To use `/games` or `/dashboard/games`, apply the [browser games migration](./browser-games.md#browser-games-website-api) to that project. The website no longer ships the Supabase CLI as an npm dependency.
 
 Never place privileged values in `NEXT_PUBLIC_*` variables.
 
 ## Public store API
 
-Backend statements below retain the [historical pinned review](./index.md#luma-store-source-review); the backend was not revalidated on 2026-11-30.
+The versioned Android catalog routes below were rechecked at the [2026-12-02 backend pin](./index.md#luma-store-source-review). The website serves a separate [browser games API](./browser-games.md).
 
 The [All API backend](https://github.com/FreetimeMaker/All-API-Node) mounts:
 

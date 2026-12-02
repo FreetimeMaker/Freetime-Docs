@@ -12,14 +12,14 @@ SuperSMP Companion is a free, open-source **unofficial** Android companion for t
 
 ## Verified source baseline
 
-| Setting                  | Inspected value                                        |
-| ------------------------ | ------------------------------------------------------ |
-| App version              | **2.0.1** (code **23**)                                |
-| Platform / package       | Android API 26+ / `com.freetime.ssmpc`                 |
-| Compile / target SDK     | 37.2 / 37                                              |
-| Gradle daemon / bytecode | JDK 21 / JVM 17                                        |
-| Kotlin / AGP / KSP       | 2.4.21 / 9.5.3 / **2.3.14**                            |
-| Freetime libraries       | **4.0.2**, six JitPack modules including Notifications |
+| Setting | Inspected value |
+| --- | --- |
+| App version | **2.0.1** (code **23**) |
+| Platform / package | Android API 26+ / `com.freetime.ssmpc` |
+| Compile / target SDK | 37.2 / 37 |
+| Gradle daemon / bytecode | JDK 21 / JVM 17 |
+| Kotlin / AGP / KSP | 2.4.21 / 9.5.3 / **2.3.14** |
+| Freetime libraries | **4.0.2**, six JitPack modules including Notifications |
 
 Evidence: [version catalog](https://github.com/FreetimeMaker/SuperSMP-Companion-App/blob/db5e57408f608e7f1aaf51479d8201271eace4f0/gradle/libs.versions.toml) · [Android build](https://github.com/FreetimeMaker/SuperSMP-Companion-App/blob/db5e57408f608e7f1aaf51479d8201271eace4f0/app/build.gradle.kts) · [daemon criteria](https://github.com/FreetimeMaker/SuperSMP-Companion-App/blob/db5e57408f608e7f1aaf51479d8201271eace4f0/gradle/gradle-daemon-jvm.properties).
 

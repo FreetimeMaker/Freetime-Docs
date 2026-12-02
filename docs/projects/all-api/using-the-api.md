@@ -13,24 +13,26 @@ Use v2 for new Luma Store and MD-Blog integrations. The current backend does not
 ## Shared request helper
 
 ```js
-const API_BASE = "http://localhost:3000"; // Replace with your deployed backend origin when needed.
+const API_BASE = 'http://localhost:3000' // Replace with your deployed backend origin when needed.
 
 async function api(path, options = {}) {
-  const response = await fetch(API_BASE + path, {
-    ...options,
-    headers: { Accept: "application/json", ...options.headers },
-  });
-  const body = await response.json().catch(() => null);
-  if (!response.ok)
-    throw Object.assign(
-      new Error(body?.message || body?.error || `HTTP ${response.status}`),
-      { body },
-    );
-  return body;
+    const response = await fetch(API_BASE + path, {
+        ...options,
+        headers: { Accept: 'application/json', ...options.headers },
+    })
+    const body = await response.json().catch(() => null)
+    if (!response.ok)
+        throw Object.assign(
+            new Error(
+                body?.message || body?.error || `HTTP ${response.status}`
+            ),
+            { body }
+        )
+    return body
 }
 ```
 
-The helper is a documentation integration example derived from the [mounted handlers](https://github.com/FreetimeMaker/All-API-Node/blob/f743d19fd760a7a337e23e1af8ddff9fa1c3708b/src/v2/lumastore/store.js), not a copied SDK or a live-tested request. It returns `null` for empty/non-JSON bodies and includes the parsed error body when available. Add cancellation/timeouts and runtime response validation appropriate to your application.
+The helper is a documentation integration example derived from the [mounted handlers](https://github.com/FreetimeMaker/All-API-Node/blob/68258c4907d947ff5e34748dbf65120c15cd6d34/src/v2/lumastore/store.js), not a copied SDK or a live-tested request. It returns `null` for empty/non-JSON bodies and includes the parsed error body when available. Add cancellation/timeouts and runtime response validation appropriate to your application.
 
 ## Authentication
 
@@ -45,15 +47,15 @@ Never substitute server credentials for a user token in a distributed client.
 ## Luma Store example
 
 ```js
-const apps = await api("/v2/lumastore/apps?platform=Android");
+const apps = await api('/v2/lumastore/apps?platform=Android')
 // Use a real catalog ID rather than a fictional package name.
-const first = apps[0];
+const first = apps[0]
 const details = first
-  ? await api(`/v2/lumastore/apps/${encodeURIComponent(first.id)}`)
-  : null;
+    ? await api(`/v2/lumastore/apps/${encodeURIComponent(first.id)}`)
+    : null
 const ratings = first
-  ? await api(`/v2/lumastore/apps/${encodeURIComponent(first.id)}/ratings`)
-  : null;
+    ? await api(`/v2/lumastore/apps/${encodeURIComponent(first.id)}/ratings`)
+    : null
 ```
 
 The current catalog exposes Android platform rows only. Linux/Windows filtering does not return matching apps, and `/package-formats` / `package_format` are not implemented. Ratings accept a UUID or package name; app details use the store app ID.
@@ -63,11 +65,11 @@ For JSON writes, set `Content-Type: application/json` and serialize the body. Th
 ## MD-Blog example
 
 ```js
-const { posts } = await api("/v2/blog/posts");
+const { posts } = await api('/v2/blog/posts')
 const post = posts.length
-  ? await api(`/v2/blog/posts/${encodeURIComponent(posts[0].slug)}`)
-  : null;
-const { categories } = await api("/v2/blog/categories");
+    ? await api(`/v2/blog/posts/${encodeURIComponent(posts[0].slug)}`)
+    : null
+const { categories } = await api('/v2/blog/categories')
 ```
 
 The posts endpoint can filter categories and returns posts ordered by release timestamp. Post details include the Markdown body.

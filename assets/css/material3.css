@@ -18,7 +18,7 @@
     --md-outline-variant: #c2c7cf;
 }
 
-html[data-theme="dark"] {
+html[data-theme='dark'] {
     --md-primary: #96cbff;
     --md-on-primary: #003353;
     --md-primary-container: #004a76;
@@ -39,7 +39,7 @@ html[data-theme="dark"] {
 
 /* Map the template and its plugin bridges onto the same paired roles. */
 :root,
-html[data-theme="dark"] {
+html[data-theme='dark'] {
     --summer-bg: var(--md-surface);
     --summer-bg-subtle: var(--md-surface-container-low);
     --summer-surface: var(--md-surface-container-low);
@@ -67,7 +67,7 @@ html[data-theme="dark"] {
     --summer-ring: 0 0 0 3px var(--md-primary-container);
     --summer-ring-soft: 0 0 0 2px var(--md-primary-container);
     --summer-font-sans:
-        "Segoe UI", Roboto, ui-sans-serif, system-ui, sans-serif;
+        'Segoe UI', Roboto, ui-sans-serif, system-ui, sans-serif;
 }
 
 .summer-topbar,
@@ -161,7 +161,7 @@ html[data-theme="dark"] {
     border-radius: 16px;
 }
 
-html[data-theme="dark"] .docmd-code-block-wrapper > .docmd-code-block-header {
+html[data-theme='dark'] .docmd-code-block-wrapper > .docmd-code-block-header {
     color: var(--md-on-surface-variant);
     background: var(--md-surface-container-high);
     border-bottom-color: var(--md-outline-variant);
@@ -200,7 +200,7 @@ html[data-theme="dark"] .docmd-code-block-wrapper > .docmd-code-block-header {
 }
 
 .summer-content h1::after {
-    content: "";
+    content: '';
     display: block;
     width: 64px;
     height: 8px;

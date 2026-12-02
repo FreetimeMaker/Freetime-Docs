@@ -1,10 +1,10 @@
 # App submissions
 
-The standalone website's [submission handler](https://github.com/FreetimeMaker/Luma-Store-Website/blob/ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4/app/api/luma/submissions/route.ts) implements developer draft, final submission and archive operations. It is separate from the submission API in [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd).
+The standalone website's [submission handler](https://github.com/FreetimeMaker/Luma-Store-Website/blob/7b69d4a21343ba28d1e3dfe17c21566dacd6ad50/app/api/luma/submissions/route.ts) implements developer draft, final submission and archive operations. It is separate from the submission API in [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd).
 
 Use the website dashboard for the full publishing workflow. At its historical 2026-11-25 pin, the [Desktop Developer Console](./linux.md) could submit a hosted Android APK and resubmit eligible metadata edits through the website API; its current checkout/HEAD/status were not revalidated. The [Android client](./android.md) can display submissions but no longer edits or resubmits them.
 
-The Website remains at the full pin linked above in the clean local checkout checked on 2026-11-30. Submission behavior retains evidence at that unchanged pin, not a live publishing test. Backend and separate frontend claims retain historical evidence; see [review scope](./index.md#luma-store-source-review).
+The 2026-12-02 source comparison did not change the Android submission handler. [Browser games](./browser-games.md) use a separate publishing flow without APK submission or review. This was not a live publishing test; see [review scope](./index.md#luma-store-source-review).
 
 ## Authentication and platform requirements
 
@@ -28,7 +28,7 @@ When separate platform repositories are enabled, the handler also validates repo
 
 ## Android Fastlane listing
 
-The website's [Fastlane loader](https://github.com/FreetimeMaker/Luma-Store-Website/blob/ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4/app/dashboard/page.tsx) requires a positive integer Android `versionCode` and a GitHub repository. It tries locales `en-US`, `en-GB`, `de-DE`, `en` and `de`. At least one locale must provide all of the following:
+The website's [Fastlane loader](https://github.com/FreetimeMaker/Luma-Store-Website/blob/7b69d4a21343ba28d1e3dfe17c21566dacd6ad50/app/dashboard/page.tsx) requires a positive integer Android `versionCode` and a GitHub repository. It tries locales `en-US`, `en-GB`, `de-DE`, `en` and `de`. At least one locale must provide all of the following:
 
 ```text
 fastlane/metadata/android/<locale>/

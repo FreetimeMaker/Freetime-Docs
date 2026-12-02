@@ -10,13 +10,13 @@ A static homepage and browser-rendered blog backed by [All API](../all-api/index
 
 ## Verified source summary
 
-| Item          | Inspected declaration                                              |
-| ------------- | ------------------------------------------------------------------ |
-| Package       | `md-blog` 1.0.0; not proof of a published release                  |
-| Build/runtime | Node.js ES modules and npm; Pages workflow selects Node 26         |
-| Renderer      | Marked 18.3.0 and DOMPurify 3.5.0 in the lockfile                  |
-| Hosting       | Static files at the custom-domain root `https://blog.free-time.me` |
-| Browser state | Theme preference in local storage; no API credentials configured   |
+| Item | Inspected declaration |
+| --- | --- |
+| Package | `md-blog` 1.0.0; not proof of a published release |
+| Build/runtime | Node.js ES modules and npm; Pages workflow selects Node 26 |
+| Renderer | Marked 18.3.0 and DOMPurify 3.5.0 in the lockfile |
+| Hosting | Static files at the custom-domain root `https://blog.free-time.me` |
+| Browser state | Theme preference in local storage; no API credentials configured |
 
 The Pages workflow now installs with `npm install` (previously `npm ci`); the local quickstart still uses `npm ci`. The build generates routes from API discovery and local Markdown under `public/blogs/`. The browser tries the API first and falls back per request to the last build’s bundled local posts. The sources are not merged into one listing. Posts sort newest first, with unknown dates last; category labels and filter-page titles use the same English case-insensitive numeric ordering (for example, `Tag 2` before `Tag 10`). Generated blog shells load `/scripts/blog.js?v=<12-hex SHA-256 prefix>`; that query value is a per-build cache key for the browser script, not a package release version.
 

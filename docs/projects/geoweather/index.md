@@ -12,18 +12,18 @@ GeoWeather is a native Android weather app inspired by MeteoSwiss, with multiple
 
 ## Verified source baseline
 
-| Setting                                 | Inspected value                                                  |
-| --------------------------------------- | ---------------------------------------------------------------- |
-| App version                             | **4.7.6** (code **95**)                                          |
-| Platform / package                      | Android API 26+ / `com.freetime.geoweather`                      |
-| Compile / target SDK                    | API 37 with minor API level 2 / API 37                           |
-| Gradle wrapper / daemon / Kotlin output | 9.9.2 / JDK 21 / JVM 11                                          |
-| Kotlin / AGP / KSP                      | 2.4.21 / 9.5.2 / **2.3.14**                                      |
-| Freetime libraries                      | **4.0.1** via JitPack (`com.github.FreetimeMaker.Freetime-Core`) |
+| Setting | Inspected value |
+| --- | --- |
+| App version | **4.7.7** (code **96**) |
+| Platform / package | Android API 26+ / `com.freetime.geoweather` |
+| Compile / target SDK | API 37 with minor API level 2 / API 37 |
+| Gradle wrapper / daemon / Kotlin output | 9.9.3 / JDK 21 / JVM 11 |
+| Kotlin / AGP / KSP | 2.4.21 / 9.5.3 / **2.3.14** |
+| Freetime libraries | **4.0.2** via JitPack (`com.github.FreetimeMaker.Freetime-Core`) |
 
-Evidence: [version catalog](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/gradle/libs.versions.toml) · [Android build](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/app/build.gradle.kts) · [daemon criteria](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/gradle/gradle-daemon-jvm.properties).
+Evidence: [version catalog](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/gradle/libs.versions.toml) · [Android build](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/app/build.gradle.kts) · [daemon criteria](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/gradle/gradle-daemon-jvm.properties).
 
-These are local source values, not verified channel versions. All six Freetime modules (Core, Design, Browser, Donations, FreetimeWarn and Notifications) remain on 4.0.1 from JitPack. The [settings rule](https://github.com/FreetimeMaker/GeoWeather/blob/dff41781a6a8d931eba003983cf6d436551093cd/settings.gradle.kts) corrects their 4.0.1 Android API/runtime variant filenames to `<Module>-4.0.1-android.aar`; it does not bypass module metadata or prove that JitPack serves the artifacts. Core's separate 4.0.2 source baseline is not a reason to change GeoWeather's dependency pin.
+These are local source values, not verified channel versions. All six Freetime modules (Core, Design, Browser, Donations, FreetimeWarn and Notifications) remain on 4.0.2 from JitPack. The [settings rule](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/settings.gradle.kts) corrects their 4.0.2 Android API/runtime variant filenames to `<Module>-4.0.2-android.aar`; it does not bypass module metadata or prove that JitPack serves the artifacts. GeoWeather still uses JitPack coordinates, not Core’s separate Maven coordinates.
 
 ## Choose your route
 
@@ -41,6 +41,7 @@ These are local source values, not verified channel versions. All six Freetime m
 - localization and integrated changelog
 - Material You dynamic colors
 - home-screen weather widgets
+- Wear OS weather screen and Tile with Bluetooth or manual Wi-Fi transfer
 
 ## Personalization and sharing
 
@@ -64,14 +65,14 @@ The JSON location export is not a full backup of application preferences and exc
 
 ## Android stack
 
-- Kotlin 2.4.21 and Android Gradle Plugin 9.5.2
+- Kotlin 2.4.21 and Android Gradle Plugin 9.5.3
 - Jetpack Compose (BOM 2026.11.01) and Material 3 1.5.0
-- Freetime Core 4.0.1 (`com.github.FreetimeMaker.Freetime-Core` artifacts from JitPack)
+- Freetime Core 4.0.2 (`com.github.FreetimeMaker.Freetime-Core` artifacts from JitPack)
 - Room / SQLite
-- Ktor
+- Ktor 3.6.2
 - Coil 3
 - WorkManager
-- AndroidX Glance for widgets
+- AndroidX Glance for widgets and AndroidX Wear Tiles 1.6.2 for the watch Tile
 
 ## Backend
 
@@ -87,12 +88,12 @@ The source lists GitHub Releases, F-Droid, OpenAPK, GitHub Store and Luma Store.
 
 - **Use:** complete the saved-location exercise, then configure units, startup behavior and each widget separately.
 - **Develop:** keep Ktor response validation, forecast freshness and Room migration behavior explicit; use the [configuration example](./configuration.md#configuration-location-backup-api) for the actual backup boundary.
-- **Validate later:** test alerts, widgets and foreground-service behavior on a prepared device; a configured interval is not delivery evidence.
+- **Validate later:** test alerts, widgets, Wear OS sync and foreground-service behavior on a prepared device; a configured interval is not delivery evidence.
 
 ## Source review
 
-Reviewed **2026-11-30** against the clean local `../GeoWeather` checkout at HEAD [`dff41781a6a8d931eba003983cf6d436551093cd`](https://github.com/FreetimeMaker/GeoWeather/tree/dff41781a6a8d931eba003983cf6d436551093cd). Git status showed no tracked or untracked changes. The local system date matched the developer-provided review date. All seven documentation pages were read and checked against local source; current evidence links use this full revision.
+Reviewed **2026-12-02** against a clean temporary clone of GitHub’s `FreetimeMaker/GeoWeather` at HEAD [`d99915a9e64c27f7d89b1ec8696005f36040d366`](https://github.com/FreetimeMaker/GeoWeather/tree/d99915a9e64c27f7d89b1ec8696005f36040d366). All seven pages were reviewed against the changes since `dff41781a6a8d931eba003983cf6d436551093cd`; current GeoWeather evidence links use the new full revision.
 
-Scope: app 4.7.6/code 95, compile API 37 with minor API level 2 and target 37, wrapper/daemon criteria, AGP 9.5.2/KSP 2.3.14, all six Freetime 4.0.1 JitPack coordinates and the version-scoped settings correction; theme/startup, weather endpoints, planner/rain policy, backup, notification configuration and release/F-Droid scripts. Earlier All API route evidence above is historical context only; that repository and deployed services were not re-reviewed.
+Scope: app 4.7.7/code 96, compile API 37 with minor API level 2 and target 37, wrapper/daemon criteria, AGP 9.5.3/KSP 2.3.14, all six Freetime 4.0.2 JitPack coordinates and the version-scoped settings correction; Ktor 3.6.2, Wear OS transfer and refresh, optional formatting tooling, and unchanged release/F-Droid scripts. Earlier All API route evidence above is historical context only; that repository and deployed services were not re-reviewed.
 
 Static inspection only: no Gradle/build/test tasks, device execution, live API calls, dependency resolution, artifact/channel downloads, CI/container execution or network publication. The AAR rule is source-side filename correction, not evidence of repaired upstream metadata or a successful download. Workflow configuration does not establish successful signing, reproducibility, production F-Droid acceptance or deployment.

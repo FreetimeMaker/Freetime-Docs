@@ -2,19 +2,19 @@
 
 ## Android configuration
 
-| Setting                       | Reviewed source value |
-| ----------------------------- | --------------------- |
-| Application ID / namespace    | `com.freetime.ssmpc`  |
-| Version                       | `2.0.1` (code `23`)   |
-| Minimum SDK                   | `26`                  |
-| Compile / target SDK          | `37.2` / `37`         |
-| Gradle daemon JDK criteria    | `21`                  |
-| Java / Kotlin bytecode target | `17`                  |
-| Android Gradle Plugin         | `9.5.3`               |
-| Kotlin                        | `2.4.21`              |
-| KSP                           | `2.3.14`              |
-| Gradle wrapper                | `9.9.3`               |
-| Compose BOM                   | `2026.11.01`          |
+| Setting | Reviewed source value |
+| --- | --- |
+| Application ID / namespace | `com.freetime.ssmpc` |
+| Version | `2.0.1` (code `23`) |
+| Minimum SDK | `26` |
+| Compile / target SDK | `37.2` / `37` |
+| Gradle daemon JDK criteria | `21` |
+| Java / Kotlin bytecode target | `17` |
+| Android Gradle Plugin | `9.5.3` |
+| Kotlin | `2.4.21` |
+| KSP | `2.3.14` |
+| Gradle wrapper | `9.9.3` |
+| Compose BOM | `2026.11.01` |
 
 Use the build configuration rather than the README's older API-24 badge when determining device support.
 

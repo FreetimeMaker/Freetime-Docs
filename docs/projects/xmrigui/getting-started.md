@@ -2,14 +2,14 @@
 
 [Project overview](./index.md) · [Troubleshooting](./troubleshooting.md)
 
-Source reviewed on **2026-11-30** at local HEAD `d4d6320c1c40b0bf4fbf6a3ade6cb93424d5d26b`; see [Source review](./index.md#source-review) for scope and limits.
+Source reviewed on **2026-11-30** at local HEAD `d4d6320c1c40b0bf4fbf6a3ade6cb93424d5d26b`; see [Source review](./index.md#xmrigui-source-review) for scope and limits.
 
 ## Install on Linux
 
 - **Debian or Ubuntu:** follow the [APT setup guide](../repositories/apt.md). Check the candidate and origin with `apt-cache policy` before installing. The source tree now declares the lowercase package name `xmrigui`, but the inspected APT index records `XMRiGUI`; use the name your configured source actually resolves rather than assuming the index and package headers agree.
 - **Fedora:** follow the [DNF/YUM setup guide](../repositories/dnf-yum.md), then run `sudo dnf install xmrigui` if the indexed RPM matches your distribution and release.
 
-Alternatively, [run from source](./development.md#run-from-source). Launch **XMRiGUI** from the desktop menu or run `xmrigui` after installing the package. A normal launch lets you inspect settings without starting mining.
+Alternatively, [run from source](./development.md#development-run-from-source). Launch **XMRiGUI** from the desktop menu or run `xmrigui` after installing the package. A normal launch lets you inspect settings without starting mining.
 
 ## Check the miner and profile
 

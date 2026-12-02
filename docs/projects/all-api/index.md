@@ -8,22 +8,22 @@ All API is the Express backend for shared Freetime Maker services. A separate Ne
 
 ## Choose a task
 
-| You want to…                   | Start here                                                                            |
-| ------------------------------ | ------------------------------------------------------------------------------------- |
-| Run a local backend            | [Getting Started](./getting-started.md) — install, configure and check process health |
-| Call a service                 | [Using the API](./using-the-api.md) — request helper and catalog/blog examples        |
-| Look up a contract             | [API Reference](./api-reference.md) — mounted routes, parameters and responses        |
-| Authenticate a request         | [Authentication](./authentication.md) — user, forge and webhook credentials           |
-| Change or diagnose the backend | [Development](./development.md) or [Troubleshooting](./troubleshooting.md)            |
+| You want to… | Start here |
+| --- | --- |
+| Run a local backend | [Getting Started](./getting-started.md) — install, configure and check process health |
+| Call a service | [Using the API](./using-the-api.md) — request helper and catalog/blog examples |
+| Look up a contract | [API Reference](./api-reference.md) — mounted routes, parameters and responses |
+| Authenticate a request | [Authentication](./authentication.md) — user, forge and webhook credentials |
+| Change or diagnose the backend | [Development](./development.md) or [Troubleshooting](./troubleshooting.md) |
 
 ## Verified scope and versions
 
-| Component                                                             | Source declaration / scope                                                                                                                             |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node)         | Package **2.8.1**, CommonJS, Express **^5.3.0**; `npm start`; no Node engine constraint declared                                                       |
-| Backend mounts                                                        | `/v1` and `/v2`: health, generic Supabase auth and Wallora; v2 additionally provides Luma Store and MD-Blog                                            |
-| [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd) | Package **2.2.0**, Next.js **16.3.3**, React **19.2.8**; see [frontend setup](./getting-started.md#getting-started-optional-accountdashboard-frontend) |
-| Luma distribution                                                     | Android platform metadata and APK release assets; not a Linux/Windows package catalog                                                                  |
+| Component | Source declaration / scope |
+| --- | --- |
+| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/68258c4907d947ff5e34748dbf65120c15cd6d34) | Package **2.8.1**, CommonJS, Express **^5.3.0**; `npm start`; no Node engine constraint declared |
+| Backend mounts | `/v1` and `/v2`: health, generic Supabase auth and Wallora; v2 additionally provides Luma Store and MD-Blog |
+| [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) | Package **2.2.0**, Next.js **16.4.6**, React **19.3.1**; see [frontend setup](./getting-started.md#getting-started-optional-accountdashboard-frontend) |
+| Luma distribution | Android platform metadata and APK release assets; not a Linux/Windows package catalog |
 
 Versions are source declarations, not release or deployment claims. The v1 version-info handler marks v1 deprecated; use v2 for new integrations. GeoWeather, F-Port and Sol Arcade are not mounted in the inspected backend.
 
@@ -36,6 +36,15 @@ The Android client uses `https://api.free-time.me/v2/lumastore`; the standalone 
 :::
 
 ## Source review
+
+**GitHub HEAD comparison, 2026-12-02.** Inspected clean temporary clones, read-only.
+
+- [All-API-Node `68258c4907d947ff5e34748dbf65120c15cd6d34`](https://github.com/FreetimeMaker/All-API-Node/tree/68258c4907d947ff5e34748dbf65120c15cd6d34) compared with the prior docs pin `e7010ad906104bd8e597634c6e0cf7718b88fd5e`: only `package.json` and `package-lock.json` changed. The manifest updates `@supabase/supabase-js` to `^2.120.0`; package version, start script and handler source are unchanged.
+- [All-API-FrontEnd `81d030be5a3715b4e1ec53b78f898072c1fe9436`](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) compared with the prior docs pin `e2876bcb4728d41edb0504199f07e6649fd695d5`: dependency declarations and the lockfile changed, `.env.example` was shortened, unused starter SVGs were removed, and tracked `supabase/.temp` files were removed and the directory ignored. App Router, proxy, OAuth, and migration source are unchanged.
+
+This was a static source comparison, not a deployment check. No upstream dependency installs, app builds or tests, database operations, or live API requests were run. Other projects were not re-reviewed.
+
+### Earlier reviews
 
 **Reviewed 2026-11-20** (terminal date), read-only. Checked package/scripts, entry-point and versioned mounts, auth/Wallora/blog handlers, Supabase configuration, Luma catalog/resolver and metadata synchronization/webhook code at [All-API-Node `f743d19fd760a7a337e23e1af8ddff9fa1c3708b`](https://github.com/FreetimeMaker/All-API-Node/tree/f743d19fd760a7a337e23e1af8ddff9fa1c3708b). The checkout was clean. Client routing and token usage were cross-checked in the [Luma source review](../luma-store/index.md#luma-store-source-review).
 

@@ -212,6 +212,11 @@
                         "icon": "iconify:lucide:upload"
                     },
                     {
+                        "title": "Browser games",
+                        "path": "/projects/luma-store/browser-games/",
+                        "icon": "iconify:lucide:gamepad-2"
+                    },
+                    {
                         "title": "Building custom Luma Store clients",
                         "path": "/projects/luma-store/custom-clients/",
                         "icon": "iconify:lucide:code"

@@ -96,7 +96,6 @@ Provides reusable donation models and Compose UI for links and wallet addresses.
 
 Added in **1.11.0**, this module provides reusable warning flows without coupling apps to fixed policy wording.
 
-
 ```text
 com.github.FreetimeMaker.Freetime-Core:FreetimeWarn:1.11.0
 ```

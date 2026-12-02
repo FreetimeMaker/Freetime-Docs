@@ -2,11 +2,11 @@
 
 Luma Store has two distinct source mechanisms: tracked release URLs in the website and catalog repositories in the Android client.
 
-Backend behavior on this page retains the historical `e7010ad906104bd8e597634c6e0cf7718b88fd5e` evidence, not a fresh backend review. Android and Website pins and static-review limits are recorded in [Source review](./index.md#luma-store-source-review).
+The website and backend behavior below was rechecked in the 2026-12-02 static review. [Browser games](./browser-games.md) are separate from both source mechanisms. See [source pins and review limits](./index.md#luma-store-source-review).
 
 ## Tracked release sources
 
-The [website's sources page](https://github.com/FreetimeMaker/Luma-Store-Website/blob/ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4/app/sources/page.tsx) accepts a source URL and currently fixes the platform to **Android**. Supported forge hosts are:
+The [website's sources page](https://github.com/FreetimeMaker/Luma-Store-Website/blob/7b69d4a21343ba28d1e3dfe17c21566dacd6ad50/app/sources/page.tsx) accepts a source URL and currently fixes the platform to **Android**. Supported forge hosts are:
 
 - `github.com`
 - `gitlab.com`
@@ -14,7 +14,7 @@ The [website's sources page](https://github.com/FreetimeMaker/Luma-Store-Website
 
 Other HTTPS URLs are treated as direct downloads. Tracked sources do not require a developer submission. The list is saved in browser local storage, not synchronized as an account-owned source list. Refresh checks the latest release again.
 
-The [backend resolver](https://github.com/FreetimeMaker/All-API-Node/blob/e7010ad906104bd8e597634c6e0cf7718b88fd5e/src/v2/lumastore/store.js) recognizes `.apk` asset names as Android and filters out all other assets. A direct non-APK URL or a latest release without APK assets can return an empty list even when resolution succeeds. Linux/Windows assets are not supported by this implementation.
+The [backend resolver](https://github.com/FreetimeMaker/All-API-Node/blob/68258c4907d947ff5e34748dbf65120c15cd6d34/src/v2/lumastore/store.js) recognizes `.apk` asset names as Android and filters out all other assets. A direct non-APK URL or a latest release without APK assets can return an empty list even when resolution succeeds. Linux/Windows assets are not supported by this implementation.
 
 ## Signed-in forge access
 
@@ -50,11 +50,11 @@ Built-in Freetime F-Droid, F-Droid and IzzyOnDroid repositories are disabled by 
 
 ## Keep source types separate
 
-| Source type                | Stored where                  | What refresh means                                                  |
-| -------------------------- | ----------------------------- | ------------------------------------------------------------------- |
-| Website tracked URL        | Browser local storage         | Resolve the latest forge release or direct HTTPS asset again        |
-| Android catalog repository | Client repository preferences | Fetch and parse the selected Luma or F-Droid catalog                |
-| Published store listing    | Server-side store tables      | Read catalog metadata; publication is a separate developer workflow |
+| Source type | Stored where | What refresh means |
+| --- | --- | --- |
+| Website tracked URL | Browser local storage | Resolve the latest forge release or direct HTTPS asset again |
+| Android catalog repository | Client repository preferences | Fetch and parse the selected Luma or F-Droid catalog |
+| Published store listing | Server-side store tables | Read catalog metadata; publication is a separate developer workflow |
 
 Removing a website tracked URL does not archive a published app. Enabling an Android repository does not submit any of its apps for review.
 

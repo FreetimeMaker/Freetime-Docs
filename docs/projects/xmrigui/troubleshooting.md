@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Source reviewed on **2026-11-30** at local HEAD `d4d6320c1c40b0bf4fbf6a3ade6cb93424d5d26b`; see [Source review](./index.md#source-review) for scope and limits.
+Source reviewed on **2026-11-30** at local HEAD `d4d6320c1c40b0bf4fbf6a3ade6cb93424d5d26b`; see [Source review](./index.md#xmrigui-source-review) for scope and limits.
 
 ## The window does not open
 
@@ -28,4 +28,4 @@ If a non-zero value shows `Donation mining requires Monero and no custom or defa
 
 ## The package cannot be found
 
-Refresh the index and verify the candidate's name, origin and architecture using the [APT](../repositories/apt.md) or [DNF/YUM](../repositories/dnf-yum.md) guide. If no compatible candidate is available, use the [source setup](./development.md#run-from-source) rather than disabling signature checks.
+Refresh the index and verify the candidate's name, origin and architecture using the [APT](../repositories/apt.md) or [DNF/YUM](../repositories/dnf-yum.md) guide. If no compatible candidate is available, use the [source setup](./development.md#development-run-from-source) rather than disabling signature checks.

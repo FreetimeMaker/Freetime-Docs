@@ -3,7 +3,7 @@
 ## Prerequisites
 
 | Scope | Prerequisite |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| --- | --- |
 | Required | Git, Node.js/npm compatible with the repository dependencies, a terminal and curl; a free local port. |
 | Optional | Frontend checkout and browser; a configured Supabase project and user account for database/authentication features. Neither is needed for the local health check. |
 | Publishing only | Deployment access and the appropriate server-side credentials, database schema and policies for the features you deploy. |
@@ -35,7 +35,7 @@ Luma Store uses separate `LUMASTORE_SUPABASE_URL` and `LUMASTORE_SUPABASE_PUBLIS
 
 ## Optional account/dashboard frontend
 
-Run [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd) from its own checkout. With the backend on port 3000, use a different frontend port:
+Run [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) from its own checkout. With the backend on port 3000, use a different frontend port:
 
 ```bash
 npm ci
@@ -46,7 +46,7 @@ npm run dev -- --port 3001
 
 Set `API_BASE=http://localhost:3000` to use the local backend. If unset, both frontend health and proxy handlers target `https://api.free-time.me`. For sign-in, configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` for the intended project. The login page hard-codes `https://dashboard.free-time.me/auth/callback`; running on localhost does not change that destination. To test sign-in locally, change the callback in your frontend checkout and allow that URL in Supabase.
 
-For server-side features, the template also lists `SUPABASE_SERVICE_ROLE_KEY`, `LUMA_STATUS_WEBHOOK_SECRET`, `RESEND_API_KEY`, `EMAIL_FROM` and `EMAIL_NOTIFICATION_TO`. Do not leave the example values in an environment you deploy. These setup steps were checked against source, not run.
+The checked-in `.env.example` contains `API_BASE`, the two public Supabase settings above, and the server-only `SUPABASE_SERVICE_ROLE_KEY` used by the admin client. The Luma status webhook still reads `LUMA_STATUS_WEBHOOK_SECRET`, and the email provider still reads `RESEND_API_KEY`, `EMAIL_FROM` and `EMAIL_NOTIFICATION_TO`, even though those four settings are no longer in the template. Add them as needed for those features. Do not deploy with placeholder values. These setup steps were checked against source, not run.
 
 ## URL conventions
 

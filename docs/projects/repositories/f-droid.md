@@ -12,14 +12,14 @@ Refresh the index and search for the app. If you have an old repository URL, add
 
 The main F-Droid repository lists four apps and eight versions. Version codes are in parentheses. The anti-feature labels apply to every listed version of the corresponding app; “None listed” means the index declares no anti-features for those versions.
 
-| App                                                  | Package ID                | Listed versions (code)                         | Anti-features                                                                                                                                              |
-| ---------------------------------------------------- | ------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Dualist](../dualist/index.md)                       | `com.freetime.dualist`    | `1.1.8` (`10`), `1.1.7` (`9`)                  | None listed                                                                                                                                                |
-| [GeoWeather](../geoweather/index.md)                 | `com.freetime.geoweather` | `4.7.6` (`95`), `4.7.3` (`92`), `4.7.2` (`91`) | `TetheredNet`: relies on Open-Meteo (`open-meteo.com`).                                                                                                    |
-| [Luma Store](../luma-store/index.md)                 | `com.freetime.lumastore`  | `4.4.2` (`32`), `4.4.1` (`31`)                 | `NonFreeNet`: offers Google sign-in for users and GitHub or GitLab sign-in for developer features. Browsing and installing apps do not require an account. |
-| [SuperSMP Companion](../supersmp-companion/index.md) | `com.freetime.ssmpc`      | `2.0.1` (`23`)                                 | `NonFreeNet`: depends on the SuperSMP server (`supersmp.fun`).                                                                                             |
+| App | Package ID | Listed versions (code) | Anti-features |
+| --- | --- | --- | --- |
+| [Dualist](../dualist/index.md) | `com.freetime.dualist` | `1.1.8` (`10`), `1.1.7` (`9`) | None listed |
+| [GeoWeather](../geoweather/index.md) | `com.freetime.geoweather` | `4.7.7` (`96`), `4.7.6` (`95`), `4.7.3` (`92`) | `TetheredNet`: relies on Open-Meteo (`open-meteo.com`). |
+| [Luma Store](../luma-store/index.md) | `com.freetime.lumastore` | `4.4.2` (`32`), `4.4.1` (`31`) | `NonFreeNet`: offers Google sign-in for users and GitHub or GitLab sign-in for developer features. Browsing and installing apps do not require an account. |
+| [SuperSMP Companion](../supersmp-companion/index.md) | `com.freetime.ssmpc` | `2.0.1` (`23`) | `NonFreeNet`: depends on the SuperSMP server (`supersmp.fun`). |
 
-The versions and anti-features match the [hosted index v2](https://repo.free-time.me/fdroid/repo/index-v2.json) and the [checked-in index v2](https://github.com/FreetimeMaker/Repoitories/blob/83a386adc6cfdf7a689ab7fe1a622e0e65124996/fdroid/repo/index-v2.json) at revision `83a386a`. The former separate archive has been removed and is not part of this list. APK downloads and installations were not tested.
+On **2026-12-02**, the [hosted index v2](https://repo.free-time.me/fdroid/repo/index-v2.json) matched the [checked-in index v2](https://github.com/FreetimeMaker/Repoitories/blob/f05f334e7550c3b61d7afa678c740fa969c964b1/fdroid/repo/index-v2.json) byte for byte. Compared with `83a386a`, GeoWeather adds `4.7.7` (`96`) and drops `4.7.2` (`91`) from the main index; the app and version counts are unchanged. The former separate archive has been removed and is not part of this list. APK downloads and installations were not tested.
 
 ## Build CI changes
 

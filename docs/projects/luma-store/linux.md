@@ -14,12 +14,12 @@ The [APT](../repositories/apt.md) and [DNF / YUM](../repositories/dnf-yum.md) gu
 
 ## Build configuration
 
-| Item                 | Source declaration                                                                                                    |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Modules and target   | `:desktopApp` uses Kotlin/JVM and Compose Desktop; `:shared` uses Kotlin Multiplatform with only `jvm()` declared     |
-| Build tools          | Gradle wrapper **9.9.2**, Azul **JDK 21** Gradle daemon criteria, Kotlin **2.4.21**, Compose Multiplatform **1.12.2** |
-| Package              | `com.freetime.lumadevs`, package version **1.0.0**                                                                    |
-| Distribution formats | Linux `Deb` and `Rpm`; Windows `Exe` and `Msi`; no macOS package format declared                                      |
+| Item | Source declaration |
+| --- | --- |
+| Modules and target | `:desktopApp` uses Kotlin/JVM and Compose Desktop; `:shared` uses Kotlin Multiplatform with only `jvm()` declared |
+| Build tools | Gradle wrapper **9.9.2**, Azul **JDK 21** Gradle daemon criteria, Kotlin **2.4.21**, Compose Multiplatform **1.12.2** |
+| Package | `com.freetime.lumadevs`, package version **1.0.0** |
+| Distribution formats | Linux `Deb` and `Rpm`; Windows `Exe` and `Msi`; no macOS package format declared |
 
 No Android SDK or Android target was declared in that historical snapshot. The daemon JDK setting is not a minimum runtime or distribution support guarantee. The [repository README](https://github.com/FreetimeMaker/Luma-Store-Dekstop/blob/b765c2d5d4075ce4c4459773421f7b74701fd9a9/README.md) documents running from source with `./gradlew :desktopApp:run`; this is a development command, not an installer or a tested result.
 

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Work from the symptom below. Commands are suggested local checks, not outputs observed during this documentation review. Use your configured ports/origins; never include credentials in shared logs. Android and Website are covered by the [2026-11-30 review](./index.md#luma-store-source-review); backend-specific expectations retain historical pinned evidence and were not revalidated in this pass.
+Work from the symptom below. Commands are suggested local checks, not outputs observed during this documentation review. Use your configured ports/origins; never include credentials in shared logs. Website and backend expectations come from the [2026-12-02 source review](./index.md#luma-store-source-review); Android retains its 2026-11-30 pin.
 
 ## A source shows no apps or assets
 
@@ -11,6 +11,12 @@ Work from the symptom below. Commands are suggested local checks, not outputs ob
 **Fix:** Check retrieval, HTTP status, parsing and filtering independently. Android's Luma catalog is enabled by default, while built-in F-Droid/community sources are disabled by default.
 
 The current public catalog contains Android platform rows only. Tracked release resolution keeps APK assets only; a latest release without an `.apk` asset or a non-APK direct URL can produce an empty list. Linux/Windows packages and `package_format` filtering are not supported by this backend revision.
+
+## Browser games do not load
+
+If the catalog or developer list fails to load, check that the website points to the intended Supabase project and that the `browser_games` migration is applied. If a saved game is absent from the public list, check that it is **Published**, not **Draft**.
+
+If a listing loads but its player stays blank after you choose to load it, check that the HTTPS host permits iframe embedding (for example, its `Content-Security-Policy` and `X-Frame-Options`). The sandbox limits storage and other features; a game that runs in its own tab may not work embedded. See [Browser games](./browser-games.md).
 
 ## Website alias fails while the versioned API works
 

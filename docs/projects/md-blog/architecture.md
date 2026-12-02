@@ -36,4 +36,4 @@ Browser requests expose network information to the API. The stylesheet imports G
 
 ## Development checks
 
-After changing route logic, keep build and browser on the shared validator and add cases to `tests/site.test.js`. Local Markdown loader cases belong in `tests/local-posts.test.js`. For a renderer change, test malicious HTML as well as ordinary Markdown, and distinguish post sanitization from trusted homepage rendering. Run the [build/test sequence](./getting-started.md#getting-started-test-changes); this review inspected test structure but did not execute it.
+After changing route logic, keep build and browser on the shared validator and add cases to `tests/site.test.js`. Local Markdown loader cases belong in `tests/local-posts.test.js`. For a renderer change, test malicious HTML as well as ordinary Markdown, and distinguish post sanitization from trusted homepage rendering. Run the [build/test sequence](./getting-started.md#getting-started-test-and-formatting); this review inspected test structure but did not execute it.

@@ -51,6 +51,6 @@ Public clients may contain public/publishable Supabase configuration, never serv
 
 ## Source code
 
-- [Backend auth and Supabase clients](https://github.com/FreetimeMaker/All-API-Node/tree/e7010ad906104bd8e597634c6e0cf7718b88fd5e/src)
-- [Account/dashboard frontend](https://github.com/FreetimeMaker/All-API-FrontEnd)
+- [Backend auth and Supabase clients](https://github.com/FreetimeMaker/All-API-Node/tree/68258c4907d947ff5e34748dbf65120c15cd6d34/src)
+- [Account/dashboard frontend](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436)
 - [Standalone Luma website](https://github.com/FreetimeMaker/Luma-Store-Website)
