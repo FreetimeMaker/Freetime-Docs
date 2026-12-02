@@ -18,3 +18,8 @@
     svg:not(.nav-external-icon):not(.collapse-icon) {
     color: var(--summer-accent);
 }
+
+.summer-footer__inner > .summer-footer__user:only-child {
+    margin-inline: auto;
+    text-align: center;
+}

@@ -12,6 +12,10 @@
         "height": "32px"
     },
     "favicon": "assets/images/favicon.ico",
+    "footer": {
+        "branding": false,
+        "copyright": "© 2026 · Freetime Maker. Licensed under the GPL-v3.0"
+    },
     "theme": {
         "appearance": "system",
         "customCss": ["assets/css/material3.css", "assets/css/custom.css"],

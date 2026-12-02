@@ -1,4 +1,4 @@
-/* Material 3 Expressive styling; shared by current and archived documentation. */
+/* Material 3 Expressive with Liquid Glass navigation, shared by both docs versions. */
 :root {
     --md-primary: #00639b;
     --md-on-primary: #ffffff;
@@ -16,6 +16,10 @@
     --md-on-surface-variant: #42474e;
     --md-outline: #72777f;
     --md-outline-variant: #c2c7cf;
+    --md-glass-surface: rgb(249 249 252 / 83%);
+    --md-glass-highlight: rgb(255 255 255 / 85%);
+    --md-glass-edge: rgb(0 99 155 / 20%);
+    --md-glass-shadow: rgb(26 28 30 / 12%);
 }
 
 html[data-theme='dark'] {
@@ -35,6 +39,10 @@ html[data-theme='dark'] {
     --md-on-surface-variant: #c2c7cf;
     --md-outline: #8c9198;
     --md-outline-variant: #42474e;
+    --md-glass-surface: rgb(18 20 22 / 87%);
+    --md-glass-highlight: rgb(226 226 229 / 15%);
+    --md-glass-edge: rgb(150 203 255 / 25%);
+    --md-glass-shadow: rgb(0 0 0 / 32%);
 }
 
 /* Map the template and its plugin bridges onto the same paired roles. */
@@ -75,6 +83,45 @@ html[data-theme='dark'] {
 .summer-sidebar,
 .summer-footer {
     background: var(--md-surface-container-low);
+}
+
+/* Keep the drawer and article opaque; only the bar samples scrolling content. */
+.summer-template .summer-topbar {
+    background-image: linear-gradient(
+        116deg,
+        var(--md-glass-highlight),
+        transparent 44%,
+        var(--md-glass-edge)
+    );
+    border-bottom-color: var(--md-glass-edge);
+    box-shadow:
+        inset 0 1px var(--md-glass-highlight),
+        0 4px 18px var(--md-glass-shadow);
+}
+
+.summer-template .summer-search:not(:hover, :focus-visible) {
+    background-image: linear-gradient(var(--md-glass-highlight), transparent);
+    border-color: var(--md-glass-edge);
+    box-shadow: inset 0 1px var(--md-glass-highlight);
+}
+
+@supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
+    .summer-template .summer-topbar {
+        background-color: var(--md-glass-surface);
+        -webkit-backdrop-filter: blur(16px) saturate(145%);
+        backdrop-filter: blur(16px) saturate(145%);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    .summer-template .summer-topbar,
+    .summer-template .summer-search:not(:hover, :focus-visible) {
+        background-color: var(--md-surface-container-low);
+        background-image: none;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
 }
 
 .summer-search {
