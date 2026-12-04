@@ -1,12 +1,12 @@
 # Developer Dashboard
 
-The [Luma Store Website](https://github.com/FreetimeMaker/Luma-Store-Website) combines public Discover pages with the authenticated developer experience. The 2026-12-02 review verified GitHub HEAD [`7b69d4a21343ba28d1e3dfe17c21566dacd6ad50`](https://github.com/FreetimeMaker/Luma-Store-Website/tree/7b69d4a21343ba28d1e3dfe17c21566dacd6ad50) in a clean temporary clone; see [review scope and limits](./index.md#luma-store-source-review). It is separate from the developer pages in [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd).
+The [Luma Store Website](https://github.com/FreetimeMaker/Luma-Store-Website) combines public Discover pages with the authenticated developer experience. The 2026-12-04 review inspected pinned revision [`8d96f3c824d71fc466c2b6b2c08cef1264c08633`](https://github.com/FreetimeMaker/Luma-Store-Website/tree/8d96f3c824d71fc466c2b6b2c08cef1264c08633) in a clean temporary clone; see [review scope and limits](./index.md#luma-store-source-review). It is separate from the developer pages in [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd).
 
 The [Linux Developer Console](./linux.md) was documented as a separate Desktop JVM client for developer workflows at its historical 2026-11-25 pin; its current checkout, HEAD and status were not verified on 2026-11-30. The following Desktop description retains that historical evidence. It uses the same Luma Supabase project and calls the website API to submit already-hosted Android APKs and resubmit metadata edits. Its Linux packaging does not add Linux app publishing support. The [Android developer area](./android.md) shows published-app analytics and submission details, but no longer edits or resubmits listings.
 
 ## Stack
 
-- Next.js 16.4.6
+- Next.js 16.5.0
 - React 19.3.1
 - TypeScript
 - Tailwind CSS (`^4.3.5`)
@@ -28,9 +28,9 @@ Provider tokens are used for the matching forge only. A missing or expired provi
 
 The public navigation's **Developers** link opens `/login?next=/dashboard`. Its **Help** menu provides FAQs on browsing, source tracking, developer sign-in, submissions, updates, funding and privacy. Codeberg guidance explicitly asks developers to sign in with Codeberg and grant repository access for ownership/Write-access verification. This is source/UI guidance, not a verified OAuth or production-permissions test.
 
-## Publish a browser game
+## Publish a game
 
-Open **Browser games** from the dashboard to save or publish a listing for a game you host elsewhere. This is self-publishing, not Android APK submission or review. See [Browser games](./browser-games.md) for required fields, visibility and embedding constraints.
+Open **Games** from the dashboard to publish a browser, mobile or desktop listing with an external play or download URL. This is self-publishing, not Android APK submission or review. Edit a saved listing to view its game-service counts. See [Games](./browser-games.md) for URL rules, visibility and service limits.
 
 ## A practical publishing path
 

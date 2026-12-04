@@ -15,7 +15,7 @@ Compare the full fingerprint before trusting a downloaded key. If it differs, st
 | [License Generator](../license-generator/index.md) | `license-gen` | `1.3.0` | `all` | Offline CLI and GUI for generating open-source license files. |
 | [XMRiGUI](../xmrigui/index.md) | `xmrigui` | `2.2.0` | `amd64` | Graphical wrapper for XMRig. |
 
-Source: the [checked-in `stable/main` package index](https://github.com/FreetimeMaker/Repoitories/blob/f05f334e7550c3b61d7afa678c740fa969c964b1/apt/dists/stable/main/binary-amd64/Packages). `all` describes the package, not the architectures supported by this repository source. The [hosted package index](https://repo.free-time.me/apt/dists/stable/main/binary-amd64/Packages) matched the checked-in index byte for byte on **2026-12-02**. The two hosted DEBs matched the SHA-256 hashes in the Git LFS pointers at HEAD; installation and signature verification were not tested.
+Source: the [checked-in `stable/main` package index](https://github.com/FreetimeMaker/Repoitories/blob/3b3211bcfd859745e0b6d8f787a963ae7acc28e2/apt/dists/stable/main/binary-amd64/Packages). `all` describes the package, not the architectures supported by this repository source. The [hosted package index](https://repo.free-time.me/apt/dists/stable/main/binary-amd64/Packages) matched both the pinned index and the previous baseline (`f05f334`) byte for byte on **2026-12-04**. The APT release metadata was refreshed without changing the package list. Hosted DEBs, installation and signature verification were not tested in this review.
 
 ## Add the APT source
 

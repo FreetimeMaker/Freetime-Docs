@@ -1,6 +1,6 @@
 # Troubleshooting
 
-These checks follow the reviewed 4.0.2 source. Expected results below are diagnostic targets, not claims that builds, installations or public artifact requests were executed during this review. Run shell commands from the Freetime Core checkout unless noted.
+These checks follow the reviewed 4.1.0 source. Expected results below are diagnostic targets, not claims that builds, installations or public artifact requests were executed during this review. Run shell commands from the Freetime Core checkout unless noted.
 
 ## Gradle fails before compilation
 
@@ -13,17 +13,25 @@ cat gradle/gradle-daemon-jvm.properties
 cat local.properties
 ```
 
-**Expected:** the wrapper points to `gradle-9.9.2-bin.zip`; the criteria file requests `toolchainVersion=25`; Android SDK 37 is installed and the SDK path is configured. A missing `local.properties` is not itself an error if the SDK is configured through the environment. The launcher JDK shown by `java -version` is not necessarily the daemon JDK selected by Gradle.
+**Expected:** the wrapper points to `gradle-9.9.3-bin.zip`; the criteria file requests `toolchainVersion=25`; Android SDK 37.2 is installed and the SDK path is configured. A missing `local.properties` is not itself an error if the SDK is configured through the environment. The launcher JDK shown by `java -version` is not necessarily the daemon JDK selected by Gradle.
 
 **Fix:** make JDK 25 available to the daemon/toolchain resolver and configure the SDK in Android Studio or a local, untracked `sdk.dir` entry. Java output target 17 does not mean the daemon should run on JDK 17. Use the checked-in wrapper, not a system Gradle installation.
 
 ## A consumer cannot resolve a library
 
-**Check:** compare repository, root artifact names and variant metadata with [Getting Started](./getting-started.md). The source rejects the legacy remote uploader; 4.0.2 public availability is not verified. The root README no longer carries its old 4.0.0 warning, while the Notifications guide retains the historical incomplete-upload notice. Neither observation verifies repaired or republished artifacts.
+**Check:** compare repository, root artifact names and variant metadata with [Getting Started](./getting-started.md). The checked-in workflow stages and verifies locally and does not upload packages. The `v4.1.0` tag does not establish public artifact availability.
 
 **Expected:** a usable KMP publication includes `.module` metadata and both Android/desktop artifacts, not just a POM/root JAR. Android/desktop selection comes from the root coordinate, not a separately named target package.
 
 **Fix:** use local projects/sample until a complete release is verified. Keep Gradle Module Metadata enabled and align module versions. Do not fall back to unsupported 4.0.0, add publisher credentials to public consumers, or interpret a working local sample as proof of Maven availability.
+
+## Updater returns no usable update
+
+**Check:** pass a Store entry ID to `LumaUpdater`, not an Android package name. Check whether the result is `PackageMismatch`, `MissingVersionCode` or `UpToDate`; transport and API failures propagate separately.
+
+**Expected:** the entry must identify the installed Android app and provide a usable numeric version code greater than the installed code. A display version or download URL alone is insufficient.
+
+**Fix:** correct the Store ID, package metadata or numeric version code at the source. If an update exists but its URL is absent, do not treat that as an installable package. See [Updater](./modules.md#modules-updater).
 
 ## Notifications are silent or delayed
 
@@ -71,4 +79,4 @@ adb shell am start -n com.freetime.sample/.MainActivity
 
 **Fix:** run GUI integrations in a supported graphical session, show returned failures to the user, use one notification instance per directory and call suspending `shutdown()` on UI teardown. Do not call blocking `close()` on the AWT event thread or promise delivery while the app is closed.
 
-Source check **2026-12-02**: [root README](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/README.md), [Notifications guide](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/Notifications/README.md) and [publication tasks](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/build.gradle.kts). Diagnostic commands were not run; see the [review limits](./index.md#freetime-core-source-review).
+Source check **2026-12-04**: [root README](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/README.md), [Notifications guide](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/Notifications/README.md) and [publication tasks](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/build.gradle.kts). Diagnostic commands were not run; see the [review limits](./index.md#freetime-core-source-review).

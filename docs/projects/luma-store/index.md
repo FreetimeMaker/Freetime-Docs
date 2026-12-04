@@ -4,14 +4,14 @@ title: Luma Store
 
 # Luma Store
 
-Luma Store combines an Android app-store client, public web discovery, a browser-game catalog and an authenticated developer dashboard. Published catalog records, developer submissions and personally tracked release URLs are separate workflows—not three names for the same feed.
+Luma Store combines an Android app-store client, public web discovery, a multi-platform games catalog and an authenticated developer dashboard. Published catalog records, developer submissions and personally tracked release URLs are separate workflows—not three names for the same feed.
 
 ## Choose a task
 
 | You want to… | Start here |
 | --- | --- |
 | Browse apps or set up a checkout | [Getting Started](./getting-started.md) |
-| Play or publish a browser game | [Browser games](./browser-games.md) |
+| Play, download or publish a game | [Games](./browser-games.md) |
 | Explore the native clients | [Android](./android.md) or [Linux Developer Console](./linux.md) |
 | Publish an Android app | [Developer Dashboard](./developer-dashboard.md), then [App submissions](./submissions.md) |
 | Follow releases without submitting an app | [Sources](./sources.md) |
@@ -23,7 +23,7 @@ Luma Store combines an Android app-store client, public web discovery, a browser
 | Component / source | Evidence scope |
 | --- | --- |
 | [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android) | **4.4.3 (33)**; Android API **24+**, compile **37** minor API level **2**, target **37**; Kotlin **2.4.21**, AGP **9.5.3**, Freetime Core **4.0.2** |
-| [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website) | Package **1.0.0**; Next.js **16.4.6**, React **19.3.1**; discovery, browser games, tracked sources and developer dashboard |
+| [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website) | Package **1.0.0**; Next.js **16.5.0**, React **19.3.1**; discovery, browser/mobile/desktop games, tracked sources and developer dashboard |
 | [All-API-Node](https://github.com/FreetimeMaker/All-API-Node) | Package **2.8.1**, Supabase JS `^2.120.0`; `/v2/lumastore` catalog, profiles, ratings/reviews, favorites and APK resolver |
 | [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd) | Separate frontend; historically unavailable, current implementation/version unverified |
 | [Luma-Store-Dekstop](https://github.com/FreetimeMaker/Luma-Store-Dekstop) | Historical [Developer Console](./linux.md) pin only, package **1.0.0**; DEB/RPM and EXE/MSI declared then; current checkout/HEAD/status unknown |
@@ -36,7 +36,7 @@ The Android client enables the Luma catalog by default and can additionally read
 
 The website separates public app/developer pages from session-protected dashboard tools. Developers save drafts, verify a public forge repository, submit APK metadata for review, inspect status/history and manage profile/funding information. A `Pending` submission does not mean a published catalog record has changed.
 
-Browser games are hosted externally, listed separately on `/games` and self-published from `/dashboard/games`. They are not `store_apps` records or APK submissions.
+Browser, mobile and desktop games are listed separately at `/games` and self-published from `/dashboard/games`. Browser listings embed externally hosted games; mobile and desktop listings point to external downloads. They are not `store_apps` records or APK submissions.
 
 Tracked sources instead follow a latest forge release or a direct HTTPS APK URL. The website keeps this list in browser local storage; it is not the Android client's repository list or a submitted store listing.
 
@@ -45,6 +45,14 @@ Use a Luma Supabase user token for user-scoped operations, a matching forge toke
 :::
 
 ## Source review
+
+**2026-12-04, static source review.** Compared each documented baseline with the requested revision in a clean, detached temporary clone. The Android target was fetched by SHA from GitHub into its temporary clone; the other two targets were available from local clones. These are pinned comparisons, not deployment or remote branch-tip checks.
+
+- **Android:** [`a993657…59287a4` comparison](https://github.com/FreetimeMaker/Luma-Store-Android/compare/a9936572f7749dccbd188f2098f5d3510a088256...59287a49d3b225fc5cd4387bb949e6813b66aa4a), ending at [`59287a49d3b225fc5cd4387bb949e6813b66aa4a`](https://github.com/FreetimeMaker/Luma-Store-Android/tree/59287a49d3b225fc5cd4387bb949e6813b66aa4a). Two localization commits change only `app/src/main/res/values-de/strings.xml`. Version 4.4.3 (33), the build configuration and the catalog implementation are unchanged.
+- **Website:** [`7b69d4a…8d96f3c` comparison](https://github.com/FreetimeMaker/Luma-Store-Website/compare/7b69d4a21343ba28d1e3dfe17c21566dacd6ad50...8d96f3c824d71fc466c2b6b2c08cef1264c08633), ending at [`8d96f3c824d71fc466c2b6b2c08cef1264c08633`](https://github.com/FreetimeMaker/Luma-Store-Website/tree/8d96f3c824d71fc466c2b6b2c08cef1264c08633). Adds browser/mobile/desktop listings, platform-neutral game services and daily aggregate analytics. The full web catalog reads `games`; legacy GET stays browser-only, while authenticated POST accepts all three platforms. The diff also includes broad formatting and tooling changes: Next.js is 16.5.0; React 19.3.1 and Supabase JS `^2.120.0` remain unchanged.
+- **Backend:** [`68258c4…cfc6f9c` comparison](https://github.com/FreetimeMaker/All-API-Node/compare/68258c4907d947ff5e34748dbf65120c15cd6d34...cfc6f9cb67719b4716ea78e0fea8623ebf2103e9), ending at [`cfc6f9cb67719b4716ea78e0fea8623ebf2103e9`](https://github.com/FreetimeMaker/All-API-Node/tree/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9). Only the README and package manifests changed. Axios moves to `^1.22.0`, and esbuild scripts are allowed. Package version 2.8.1, Supabase JS `^2.120.0`, Express routes and the Android-only catalog/resolver contract are unchanged.
+
+Desktop and the separate All-API-FrontEnd were not rechecked. No upstream builds, dependency resolution, migrations, live API/OAuth, downloads or playback were verified.
 
 **2026-12-02 (GitHub source review), static and read-only.** Compared the previous documented pins with the default-branch HEADs in two clean temporary GitHub clones:
 

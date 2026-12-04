@@ -42,7 +42,7 @@ npm install
 npm run dev
 ```
 
-The website uses Next.js **16.4.6**, React **19.3.1**, TypeScript and Tailwind CSS 4. Configure:
+The website uses Next.js **16.5.0**, React **19.3.1**, TypeScript and Tailwind CSS 4. Configure:
 
 | Variable | Purpose |
 | --- | --- |
@@ -53,13 +53,13 @@ The website uses Next.js **16.4.6**, React **19.3.1**, TypeScript and Tailwind C
 
 The example no longer lists `RESEND_API_KEY`, `EMAIL_FROM` or `LUMA_STATUS_WEBHOOK_SECRET`. The email provider and status webhook still read those server-only settings; configure them separately if you use those features.
 
-Use the same intended Supabase project across clients and dashboard. Public discovery and developer operations rely on the corresponding schema, policies and RPCs; installing dependencies does not provision those automatically. To use `/games` or `/dashboard/games`, apply the [browser games migration](./browser-games.md#browser-games-website-api) to that project. The website no longer ships the Supabase CLI as an npm dependency.
+Use the same intended Supabase project across clients and dashboard. Public discovery and developer operations rely on the corresponding schema, policies and RPCs; installing dependencies does not provision those automatically. To use `/games` or `/dashboard/games`, apply the [website migrations in order](./browser-games.md#games-schema-and-game-services) to that project. The website no longer ships the Supabase CLI as an npm dependency.
 
 Never place privileged values in `NEXT_PUBLIC_*` variables.
 
 ## Public store API
 
-The versioned Android catalog routes below were rechecked at the [2026-12-02 backend pin](./index.md#luma-store-source-review). The website serves a separate [browser games API](./browser-games.md).
+The versioned Android catalog routes below were rechecked at the [2026-12-04 backend pin](./index.md#luma-store-source-review). The website serves a separate [games API](./browser-games.md#games-website-api).
 
 The [All API backend](https://github.com/FreetimeMaker/All-API-Node) mounts:
 

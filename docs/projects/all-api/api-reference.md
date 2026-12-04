@@ -1,6 +1,6 @@
 # API Reference
 
-Backend package: **2.8.1**. Paths below are the mounts in [All-API-Node `68258c4907d947ff5e34748dbf65120c15cd6d34`](https://github.com/FreetimeMaker/All-API-Node/tree/68258c4907d947ff5e34748dbf65120c15cd6d34/src). They do not start with `/api`.
+Backend package: **2.8.1**. Paths below are the mounts in [All-API-Node `cfc6f9cb67719b4716ea78e0fea8623ebf2103e9`](https://github.com/FreetimeMaker/All-API-Node/tree/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9/src). They do not start with `/api`.
 
 ## Entry point and version information
 

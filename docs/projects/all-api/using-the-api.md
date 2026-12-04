@@ -32,7 +32,7 @@ async function api(path, options = {}) {
 }
 ```
 
-The helper is a documentation integration example derived from the [mounted handlers](https://github.com/FreetimeMaker/All-API-Node/blob/68258c4907d947ff5e34748dbf65120c15cd6d34/src/v2/lumastore/store.js), not a copied SDK or a live-tested request. It returns `null` for empty/non-JSON bodies and includes the parsed error body when available. Add cancellation/timeouts and runtime response validation appropriate to your application.
+The helper is a documentation integration example derived from the [mounted handlers](https://github.com/FreetimeMaker/All-API-Node/blob/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9/src/v2/lumastore/store.js), not a copied SDK or a live-tested request. It returns `null` for empty/non-JSON bodies and includes the parsed error body when available. Add cancellation/timeouts and runtime response validation appropriate to your application.
 
 ## Authentication
 

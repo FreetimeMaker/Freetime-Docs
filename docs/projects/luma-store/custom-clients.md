@@ -2,13 +2,13 @@
 
 A custom mobile, desktop, CLI or web client can browse the public catalog without reusing the official UI. The host platform does not change the current catalog's Android-only distribution scope.
 
-The Android app API below was rechecked at the 2026-12-02 backend pin. Browser games are separate: integrate the [website games API](./browser-games.md#browser-games-website-api), not `/v2/lumastore`. See [review scope](./index.md#luma-store-source-review).
+The Android app API below was rechecked at the 2026-12-04 backend pin. Games are separate from `/v2/lumastore`. The [website games API](./browser-games.md#games-website-api) lists only browser games on GET, but accepts browser, mobile and desktop listings on authenticated POST. See [review scope](./index.md#luma-store-source-review).
 
 ## Source code
 
-- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/blob/68258c4907d947ff5e34748dbf65120c15cd6d34/src/v2/lumastore/store.js) — backend contract.
-- [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android/tree/a9936572f7749dccbd188f2098f5d3510a088256) — native client and F-Droid adapters.
-- [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website/tree/7b69d4a21343ba28d1e3dfe17c21566dacd6ad50) — web client and developer workflow.
+- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/blob/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9/src/v2/lumastore/store.js) — backend contract.
+- [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android/tree/59287a49d3b225fc5cd4387bb949e6813b66aa4a) — native client and F-Droid adapters.
+- [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website/tree/8d96f3c824d71fc466c2b6b2c08cef1264c08633) — web client and developer workflow.
 
 ## Public API
 
@@ -22,7 +22,7 @@ GET /v2/lumastore/apps/:id/ratings
 GET /v2/lumastore/apps/:id/reviews
 ```
 
-The [backend handlers](https://github.com/FreetimeMaker/All-API-Node/blob/68258c4907d947ff5e34748dbf65120c15cd6d34/src/v2/lumastore/store.js) define the contract. The list endpoint returns an array and accepts `category` (category ID), `platform` and `search` (name matching). It excludes archived apps and normalizes platform rows to Android only. Linux/Windows filters do not return matching apps. `/package-formats` and `package_format` are not implemented.
+The [backend handlers](https://github.com/FreetimeMaker/All-API-Node/blob/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9/src/v2/lumastore/store.js) define the contract. The list endpoint returns an array and accepts `category` (category ID), `platform` and `search` (name matching). It excludes archived apps and normalizes platform rows to Android only. Linux/Windows filters do not return matching apps. `/package-formats` and `package_format` are not implemented.
 
 App detail requests require the catalog's store app ID. Ratings, reviews and per-app favorites resolve either a UUID or a package name. Do not apply that flexible identifier contract to app details.
 

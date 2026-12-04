@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Work from the symptom below. Commands are suggested local checks, not outputs observed during this documentation review. Use your configured ports/origins; never include credentials in shared logs. Website and backend expectations come from the [2026-12-02 source review](./index.md#luma-store-source-review); Android retains its 2026-11-30 pin.
+Work from the symptom below. Commands are suggested local checks, not outputs observed during this documentation review. Use your configured ports/origins; never include credentials in shared logs. Expectations come from the [2026-12-04 source review](./index.md#luma-store-source-review).
 
 ## A source shows no apps or assets
 
@@ -12,11 +12,13 @@ Work from the symptom below. Commands are suggested local checks, not outputs ob
 
 The current public catalog contains Android platform rows only. Tracked release resolution keeps APK assets only; a latest release without an `.apk` asset or a non-APK direct URL can produce an empty list. Linux/Windows packages and `package_format` filtering are not supported by this backend revision.
 
-## Browser games do not load
+## Games or service counts do not load
 
-If the catalog or developer list fails to load, check that the website points to the intended Supabase project and that the `browser_games` migration is applied. If a saved game is absent from the public list, check that it is **Published**, not **Draft**.
+If the catalog or developer list fails to load, check that the website points to the intended Supabase project and that the [website migrations](./browser-games.md#games-schema-and-game-services) have been applied in order. If a saved game is absent from the public list, check that it is **Published**, not **Draft**.
 
-If a listing loads but its player stays blank after you choose to load it, check that the HTTPS host permits iframe embedding (for example, its `Content-Security-Policy` and `X-Frame-Options`). The sandbox limits storage and other features; a game that runs in its own tab may not work embedded. See [Browser games](./browser-games.md).
+If a listing loads but its player stays blank after you choose to load it, check that the HTTPS host permits iframe embedding (for example, its `Content-Security-Policy` and `X-Frame-Options`). The sandbox limits storage and other features; a game that runs in its own tab may not work embedded. Mobile and desktop listings use an external download link, not the player.
+
+If service counts fail to load, check that you are signed in as the listing owner and that the project exposes `game_service_counts`. Zero counts are expected until a trusted backend records data.
 
 ## Website alias fails while the versioned API works
 
@@ -92,7 +94,7 @@ If a listing loads but its player stays blank after you choose to load it, check
 
 **Expected:** Type-check and lint should finish successfully before investigating a production build. The first failure identifies the next issue; these commands have not been run for this documentation review.
 
-**Fix:** Configure `.env.local` from the [website's example](https://github.com/FreetimeMaker/Luma-Store-Website/blob/ff8504f3d54ffa3cd2ac6035f94c342dc7acbca4/.env.example). Run the declared checks in order:
+**Fix:** Configure `.env.local` from the [website's example](https://github.com/FreetimeMaker/Luma-Store-Website/blob/8d96f3c824d71fc466c2b6b2c08cef1264c08633/.env.example). Run the declared checks in order:
 
 ```bash
 npm run type-check

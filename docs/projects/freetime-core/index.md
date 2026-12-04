@@ -4,7 +4,7 @@ title: Freetime Core
 
 # Freetime Core
 
-Modular Kotlin Multiplatform building blocks for Android and desktop JVM applications. Adopt only the libraries you need; no Freetime account or Luma Store installation is required. The project uses open-source dependencies and is licensed under [GPL-3.0](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/LICENSE).
+Modular Kotlin Multiplatform building blocks for Android and desktop JVM applications. Adopt only the libraries you need; no Freetime account or Luma Store installation is required. The project uses open-source dependencies and is licensed under [GPL-3.0](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/LICENSE).
 
 [Get started](./getting-started.md) · [Source code](https://github.com/FreetimeMaker/Freetime-Core)
 
@@ -12,18 +12,18 @@ Modular Kotlin Multiplatform building blocks for Android and desktop JVM applica
 
 | Setting | Inspected value |
 | --- | --- |
-| Library version | **4.0.2** (KMP release line; replaces Android-only 3.2.0) |
+| Library version | **4.1.0** (KMP release line; replaces Android-only 3.2.0) |
 | Platforms | Android API 24+ and desktop JVM; no supported iOS/web targets |
-| Android compile / sample target SDK | 37 / 37 |
-| Toolchain | Gradle wrapper 9.9.2; Gradle daemon JDK 25; JVM toolchain/output 17 |
-| Android Compose catalog pins | Compose BOM 2026.11.01; Material 3 1.5.0 |
-| Plugins | Kotlin 2.4.21, AGP 9.5.3, Compose Multiplatform 1.12.2 |
-| Android sample | `:Sample-android`, version code 7 |
+| Android compile / sample target SDK | 37.2 / 37 |
+| Toolchain | Gradle wrapper 9.9.3; Gradle daemon JDK 25; JVM toolchain/output 17 |
+| Android Compose catalog pins | Compose BOM 2026.12.00; Material 3 1.5.0 |
+| Plugins | Kotlin 2.5.0, AGP 9.5.3, Compose Multiplatform 1.13.0 |
+| Android sample | `:Sample-android`, version code 8 |
 
-Evidence: [version catalog](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/gradle/libs.versions.toml) · [Android build](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/Sample/androidApp/build.gradle.kts) · [wrapper properties](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/gradle/wrapper/gradle-wrapper.properties) · [daemon criteria](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/gradle/gradle-daemon-jvm.properties).
+Evidence: [version catalog](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/gradle/libs.versions.toml) · [Android build](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/Sample/androidApp/build.gradle.kts) · [wrapper properties](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/gradle/wrapper/gradle-wrapper.properties) · [daemon criteria](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/gradle/gradle-daemon-jvm.properties).
 
 ::: callout warning "Publication is not verified"
-4.0.2 is the current source version, not a confirmed public download. The source build stages locally and rejects the legacy remote uploader. The current [root README](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/README.md) no longer contains the old 4.0.0 upload warning; removing that warning is not evidence that artifacts were repaired or republished. The [Notifications guide](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/Notifications/README.md) still records the incomplete historical upload. Upstream classifies versions below 4.0.1 as unsupported and JitPack-only; hosting was not checked. Prefer local samples until a complete publication is verified.
+4.1.0 is the current source version and `v4.1.0` points to the reviewed commit, but neither establishes Maven availability. The [build workflow](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/.github/workflows/build.yml) builds and validates a local Maven tree before its tag step; it does not upload packages. The [Notifications guide](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/Notifications/README.md) records the incomplete historical 4.0.0 upload. Upstream classifies versions below 4.0.1 as unsupported and JitPack-only; hosting was not checked. Prefer local samples until a complete publication is verified.
 :::
 
 ## Choose a module
@@ -36,6 +36,9 @@ Evidence: [version catalog](https://github.com/FreetimeMaker/Freetime-Core/blob/
 | `Donations` | Donation UI, wallet and clipboard helpers; host-owned QR encoding |
 | `FreetimeWarn` | Configurable warning UI and persistent acknowledgements |
 | `Notifications` | Local GitHub/F-Droid update, changelog and developer-blog polling |
+| `Store` | Public Luma Store catalog, app details and ratings |
+| `Updater` | Check Android release metadata from Luma Store or a host-supplied source |
+| `Games` | Game-scoped player services with a host-supplied backend |
 | `Sample` / `Sample-android` | Shared sample/desktop entry point and thin Android host |
 
 [Modules](./modules.md) explains platform capabilities and integration contracts.
@@ -55,8 +58,8 @@ For 2.x integrations, replace removed generic glass modifiers and containers wit
 
 ## Source review
 
-Reviewed **2026-12-02** in a clean temporary clone of GitHub HEAD [`06a4b7523cf087659b1c727a3464da376fea27a6`](https://github.com/FreetimeMaker/Freetime-Core/tree/06a4b7523cf087659b1c727a3464da376fea27a6). The six project pages pin their source links to this revision.
+Reviewed **2026-12-04** in a clean temporary clone of GitHub HEAD [`b97382d07475c4a35bf4a40c4ee7c5223f855c6b`](https://github.com/FreetimeMaker/Freetime-Core/tree/b97382d07475c4a35bf4a40c4ee7c5223f855c6b). The six project pages pin their source links to this revision.
 
-The [diff from `1d064fa4`](https://github.com/FreetimeMaker/Freetime-Core/compare/1d064fa4a515ed331a52df723a5544907d5a4f10...06a4b7523cf087659b1c727a3464da376fea27a6) changes only `gradle/libs.versions.toml`, bumping AGP from 9.5.2 to 9.5.3. The library remains at 4.0.2 and the Android sample version code remains 7. No API, sample, or publication configuration changes were present in this diff.
+The [diff from `06a4b752` (4.0.2)](https://github.com/FreetimeMaker/Freetime-Core/compare/06a4b7523cf087659b1c727a3464da376fea27a6...b97382d07475c4a35bf4a40c4ee7c5223f855c6b) adds `Store`, `Updater` and `Games`, raises the compile SDK from 37 to 37.2 and the Android sample version code from 7 to 8, and updates Gradle, Kotlin and Compose pins. It also reformats existing Kotlin sources and replaces remote publishing tooling with local staging verification. CI now reads the release version from the version catalog; AGP remains at 9.5.3.
 
 Static inspection only: no Gradle/build/test tasks, device or desktop execution, live API requests, artifact resolution/downloads, CI execution or network publication. Upstream-reported build and release results were not independently verified. Source coordinates, staging logic and documentation changes do not establish Maven/JitPack availability, corrected hosted metadata or runtime compatibility.

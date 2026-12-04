@@ -20,7 +20,7 @@ All API is the Express backend for shared Freetime Maker services. A separate Ne
 
 | Component | Source declaration / scope |
 | --- | --- |
-| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/68258c4907d947ff5e34748dbf65120c15cd6d34) | Package **2.8.1**, CommonJS, Express **^5.3.0**; `npm start`; no Node engine constraint declared |
+| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9) | Package **2.8.1**, CommonJS, Express **^5.3.0**; `npm start`; no Node engine constraint declared |
 | Backend mounts | `/v1` and `/v2`: health, generic Supabase auth and Wallora; v2 additionally provides Luma Store and MD-Blog |
 | [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) | Package **2.2.0**, Next.js **16.4.6**, React **19.3.1**; see [frontend setup](./getting-started.md#getting-started-optional-accountdashboard-frontend) |
 | Luma distribution | Android platform metadata and APK release assets; not a Linux/Windows package catalog |
@@ -36,6 +36,8 @@ The Android client uses `https://api.free-time.me/v2/lumastore`; the standalone 
 :::
 
 ## Source review
+
+**Backend GitHub HEAD comparison, 2026-12-04.** Compared [All-API-Node `cfc6f9cb67719b4716ea78e0fea8623ebf2103e9`](https://github.com/FreetimeMaker/All-API-Node/tree/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9) with the previous docs pin `68258c4907d947ff5e34748dbf65120c15cd6d34` in a read-only temporary clone. Only `README.md`, `package.json` and `package-lock.json` changed. The README removed its project-structure section; the manifest bumps Axios to `^1.22.0` and adds `allowScripts.esbuild: true`. The lockfile resolves Axios `1.22.0` and removes `proxy-from-env`. The backend remains at package **2.8.1**; the start command, routes, handlers and migrations did not change. No dependencies were installed, and no builds, tests or deployment checks were run. The frontend was not re-reviewed and retains its existing pin.
 
 **GitHub HEAD comparison, 2026-12-02.** Inspected clean temporary clones, read-only.
 

@@ -2,7 +2,7 @@
 
 ## Source code and stack
 
-- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/68258c4907d947ff5e34748dbf65120c15cd6d34): package **2.8.1**, CommonJS, Express ^5.3.0, Supabase JavaScript ^2.120.0, Axios ^1.21.1, CORS, dotenv ^18.0.10, Helmet and JSON Web Tokens; esbuild is a development dependency.
+- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9): package **2.8.1**, CommonJS, Express ^5.3.0, Supabase JavaScript ^2.120.0, Axios ^1.22.0, CORS, dotenv ^18.0.10, Helmet and JSON Web Tokens; esbuild is a development dependency and is explicitly allowed to run lifecycle scripts in `package.json`.
 - [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436): package **2.2.0**, Next.js **16.4.6** App Router, React **19.3.1**, TypeScript ^7, Tailwind CSS 4, Supabase SSR ^0.12.7 and Supabase JavaScript ^2.120.0.
 
 The backend package no longer declares Appwrite, TweetNaCl, Umi or Metaplex Bubblegum dependencies. The current routers do not mount GeoWeather, F-Port or Arcade.

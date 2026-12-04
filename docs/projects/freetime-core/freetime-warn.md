@@ -7,10 +7,10 @@
 ## Dependency
 
 ```kotlin
-implementation("com.freetime:FreetimeWarn:4.0.2")
+implementation("com.freetime:FreetimeWarn:4.1.0")
 ```
 
-This is the intended 4.0.2 coordinate after complete publication, not a verified download.
+This is the intended 4.1.0 coordinate after complete publication, not a verified download.
 
 Add [`https://repo.free-time.me/maven/`](../repositories/maven-gradle.md) as described in [Getting Started](./getting-started.md). The current UI uses Material 3 directly, not the removed Freetime-prefixed Design components.
 
@@ -149,6 +149,6 @@ The dialog uses Material 3 `AlertDialog`, `Text`, `TextButton` and `MaterialThem
 
 FreetimeWarn intentionally does not make persistence/UI depend on one permanent policy statement. Platform and distribution requirements can change over time. Apps should keep their user-facing warning text and Learn more destination current for the information they intend to communicate.
 
-[Shared warning API](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/FreetimeWarn/src/commonMain/kotlin/com/freetime/warn/FreetimeWarn.kt) · [Integration setup](./getting-started.md)
+[Shared warning API](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/FreetimeWarn/src/commonMain/kotlin/com/freetime/warn/FreetimeWarn.kt) · [Integration setup](./getting-started.md)
 
-Source check **2026-12-02** at the revision linked above. Examples and persistence contracts were inspected statically, not compiled or exercised; dependency hosting was not checked. See the [review limits](./index.md#freetime-core-source-review).
+Source check **2026-12-04** at the revision linked above. Examples and persistence contracts were inspected statically, not compiled or exercised; dependency hosting was not checked. See the [review limits](./index.md#freetime-core-source-review).

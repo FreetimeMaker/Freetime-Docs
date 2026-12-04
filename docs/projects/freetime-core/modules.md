@@ -1,6 +1,6 @@
 # Modules
 
-Freetime Core **4.0.2** provides six selectable Android/desktop JVM libraries. Use case-sensitive `com.freetime:<Module>:4.0.2` coordinates only after complete publication is verified; for now prefer the local sample. [Getting Started](./getting-started.md) covers repositories and KMP metadata.
+Freetime Core **4.1.0** provides nine selectable Android/desktop JVM libraries. Use case-sensitive `com.freetime:<Module>:4.1.0` coordinates only after complete publication is verified; for now prefer the local sample. [Getting Started](./getting-started.md) covers repositories and KMP metadata.
 
 | Module | Android | Desktop JVM |
 | --- | --- | --- |
@@ -10,6 +10,9 @@ Freetime Core **4.0.2** provides six selectable Android/desktop JVM libraries. U
 | `Donations` | Clipboard and wallet intents | AWT clipboard/registered URI handlers |
 | `FreetimeWarn` | Shared UI; SharedPreferences | Shared UI; Java Preferences |
 | `Notifications` | WorkManager, DataStore, native channels | In-process polling, atomic JSON, AWT tray |
+| `Store` | Public HTTPS catalog, app details and ratings | Same public catalog API |
+| `Updater` | Compare an Android release with the installed app | Compare Android releases with explicit installed-version inputs |
+| `Games` | Shared game service API; host provides backend | Same backend contract |
 
 ## Core
 
@@ -109,14 +112,26 @@ Desktop uses atomic JSON storage and AWT tray delivery, not WorkManager or nativ
 
 Periodic polling defaults to six hours, with a 15-minute minimum, and Android can delay execution. DataStore persists configuration and up to 500 seen IDs per source/category. The first successful check is a silent baseline by default, even for an empty feed; failed fetches do not establish it. Permission/channel-blocked or posting-limit-deferred entries remain pending after that baseline. This bounded history is not a complete archive.
 
-Requests require HTTPS without embedded credentials. Public services receive ordinary network requests and the device's public IP; unauthenticated GitHub rate limits apply. No tracking token is needed. Inspect `failures` instead of interpreting an empty notification tray as proof of no new content. See the pinned [upstream integration guide](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/Notifications/README.md) for full configuration and networking limits.
+Requests require HTTPS without embedded credentials. Public services receive ordinary network requests and the device's public IP; unauthenticated GitHub rate limits apply. No tracking token is needed. Inspect `failures` instead of interpreting an empty notification tray as proof of no new content. See the pinned [upstream integration guide](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/Notifications/README.md) for full configuration and networking limits.
 
 ## Sample
 
 `:Sample` contains shared Compose UI and the desktop entry point; `:Sample-android` is the Android application host. Neither is a published library dependency.
 
+## Store
+
+`LumaStoreClient` reads public catalog data from `api.free-time.me` without a Luma Store installation, account or API key. Use `listApps()` to find entries and pass the returned Store ID, not the Android package name, to `getApp()` or `getRating()`. The Android library supplies `INTERNET`. Calls run on an I/O dispatcher; the host handles `LumaStoreHttpException`, network failures and invalid responses. The client does not cache, retry, download or install. See the pinned [Store guide](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/Store/README.md).
+
+## Updater
+
+`LumaUpdater` uses `Store` to check Android release metadata. On Android, `checkInstalledApp(context, storeId)` reads the host app identity and version; shared or desktop code can pass explicit inputs to `check(storeId, packageName, installedVersionCode)`. This is not a desktop app updater. Results distinguish a newer version, up-to-date, package mismatch and missing version code. A newer release may not have a download URL. For another metadata source, supply an `AndroidReleaseSource` to `AppUpdater`. The host owns error handling and scheduling; the module does not download, verify or install packages. See the pinned [Updater guide](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/Updater/README.md).
+
+## Games
+
+`LumaGames(backend).forGame(gameId)` binds a `GameServices` instance for achievements, revisioned saves, currency, analytics, an in-game inbox, Live Ops, external player links and leaderboards. The host implements `GamesBackend` and `GameServices`; the library ships no HTTP adapter or player-data store. Game binding is not an authorization boundary: enforce game/player authorization and validate writes on the server. Inbox messages are fetched in-app, not delivered as OS push notifications. See the pinned [Games guide](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/Games/README.md) and [self-hosted backend contract](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/Games/BACKEND.md).
+
 ## Independence
 
 No module requires a Freetime account or Luma Store installation. Apps can adopt only the modules they need. Notifications needs network access to its configured public sources; its optional developer-message source defaults to the Freetime blog API, not a notification backend.
 
-Source check **2026-12-02**: [module/platform guide](https://github.com/FreetimeMaker/Freetime-Core/blob/06a4b7523cf087659b1c727a3464da376fea27a6/README.md). Platform capabilities and examples describe source contracts, not tested runtime behavior or verified downloads; see the [review limits](./index.md#freetime-core-source-review).
+Source check **2026-12-04**: [module/platform guide](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/README.md). Platform capabilities and examples describe source contracts, not tested runtime behavior or verified downloads; see the [review limits](./index.md#freetime-core-source-review).

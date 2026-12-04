@@ -19,9 +19,11 @@ The main F-Droid repository lists four apps and eight versions. Version codes ar
 | [Luma Store](../luma-store/index.md) | `com.freetime.lumastore` | `4.4.2` (`32`), `4.4.1` (`31`) | `NonFreeNet`: offers Google sign-in for users and GitHub or GitLab sign-in for developer features. Browsing and installing apps do not require an account. |
 | [SuperSMP Companion](../supersmp-companion/index.md) | `com.freetime.ssmpc` | `2.0.1` (`23`) | `NonFreeNet`: depends on the SuperSMP server (`supersmp.fun`). |
 
-On **2026-12-02**, the [hosted index v2](https://repo.free-time.me/fdroid/repo/index-v2.json) matched the [checked-in index v2](https://github.com/FreetimeMaker/Repoitories/blob/f05f334e7550c3b61d7afa678c740fa969c964b1/fdroid/repo/index-v2.json) byte for byte. Compared with `83a386a`, GeoWeather adds `4.7.7` (`96`) and drops `4.7.2` (`91`) from the main index; the app and version counts are unchanged. The former separate archive has been removed and is not part of this list. APK downloads and installations were not tested.
+On **2026-12-04**, the [hosted index v2](https://repo.free-time.me/fdroid/repo/index-v2.json) matched the [checked-in index v2](https://github.com/FreetimeMaker/Repoitories/blob/3b3211bcfd859745e0b6d8f787a963ae7acc28e2/fdroid/repo/index-v2.json) byte for byte. Compared with `f05f334`, the app and version list and its anti-feature labels are unchanged. GeoWeather `4.7.2` (`91`) was removed from the build recipes; it was already absent from the baseline index. The former separate archive has been removed and is not part of this list. APK downloads and installations were not tested.
 
-## Build CI changes
+## Build CI
+
+- The publishing checkout now enables Git LFS to fetch APK contents. All eight indexed APK paths are tracked as LFS pointers at the pinned commit.
 
 - Before staging an automatic metadata update, CI checks the source revisions for enabled new or changed recipes and the candidate current recipe. If their Gradle or TOML configuration references `repo.free-time.me/maven`, CI restores that app's previous metadata and skips its update. This filter applies to F-Droid update CI, not to Maven clients or published artifacts.
 - Automatic updates are staged as artifacts. Before writing candidate metadata to `main`, CI scans and test-builds new or changed recipes and the candidate current version in the official F-Droid buildserver container. Scanner errors, build failures, missing APKs, and reference APK mismatches block the batch. Stale or historical updates are checked again before applying them.
