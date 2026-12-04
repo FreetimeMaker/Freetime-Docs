@@ -1,6 +1,6 @@
 # Authentication
 
-All API uses Supabase authentication. Distinguish a Supabase user access token from a forge provider token: they serve different purposes and are not interchangeable.
+The ASP.NET Core backend uses Supabase Auth exclusively; it does not issue its own JWTs or maintain local accounts, sessions or linked identities. Distinguish Supabase user access tokens from forge provider tokens and server-only secrets.
 
 ## User authentication
 
@@ -12,17 +12,22 @@ Protected operations expect:
 Authorization: Bearer <supabase-access-token>
 ```
 
-Generic auth routes validate users against the generic Supabase project. Luma Store ratings and favorites validate against the dedicated Luma Store project and perform user-scoped database access with that token. A valid token from another project is not sufficient.
+Generic auth and Wallora validate against the generic Supabase project. Luma Store ratings, favorites and game publishing validate against the dedicated Luma project. A valid token from another project is not sufficient. User-scoped writes (including ratings, favorites and Wallora) forward the validated user's token to Supabase; game publishing instead uses a dedicated Luma service key after authenticating the user and enforcing ownership. Auth compatibility endpoints use `Cache-Control: no-store`.
 
 ## Start a generic OAuth login
 
 `GET /v2/auth/login?provider=github` and `GET /v2/auth/login/github` initiate a browser redirect. `POST /v2/auth/login` accepts JSON with `provider`, optional `redirectTo` and `next`; a non-HTML request receives `redirectUrl` and `redirectTo`. Provider availability still depends on the generic Supabase project's configuration.
 
-:::callout warning Configure an explicit callback
-The inspected login helper defaults to `/api/v1/auth/callback`, including when called through v2. That legacy path is **not** mounted by the direct Express app. Set `redirectTo` to your actual mounted callback (for example your backend origin plus `/v2/auth/callback`) and allow that URL in Supabase. `SUPABASE_DEFAULT_REDIRECT` supplies the default base origin, not a correction to the legacy callback suffix. A production rewrite could mask this mismatch; none was verified.
-:::
+The default callback is `/api/v1/auth/callback`, including when login starts through v2. That legacy URL now works directly on the backend. The base comes from `SUPABASE_DEFAULT_REDIRECT` or the request origin. Allow the actual callback URL in Supabase. For HTTP(S) redirects, the API permits its own origin, the origin of `SUPABASE_DEFAULT_REDIRECT`, and origins listed in `SUPABASE_ALLOWED_REDIRECT_ORIGINS` (comma separated); it also supports the existing `geoweather://` deep link. Configure only trusted destinations. The login helper appends `next` automatically only for the legacy callback URL when it does not already have a `next` parameter.
 
-`GET /auth/callback` serves the browser callback page; `POST /auth/callback` accepts `access_token` and optional `refresh_token` and validates the user. These suffixes exist under both versions. Clear local session state on logout; the logout handler's success response alone is not evidence that every previously issued access token has become unusable.
+`GET /auth/callback` serves the browser callback page. `POST /auth/callback` validates `access_token` with Supabase and returns it with the user and any supplied `refresh_token`; it does not refresh the session. Both suffixes exist under both versions. The browser callback hands tokens off in the destination fragment, not browser local storage. Manage sessions with the Supabase SDK.
+
+## Linked identities and logout
+
+- `GET /auth/me` returns `{ user, linkedAccounts }`; `GET /auth/linked-accounts` returns `{ count, accounts }`. Both read the current Supabase user's `identities`.
+- `POST /auth/link-account` accepts only `provider` and optional `redirectTo`, and returns `message`, `provider` and `redirectUrl`. Complete the authorization flow at `redirectUrl`; no identity is created locally. Enable manual identity linking and the provider in Supabase, and allow the redirect in Supabase and All API.
+- `DELETE /auth/link-account/:accountId` requires the actual Supabase `identity_id` UUID on the authenticated user's record. Old `acct_*` IDs and payload fields such as `accountId`, `providerUserId` and `metadata` are not supported. Old in-memory links were not migrated. A Supabase identity is not proof of write access to a forge repository.
+- `POST /auth/logout` now requires a valid bearer token and reports success only after Supabase confirms global logout. Clear the SDK session on the client too; already issued access tokens may remain valid until expiry.
 
 ## VCS provider tokens
 
@@ -51,6 +56,8 @@ Public clients may contain public/publishable Supabase configuration, never serv
 
 ## Source code
 
-- [Backend auth and Supabase clients](https://github.com/FreetimeMaker/All-API-Node/tree/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9/src)
+Backend source reviewed **2026-12-04**, at `4f08d3d` versus the previous `cfc6f9c` pin. The website and frontend were not re-reviewed.
+
+- [Backend auth endpoints](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Features/AuthEndpoints.cs) and [Supabase REST client](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Infrastructure/SupabaseRestClient.cs)
 - [Account/dashboard frontend](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436)
 - [Standalone Luma website](https://github.com/FreetimeMaker/Luma-Store-Website)

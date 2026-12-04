@@ -15,7 +15,7 @@ Luma Store combines an Android app-store client, public web discovery, a multi-p
 | Explore the native clients | [Android](./android.md) or [Linux Developer Console](./linux.md) |
 | Publish an Android app | [Developer Dashboard](./developer-dashboard.md), then [App submissions](./submissions.md) |
 | Follow releases without submitting an app | [Sources](./sources.md) |
-| Build another client | [Custom clients](./custom-clients.md) and the [API Reference](../all-api/api-reference.md) |
+| Build another client | [Custom clients](./custom-clients.md) |
 | Diagnose a failure | [Troubleshooting](./troubleshooting.md) |
 
 ## Source baselines and versions
@@ -24,7 +24,7 @@ Luma Store combines an Android app-store client, public web discovery, a multi-p
 | --- | --- |
 | [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android) | **4.4.3 (33)**; Android API **24+**, compile **37** minor API level **2**, target **37**; Kotlin **2.4.21**, AGP **9.5.3**, Freetime Core **4.0.2** |
 | [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website) | Package **1.0.0**; Next.js **16.5.0**, React **19.3.1**; discovery, browser/mobile/desktop games, tracked sources and developer dashboard |
-| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node) | Package **2.8.1**, Supabase JS `^2.120.0`; `/v2/lumastore` catalog, profiles, ratings/reviews, favorites and APK resolver |
+| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/4f08d3d11ba011501079f0aad2293bec9d592803) | **2.8.2**, ASP.NET Core on **.NET 10** (SDK pin **10.0.404**); Supabase Auth and REST; `/v2/lumastore` app catalog, profiles, ratings/reviews, favorites, APK resolver and separate games routes |
 | [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd) | Separate frontend; historically unavailable, current implementation/version unverified |
 | [Luma-Store-Dekstop](https://github.com/FreetimeMaker/Luma-Store-Dekstop) | Historical [Developer Console](./linux.md) pin only, package **1.0.0**; DEB/RPM and EXE/MSI declared then; current checkout/HEAD/status unknown |
 
@@ -41,12 +41,14 @@ Browser, mobile and desktop games are listed separately at `/games` and self-pub
 Tracked sources instead follow a latest forge release or a direct HTTPS APK URL. The website keeps this list in browser local storage; it is not the Android client's repository list or a submitted store listing.
 
 :::callout warning Security and deployment boundaries
-Use a Luma Supabase user token for user-scoped operations, a matching forge token for repository access, and server-only credentials for privileged work. The website's unversioned `/lumastore` API alias depends on deployment routing outside the inspected Express mounts. No live availability was checked.
+Use a Luma Supabase user token for user-scoped operations, a matching forge token for repository access, and server-only credentials for privileged work. The website's unversioned `/lumastore` API alias depends on deployment routing outside the inspected ASP.NET Core route mappings. No live availability was checked.
 :::
 
 ## Source review
 
-**2026-12-04, static source review.** Compared each documented baseline with the requested revision in a clean, detached temporary clone. The Android target was fetched by SHA from GitHub into its temporary clone; the other two targets were available from local clones. These are pinned comparisons, not deployment or remote branch-tip checks.
+**2026-12-04, backend-only follow-up.** Compared [`cfc6f9c…4f08d3d`](https://github.com/FreetimeMaker/All-API-Node/compare/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9...4f08d3d11ba011501079f0aad2293bec9d592803) in a clean temporary clone from the local All-API-Node repository, whose HEAD matched the requested SHA. Backend version **2.8.2** replaces Express with ASP.NET Core on .NET 10, keeps Supabase and does not change backend SQL migrations. The [entry point](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Program.cs) keeps `/v2/lumastore` and also accepts `/api/v2/lumastore`; `/v2` discovery lists selected routes, not the full contract. The [catalog handlers](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Features/LumaEndpoints.cs) retain the Android-only platform rows and APK-only resolver. The backend adds [versioned games endpoints](./browser-games.md#games-standalone-backend-api) distinct from the website handler. Generic account and identity flows delegate to Supabase Auth; protected Luma operations validate users against the dedicated Luma project. Android and website pins below are unchanged and were not re-reviewed. No upstream build, tests, migrations, OAuth or live deployment checks were performed.
+
+**2026-12-04, earlier static source review.** Compared each documented baseline with the requested revision in a clean, detached temporary clone. The Android target was fetched by SHA from GitHub into its temporary clone; the other two targets were available from local clones. These are pinned comparisons, not deployment or remote branch-tip checks.
 
 - **Android:** [`a993657…59287a4` comparison](https://github.com/FreetimeMaker/Luma-Store-Android/compare/a9936572f7749dccbd188f2098f5d3510a088256...59287a49d3b225fc5cd4387bb949e6813b66aa4a), ending at [`59287a49d3b225fc5cd4387bb949e6813b66aa4a`](https://github.com/FreetimeMaker/Luma-Store-Android/tree/59287a49d3b225fc5cd4387bb949e6813b66aa4a). Two localization commits change only `app/src/main/res/values-de/strings.xml`. Version 4.4.3 (33), the build configuration and the catalog implementation are unchanged.
 - **Website:** [`7b69d4a…8d96f3c` comparison](https://github.com/FreetimeMaker/Luma-Store-Website/compare/7b69d4a21343ba28d1e3dfe17c21566dacd6ad50...8d96f3c824d71fc466c2b6b2c08cef1264c08633), ending at [`8d96f3c824d71fc466c2b6b2c08cef1264c08633`](https://github.com/FreetimeMaker/Luma-Store-Website/tree/8d96f3c824d71fc466c2b6b2c08cef1264c08633). Adds browser/mobile/desktop listings, platform-neutral game services and daily aggregate analytics. The full web catalog reads `games`; legacy GET stays browser-only, while authenticated POST accepts all three platforms. The diff also includes broad formatting and tooling changes: Next.js is 16.5.0; React 19.3.1 and Supabase JS `^2.120.0` remain unchanged.

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Work from the symptom below. Commands are suggested local checks, not outputs observed during this documentation review. Use your configured ports/origins; never include credentials in shared logs.
+Work from the symptom below. Commands are local checks; the health endpoint was also verified in a temporary checkout. Use your configured ports/origins; never include credentials in shared logs.
 
 ## 404 or outdated endpoint examples
 
@@ -10,11 +10,11 @@ Work from the symptom below. Commands are suggested local checks, not outputs ob
 curl -i --max-time 5 http://localhost:3000/v2/health
 ```
 
-**Expected:** The directly mounted health route returns HTTP 200 and `{"status":"ok"}`; frontend-only routes must be requested from Next.js, not Express.
+**Expected:** The directly mounted health route returns HTTP 200 and `{"status":"ok"}`; frontend-only routes must be requested from Next.js, not ASP.NET Core.
 
-**Fix:** The current Express backend mounts `/v1` and `/v2`, not `/api/v1` or `/api/v2`. GeoWeather, F-Port, Arcade and Luma `/package-formats` are not mounted in backend 2.8.1. Consult the [API Reference](./api-reference.md) before debugging deployment routing.
+**Fix:** The ASP.NET Core backend maps `/v1` and `/v2` and accepts `/api/v1` and `/api/v2` as aliases. It does not map unversioned `/lumastore`, GeoWeather, F-Port, Sol Arcade or Luma `/package-formats`. Luma Store Games use `/v2/lumastore/games`. Consult the [API Reference](./api-reference.md) before debugging deployment routing.
 
-The inspected Next.js source does not define `/api/luma/apps`, even though the frontend README lists it. Use `/v2/lumastore/apps` on the Express origin for the catalog.
+The inspected Next.js source does not define `/api/luma/apps`, even though the frontend README lists it. Use `/v2/lumastore/apps` on the backend origin for the catalog.
 
 ## API returns 401
 
@@ -22,7 +22,7 @@ The inspected Next.js source does not define `/api/luma/apps`, even though the f
 
 **Expected:** A protected request uses an unexpired user token from the correct Supabase project. Forge authorization does not authenticate a Supabase user.
 
-**Fix:** Send a current Supabase user access token for protected operations. For Luma ratings/favorites it must belong to the dedicated Luma Store project. A forge OAuth token used for source resolution is not a substitute. Some handlers also map database errors to 401; inspect the response message and server logs.
+**Fix:** Send a current Supabase user access token for protected operations. For Luma ratings/favorites it must belong to the dedicated Luma Store project. A forge OAuth token used for source resolution is not a substitute. For a metadata webhook, use its configured bearer secret instead of a user token.
 
 ## App details fail but ratings work
 
@@ -42,15 +42,15 @@ curl -i --max-time 20 "http://localhost:3000/v2/lumastore/apps?platform=Android"
 
 **Expected:** A successful catalog request returns JSON containing the available Android entries; no particular entry count is guaranteed. A source needs an APK asset to survive filtering.
 
-**Fix:** The current Luma catalog and tracked-source resolver expose Android entries/APK assets only. Linux/Windows filters and non-APK direct URLs can legitimately return empty results. For forge sources, also check the latest release and provider rate limits/token permissions.
+**Fix:** The Luma apps catalog and tracked-source resolver concern Android entries and APK assets. Desktop and browser games belong to the separate Games catalog. Linux/Windows filters and non-APK direct URLs can legitimately return empty results. For forge sources, also check the latest release and provider rate limits/token permissions.
 
 ## OAuth returns to an unmounted callback
 
 **Check:** Inspect the login response's `redirectTo` or the browser redirect destination, without sharing token fragments.
 
-**Cause:** The generic auth helper still defaults to `/api/v1/auth/callback`, while Express mounts `/v1/auth/callback` and `/v2/auth/callback`.
+**Cause:** The default `/api/v1/auth/callback` now works on the backend. If it returns 404, check that the redirect reaches ASP.NET Core and that the reverse proxy preserves the path. A rejected redirect may instead indicate an origin mismatch or allowlist issue.
 
-**Fix:** Pass an explicit `redirectTo` for the actual versioned callback and configure the Supabase redirect allowlist. See [Authentication](./authentication.md#authentication-start-a-generic-oauth-login). Do not assume a proxy alias exists.
+**Fix:** Verify the callback origin and scheme, especially behind TLS termination. Configure `TRUSTED_PROXIES` for actual proxy IPs if they supply forwarded headers. For a custom `redirectTo`, check the API origin rules and Supabase redirect allowlist. See [Authentication](./authentication.md#authentication-start-a-generic-oauth-login).
 
 ## Frontend proxy returns 503
 
@@ -64,7 +64,11 @@ The forwarding fetch has a separate 15-second abort timer; a thrown forwarding e
 
 **Expected:** The selected project contains the schema/RPCs used by that handler and permits the operation for the requesting user.
 
-**Fix:** Verify project-specific server configuration, schema, RPCs and Row Level Security policies. Never resolve permission errors by exposing a service-role key to a client.
+**Fix:** Verify project-specific server configuration, schema, RPCs and Row Level Security policies. For Games, also verify that the Luma project has the website’s Games migrations. Never resolve permission errors by exposing a service-role key to a client.
+
+## Backend does not start or health is unreachable
+
+For `dotnet run`, check `dotnet --version` from the backend checkout against `global.json`. Read the `Now listening on` line: `PORT` only applies when no ASP.NET Core listener setting is present. With Compose, check `docker compose ps` and `docker compose logs api`; the default mapping is host port 3000 to container port 8080. Ensure `.env` exists for Compose; for `dotnet run`, export settings separately. Old `npm start` or Vercel Node entry points will not start the API.
 
 ## Documentation and deployment differ
 
@@ -79,4 +83,4 @@ Compare them with the revision recorded by your deployment.
 
 **Expected:** A full commit SHA and either an empty status (clean) or a list of local changes. Matching docs does not establish matching deployment routing.
 
-**Fix:** These pages describe the [inspected source revisions](./index.md#all-api-source-review). Docs versions, local revisions and deployed services may differ. Compare the [backend](https://github.com/FreetimeMaker/All-API-Node/tree/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9) and [frontend](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) revisions with the deployed artifacts; aliases and production availability were not tested.
+**Fix:** These pages describe the [inspected source revisions](./index.md#all-api-source-review). Docs versions, local revisions and deployed services may differ. Compare the [backend](https://github.com/FreetimeMaker/All-API-Node/tree/4f08d3d11ba011501079f0aad2293bec9d592803) and [frontend](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) revisions with the deployed artifacts; aliases and production availability were not tested.

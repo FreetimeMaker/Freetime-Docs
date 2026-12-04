@@ -4,7 +4,7 @@ title: All API
 
 # All API
 
-All API is the Express backend for shared Freetime Maker services. A separate Next.js frontend provides account and dashboard functionality; its `/api/*` routes are not backend mounts.
+All API is the ASP.NET Core backend for shared Freetime Maker services. A separate Next.js frontend provides account and dashboard functionality; its `/api/*` routes are not backend mounts.
 
 ## Choose a task
 
@@ -20,8 +20,8 @@ All API is the Express backend for shared Freetime Maker services. A separate Ne
 
 | Component | Source declaration / scope |
 | --- | --- |
-| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9) | Package **2.8.1**, CommonJS, Express **^5.3.0**; `npm start`; no Node engine constraint declared |
-| Backend mounts | `/v1` and `/v2`: health, generic Supabase auth and Wallora; v2 additionally provides Luma Store and MD-Blog |
+| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/4f08d3d11ba011501079f0aad2293bec9d592803) | API **2.8.2**, ASP.NET Core on **.NET 10 LTS** (`net10.0`); the repository name is unchanged |
+| Backend mounts | `/v1` and `/v2`: health, generic Supabase auth and Wallora; v2 additionally provides Luma Store (including Games) and MD-Blog; `/api/v1` and `/api/v2` are compatibility aliases |
 | [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) | Package **2.2.0**, Next.js **16.4.6**, React **19.3.1**; see [frontend setup](./getting-started.md#getting-started-optional-accountdashboard-frontend) |
 | Luma distribution | Android platform metadata and APK release assets; not a Linux/Windows package catalog |
 
@@ -32,12 +32,16 @@ Versions are source declarations, not release or deployment claims. The v1 versi
 Clients call the backend origin plus an explicit versioned path, for example `/v2/lumastore/apps`. Supabase supplies authentication and database access. Luma Store uses a dedicated project rather than the generic auth project. Public catalog reads, user-scoped writes and server-only metadata synchronization have different credential requirements.
 
 :::callout warning Deployment is a separate check
-The Android client uses `https://api.free-time.me/v2/lumastore`; the standalone website uses an unversioned `/lumastore` alias. That alias is not mounted by Express. The newer backend revision removes the repository `CNAME` for `api.free-time.me`; that does not establish whether the hostname still serves the API. Production DNS, rewrites and availability were not tested.
+The Android client uses `https://api.free-time.me/v2/lumastore`; the standalone website uses an unversioned `/lumastore` alias. The unversioned `/lumastore` alias is not mapped by ASP.NET Core. The repository does not declare a production hostname. Production DNS, rewrites and availability were not tested.
 :::
 
 ## Source review
 
-**Backend GitHub HEAD comparison, 2026-12-04.** Compared [All-API-Node `cfc6f9cb67719b4716ea78e0fea8623ebf2103e9`](https://github.com/FreetimeMaker/All-API-Node/tree/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9) with the previous docs pin `68258c4907d947ff5e34748dbf65120c15cd6d34` in a read-only temporary clone. Only `README.md`, `package.json` and `package-lock.json` changed. The README removed its project-structure section; the manifest bumps Axios to `^1.22.0` and adds `allowScripts.esbuild: true`. The lockfile resolves Axios `1.22.0` and removes `proxy-from-env`. The backend remains at package **2.8.1**; the start command, routes, handlers and migrations did not change. No dependencies were installed, and no builds, tests or deployment checks were run. The frontend was not re-reviewed and retains its existing pin.
+**Backend source and setup review, 2026-12-04.** Verified remote HEAD in a clean temporary clone of [All-API-Node `4f08d3d11ba011501079f0aad2293bec9d592803`](https://github.com/FreetimeMaker/All-API-Node/tree/4f08d3d11ba011501079f0aad2293bec9d592803). Checked the .NET project and SDK pin, listener and route mappings, configuration, Docker files, metadata repair and webhook code, and regression runner. This revision replaces the Node/Express runtime with ASP.NET Core; it adds no SQL migrations. The frontend was not re-reviewed and retains its existing pin.
+
+Using .NET SDK `10.0.404` in a container, the Release build and all 46 regression cases passed. Both `/v2/health` and `/api/v2/health` returned HTTP 200 and `{"status":"ok"}` on the local listener. No production deployment, frontend, or live Supabase or GitHub integration was tested.
+
+### Earlier reviews
 
 **GitHub HEAD comparison, 2026-12-02.** Inspected clean temporary clones, read-only.
 
@@ -46,7 +50,12 @@ The Android client uses `https://api.free-time.me/v2/lumastore`; the standalone 
 
 This was a static source comparison, not a deployment check. No upstream dependency installs, app builds or tests, database operations, or live API requests were run. Other projects were not re-reviewed.
 
-### Earlier reviews
+**GitHub HEAD comparison, 2026-12-02.** Inspected clean temporary clones, read-only.
+
+- [All-API-Node `68258c4907d947ff5e34748dbf65120c15cd6d34`](https://github.com/FreetimeMaker/All-API-Node/tree/68258c4907d947ff5e34748dbf65120c15cd6d34) compared with the prior docs pin `e7010ad906104bd8e597634c6e0cf7718b88fd5e`: only `package.json` and `package-lock.json` changed. The manifest updates `@supabase/supabase-js` to `^2.120.0`; package version, start script and handler source are unchanged.
+- [All-API-FrontEnd `81d030be5a3715b4e1ec53b78f898072c1fe9436`](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) compared with the prior docs pin `e2876bcb4728d41edb0504199f07e6649fd695d5`: dependency declarations and the lockfile changed, `.env.example` was shortened, unused starter SVGs were removed, and tracked `supabase/.temp` files were removed and the directory ignored. App Router, proxy, OAuth, and migration source are unchanged.
+
+This was a static source comparison, not a deployment check. No upstream dependency installs, app builds or tests, database operations, or live API requests were run. Other projects were not re-reviewed.
 
 **Reviewed 2026-11-20** (terminal date), read-only. Checked package/scripts, entry-point and versioned mounts, auth/Wallora/blog handlers, Supabase configuration, Luma catalog/resolver and metadata synchronization/webhook code at [All-API-Node `f743d19fd760a7a337e23e1af8ddff9fa1c3708b`](https://github.com/FreetimeMaker/All-API-Node/tree/f743d19fd760a7a337e23e1af8ddff9fa1c3708b). The checkout was clean. Client routing and token usage were cross-checked in the [Luma source review](../luma-store/index.md#luma-store-source-review).
 

@@ -4,34 +4,56 @@
 
 | Scope | Prerequisite |
 | --- | --- |
-| Required | Git, Node.js/npm compatible with the repository dependencies, a terminal and curl; a free local port. |
-| Optional | Frontend checkout and browser; a configured Supabase project and user account for database/authentication features. Neither is needed for the local health check. |
-| Publishing only | Deployment access and the appropriate server-side credentials, database schema and policies for the features you deploy. |
+| Required | Git and either Docker with Compose or a compatible .NET 10 SDK; a terminal, curl, and a free local port. |
+| Optional | The separate frontend uses Node.js/npm and a browser. Supabase configuration is needed for database/auth features, not the backend health check. |
+| Publishing only | Deployment access and the appropriate server-side credentials, schema and policies. |
 
 ## Start the backend
 
 ```bash
 git clone https://github.com/FreetimeMaker/All-API-Node.git
 cd All-API-Node
-npm install
-npm start
+git checkout --detach 4f08d3d11ba011501079f0aad2293bec9d592803
 ```
 
-The package declares `start: node src/index.js`, but no Node engine constraint, test script or lint script. Use Node.js/npm compatible with its dependency declarations; this review did not resolve dependencies or test a runtime version.
+With Docker Compose:
 
-Leave the server running and use a second terminal:
+```bash
+cp .env.example .env
+# Set the Supabase configuration and server secrets needed by your features.
+docker compose up --build -d
+```
+
+Compose reads `.env` through `env_file` and maps host port 3000 to port 8080 in the container. For local development without Docker, `global.json` requests SDK `10.0.404` with `latestFeature` roll-forward:
+
+```bash
+dotnet build AllApi.slnx --configuration Release
+dotnet run --project Api/AllApi.csproj
+```
+
+Local `dotnet run` does **not** load `.env`; export the required variables or configure them in your IDE. The default listener is HTTP on `0.0.0.0:3000` when no ASP.NET Core listener settings are present. Set `PORT` to change that default, or set `ASPNETCORE_URLS` or `ASPNETCORE_HTTP_PORTS` explicitly.
+
+With the server running, check it from another terminal:
 
 ```bash
 curl -i --max-time 5 http://localhost:3000/v2/health
 ```
 
-The directly mounted handler is coded to return HTTP **200** and `{"status":"ok"}`. This is an expected response from source inspection, not captured curl output. It checks only the Express process, not database access or release providers. `PORT` changes the listener port; the default is 3000. No database credentials are needed for this handler.
+Expect HTTP **200** and `{"status":"ok"}`. This checks the ASP.NET Core process, not Supabase, release providers or deployment routing. No credentials are needed.
 
 ## Configuration
 
-Configure generic Supabase access with `SUPABASE_URL` and `SUPABASE_ANON_KEY`; the implementation also accepts `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` as fallbacks. Generic privileged operations can use `SUPABASE_SERVICE_ROLE_KEY`.
+| Setting | Purpose |
+| --- | --- |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Generic project for Auth and Wallora; accepts `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` as fallbacks. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Optional generic server key; not a substitute for the Luma key. |
+| `LUMASTORE_SUPABASE_URL`, `LUMASTORE_SUPABASE_PUBLISHABLE_KEY` | Dedicated Luma project. Source defaults apply when settings are absent; fill in the blank template values for a configured deployment. |
+| `LUMASTORE_SUPABASE_SERVICE_ROLE_KEY` | Required for game publishing and metadata writes. |
+| `LUMASTORE_METADATA_WEBHOOK_SECRET`, `GITHUB_TOKEN` | Separate webhook bearer secret; optional read-only GitHub token for Fastlane imports. |
+| `SUPABASE_DEFAULT_REDIRECT`, `SUPABASE_ALLOWED_REDIRECT_ORIGINS` | Optional OAuth redirect base and comma-separated additional allowed origins. |
+| `TRUSTED_PROXIES` | Comma-separated IP addresses of actual reverse proxies when using forwarded headers. |
 
-Luma Store uses separate `LUMASTORE_SUPABASE_URL` and `LUMASTORE_SUPABASE_PUBLISHABLE_KEY` settings with public defaults in the source. Luma user tokens must belong to that project. Configure the intended project and database policies rather than assuming the generic project is reused.
+For production, run the container behind an HTTPS reverse proxy. The old Node/Vercel start and build commands do not apply to this backend.
 
 ## Optional account/dashboard frontend
 
@@ -50,7 +72,7 @@ The checked-in `.env.example` contains `API_BASE`, the two public Supabase setti
 
 ## URL conventions
 
-Use your configured backend origin. Append `/v1` or `/v2`, not `/api/v2`. `https://api.free-time.me` remains the inspected frontend's default, but the newer backend revision no longer contains its `CNAME` file; verify your deployment origin separately. On the Next.js origin, `/api/proxy/v2/health` forwards to the backend's `/v2/health`, while `/api/health` wraps the upstream health result in JSON. Production rewrites/aliases are deployment-specific and were not verified here.
+Use your configured backend origin. Prefer `/v2` for new integrations; `/v1` is deprecated. The backend also accepts `/api/v1` and `/api/v2` as compatibility aliases. `https://api.free-time.me` remains the inspected frontend's default; verify your deployment origin separately. On the Next.js origin, `/api/proxy/v2/health` forwards to the backend's `/v2/health`, while `/api/health` wraps the upstream health result in JSON. Production rewrites/aliases are deployment-specific and were not verified here.
 
 :::callout danger
 Never expose service-role credentials, OAuth client secrets, email keys or webhook secrets in browser or Android configuration.

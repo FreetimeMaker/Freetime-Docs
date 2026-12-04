@@ -1,16 +1,16 @@
 # API Reference
 
-Backend package: **2.8.1**. Paths below are the mounts in [All-API-Node `cfc6f9cb67719b4716ea78e0fea8623ebf2103e9`](https://github.com/FreetimeMaker/All-API-Node/tree/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9/src). They do not start with `/api`.
+**Source reviewed 2026-12-04:** [All-API-Node `4f08d3d`](https://github.com/FreetimeMaker/All-API-Node/tree/4f08d3d11ba011501079f0aad2293bec9d592803/Api) replaces the Express backend at `cfc6f9c` with **ASP.NET Core on .NET 10**, API version **2.8.2**. Paths below use the unprefixed backend form; `/api/v1/...` and `/api/v2/...` are also accepted on the backend origin. This is a source review, not a deployment check.
 
 ## Entry point and version information
 
 ```text
 GET /          backend welcome/endpoint summary
-GET /v1/v1     legacy version information (deprecated)
-GET /v2/v2     v2 version information
+GET /v1        legacy version information (deprecated)
+GET /v2        v2 version information
 ```
 
-The doubled version segments follow from the router mounts: `src/index.js` mounts `/v1` and `/v2`, while each router declares its own `/v1` or `/v2` information path. Neither `GET /v1` nor `GET /v2` is declared as a version-root handler. The welcome JSON is descriptive, not a routing table: its blog examples omit the `/v2` mount. Resolve paths from the actual mounts below. Static files are served under `/assets`.
+The old `/v1/v1` and `/v2/v2` information paths are no longer mapped. Discovery JSON is descriptive, not a routing table: its blog examples omit `/v2`. Use the actual paths below. Static files are served under `/assets`.
 
 ## Shared routes
 
@@ -35,18 +35,18 @@ POST   /wallora/wallpapers/:id/purchase
 POST   /wallora/wallpapers
 ```
 
-For example, use `GET /v2/health`; it returns `{"status":"ok"}`. Both auth and Wallora implementations were compared between versions and are identical in this checkout.
+`GET /v2/health` returns `{"status":"ok"}`; v1 also returns `service`, a UTC `timestamp` and `checks`. Both versions use the same auth and Wallora handlers. Health does not verify Supabase connectivity.
 
 ### Shared handler behavior
 
 | Routes (after `/v1` or `/v2`) | Request / authorization |
 | --- | --- |
-| `GET /auth/config` | Public configuration booleans; `configured` tests client construction, while `hasUrl` / `hasAnonKey` inspect the primary environment names, not fallback names |
+| `GET /auth/config` | Public configuration booleans (`configured`, `hasUrl`, `hasAnonKey`), including generic-project fallback settings; not a connectivity check |
 | `GET /auth/login`, `GET /auth/login/:provider`, `POST /auth/login` | Start generic-project OAuth; GET redirects, JSON POST returns redirect information; see [callback setup](./authentication.md#authentication-start-a-generic-oauth-login) |
-| `GET /auth/me`, `GET /auth/linked-accounts` | Generic-project user bearer token |
-| `POST /auth/link-account` | User token; JSON `accountId` required, optional `provider`, `providerUserId`, `metadata`; this is not proof of forge repository permission |
-| `DELETE /auth/link-account/:accountId` | User token; removes the caller's linked-account entry |
-| `POST /auth/logout` | Accepts an optional bearer token; success may have `user: null`; clear the client session too |
+| `GET /auth/me`, `GET /auth/linked-accounts` | Generic-project user bearer token; returns current Supabase identities |
+| `POST /auth/link-account` | User token; JSON `provider` and optional `redirectTo` only; returns a Supabase identity authorization URL |
+| `DELETE /auth/link-account/:accountId` | User token; `accountId` must be the actual Supabase `identity_id` UUID on the caller's record |
+| `POST /auth/logout` | Requires a valid user bearer token; calls Supabase global logout; clear the client session too |
 | `GET /auth/callback`, `POST /auth/callback` | Browser callback page / user token validation; not a Luma submission endpoint |
 | `GET /wallora/wallpapers`, `GET /wallora/wallpapers/:id` | Public reads; list supports exact `category` filtering |
 | `POST /wallora/wallpapers/:id/purchase` | Generic-project user token; records a purchase, returns 201; duplicate purchase returns 400 |
@@ -74,7 +74,7 @@ App details query the store app ID directly. Rating, review and per-app favorite
 
 Ratings return `app_id`, `average` and `count`. Reviews return up to 100 non-empty reviews with `rating`, `review_text` and `updated_at`; supported sort branches include `newest` (default), `oldest` and `highest`. Download counts use the public `luma_app_download_count` RPC, not raw download-event access.
 
-Catalog list/detail responses now include read-time enrichment from developer profiles and GitHub Fastlane metadata where available. Titles, descriptions, changelog, screenshots, localized metadata and optional icon can therefore differ from stored values. This does not persist database changes; missing/unsupported metadata falls back to stored listing content. See [Development](./development.md).
+Catalog reads enrich listings from developer profiles and GitHub Fastlane without writing to the database. The importer reads all valid Android locale directories at one Git commit, uses a complete preferred locale for missing translated fields, and looks for the requested version-code changelog before `default.txt`. The bounded metadata cache lasts five minutes on success; failed refreshes fall back to stored content and retry after one minute.
 
 ### Metadata database webhook
 
@@ -84,7 +84,9 @@ POST /metadata/webhook
 
 This server-to-server endpoint requires `Authorization: Bearer <LUMASTORE_METADATA_WEBHOOK_SECRET>`, not a user or forge token. It accepts a database event with `schema: "public"`, `table` equal to `store_apps`, `luma_submissions` or `store_app_platforms`, `type` equal to `INSERT` or `UPDATE`, and a UUID `record.id`. It rereads database rows using that identity; payload metadata/ownership is not trusted.
 
-Missing webhook-secret configuration returns 503, invalid authorization 401 and invalid event shape 400. Successful synchronization returns JSON with `ok: true` and synchronization details; inactive records or records without Android artifacts can be reported as skipped. Failed/incomplete synchronization returns 503 and asks the caller to retry. Responses use `Cache-Control: no-store`. The server also needs `LUMASTORE_SUPABASE_SERVICE_ROLE_KEY` for writes. This is distinct from the frontend's status webhook.
+Missing webhook-secret configuration returns 503, invalid authorization 401 and invalid event shape 400. Successful synchronization returns JSON with `ok: true` and synchronization details; inactive records or records without Android artifacts can be reported as skipped. Failed/incomplete synchronization returns 503 and asks the caller to retry. Responses use `Cache-Control: no-store`. The server also needs `LUMASTORE_SUPABASE_SERVICE_ROLE_KEY` for writes. This is distinct from the frontend's status webhook. Webhooks run after the database write, always fetch fresh metadata and are not a publication gate. Pending submissions do not overwrite older published releases. App and platform updates are separate writes; retry failed deliveries rather than assuming automatic retry. The backend body limit is 5 MiB for this endpoint and 100 KiB for ordinary requests.
+
+For manual repair, `dotnet run --project Api/AllApi.csproj -- --sync-metadata` previews published app changes. Append `--apply` to write changes with the dedicated Luma service-role key. Routine synchronization uses the webhook, not the repair command.
 
 ### Authenticated user data
 
@@ -107,9 +109,23 @@ Send the Luma Store Supabase access token as a bearer token. Rating writes accep
 GET /sources/resolve?url=<https-url>&platform=Android
 ```
 
-Supported forge hosts are `github.com`, `gitlab.com` and `codeberg.org`; other HTTPS URLs are treated as direct downloads. Forge lookup requests the latest release. Only assets whose names end in `.apk` survive the current Android-only filter. Non-APK direct URLs can therefore resolve successfully with an empty asset list.
+Supported forge hosts are `github.com`, `gitlab.com` and `codeberg.org`; other HTTPS URLs are treated as direct downloads. URLs must use the default HTTPS port and contain no user credentials. Forge lookup requests the latest release. Only assets whose names end in `.apk` survive the current Android-only filter. Non-APK direct URLs can therefore resolve successfully with an empty asset list.
 
 The response contains `source_url`, `provider`, `version`, `title`, `published_at` and `assets`. Provider credentials are optional; see [Authentication](./authentication.md).
+
+### Games catalog and publishing
+
+Games use the separate `public.games` catalog, not the Android APK catalog above. The Luma Store Website's existing Games migrations must already be applied; this backend adds no SQL migration.
+
+| Method and path (under `/v2/lumastore`) | Result |
+| --- | --- |
+| `GET /games` | `{ "games": [...] }`, published games only |
+| `GET /games/:id` | `{ "game": {...} }`; 404 for missing or unpublished games |
+| `POST /games` | Creates a game (201), or updates an owned game when `id` is supplied (200), returning `{ "game": {...} }` |
+
+List filters: `id` (UUID), `platform` (`browser`, `mobile`, `desktop`), `category` (`arcade`, `puzzle`, `action`, `strategy`, `sports`, `other`), `search` (title/description, up to 200 characters), `limit` (1–100, default 100) and `offset` (nonnegative, default 0). Results are ordered by `created_at` descending, then `id` ascending. Passing `status` does not expose drafts.
+
+Publishing requires a Luma user bearer token and the server's dedicated `LUMASTORE_SUPABASE_SERVICE_ROLE_KEY`. Send `title`, `description`, `instructions`, `category`, `status` (`draft` or `published`), and optionally `platform` (default `browser`), `id`, `play_url`, `download_url`, `cover_url` and `source_url`. Title is limited to 120 Unicode characters; description and instructions to 5,000 each. Updates are full replacements: omitted optional URLs become null. Browser games require `play_url` and cannot have `download_url`; mobile/desktop games cannot have `play_url` and require `download_url` when published. URLs must pass public HTTPS URL validation; the API does not fetch them. The server derives ownership from the session, rejects unknown/read-only fields, and returns 404 for an inaccessible update. Invalid input returns 400, an invalid session 401, and missing publishing configuration 503. These routes do not expose gameplay services such as saves or leaderboards.
 
 ## MD-Blog — v2
 
@@ -123,17 +139,17 @@ The router reads Markdown from the MD-Blog repository. Lists return `{posts: [..
 
 ## Separate frontend routes
 
-These handlers are on the Next.js origin, not Express. See the [source review](./index.md#all-api-source-review) for the inspected revision.
+These handlers are on the separate Next.js origin, not the ASP.NET Core backend. The frontend was not re-reviewed for the backend replacement; see the [earlier frontend source review](./index.md#all-api-source-review).
 
 | Method | Next.js path | Behavior |
 | --- | --- | --- |
 | GET | `/api/health` | Checks `API_BASE/v2/health` with a three-second abort timer. An upstream HTTP response is wrapped in HTTP 200 JSON with `ok`, `status` and `body`; a fetch failure returns HTTP 503. |
 | GET, POST, PUT, DELETE, PATCH | `/api/proxy/[...path]` | Forwards to `API_BASE` with the captured path and query string. Most paths require a successful `/v2/health` precheck. |
-| POST | `/api/luma/status-webhook` | Frontend Luma status notification handler, distinct from the Express metadata sync webhook. |
+| POST | `/api/luma/status-webhook` | Frontend Luma status notification handler, distinct from the backend metadata sync webhook. |
 | POST | `/api/support` | Support ticket submission handler. |
 | POST | `/api/payment/verify` | Solana payment verification handler. |
 
-The frontend README mentions `/api/luma/apps` and `/api/luma/submissions`, but neither has a handler in the inspected route tree. For the Express catalog, use `/v2/lumastore/apps`.
+The frontend README mentions `/api/luma/apps` and `/api/luma/submissions`, but neither has a handler in the inspected route tree. For the backend catalog, use `/v2/lumastore/apps`.
 
 The separately inspected Luma website has its own submission handler; see [App submissions](../luma-store/submissions.md).
 

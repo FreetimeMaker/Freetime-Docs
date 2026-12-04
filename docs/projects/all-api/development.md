@@ -2,48 +2,44 @@
 
 ## Source code and stack
 
-- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9): package **2.8.1**, CommonJS, Express ^5.3.0, Supabase JavaScript ^2.120.0, Axios ^1.22.0, CORS, dotenv ^18.0.10, Helmet and JSON Web Tokens; esbuild is a development dependency and is explicitly allowed to run lifecycle scripts in `package.json`.
+- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/4f08d3d11ba011501079f0aad2293bec9d592803): API **2.8.2**, ASP.NET Core on **.NET 10 LTS**; no third-party .NET runtime packages. The npm manifest is for repository tooling, not the backend runtime.
 - [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436): package **2.2.0**, Next.js **16.4.6** App Router, React **19.3.1**, TypeScript ^7, Tailwind CSS 4, Supabase SSR ^0.12.7 and Supabase JavaScript ^2.120.0.
-
-The backend package no longer declares Appwrite, TweetNaCl, Umi or Metaplex Bubblegum dependencies. The current routers do not mount GeoWeather, F-Port or Arcade.
 
 ## Backend runtime
 
 ```bash
-npm install
-npm start
+dotnet build AllApi.slnx --configuration Release
+dotnet run --project Api/AllApi.csproj
 ```
 
-`src/index.js` loads dotenv, configures Helmet/CORS/JSON parsing, serves `/assets`, mounts `/v1` and `/v2`, and exports the app. It listens on `PORT` (default 3000) only when started directly. The package declares a start script but no test or lint script.
-
-### Router bundling
-
-The entry point uses `asRouter()` to normalize wrapped CommonJS routers and a runtime `.cjs` chunk fallback for Vercel/Rolldown interop. Keep changes to this layer compatible with both direct Node execution and bundled hosting.
+`Api/Program.cs` configures Kestrel, CORS, proxy forwarding, request limits and static `/assets` files. It strips the optional `/api` prefix before routing. `Api/Features/` registers the Auth, Wallora, Blog, Luma apps and Luma Games endpoints; `Api/Metadata/` owns metadata enrichment and synchronization. Ordinary requests are limited to 100 KiB; the metadata webhook allows 5 MiB. See [Getting Started](./getting-started.md) for Compose and configuration.
 
 ### Data and services
 
-`src/lib/supabase.js` separates generic Supabase access from Luma Store access. Generic clients use `SUPABASE_URL` / `SUPABASE_ANON_KEY` (with public-name fallbacks) and optionally `SUPABASE_SERVICE_ROLE_KEY`. Luma clients use `LUMASTORE_SUPABASE_URL` / `LUMASTORE_SUPABASE_PUBLISHABLE_KEY`, with project-specific public defaults in the implementation.
-
-The Luma router normalizes Android platform metadata, reads public aggregate download counts, and implements ratings, reviews, favorites, developer profiles and APK source resolution. Authenticated writes use the user's token with the public client. MD-Blog reads repository Markdown and sets HTTP cache headers on successful responses.
+`Api/Infrastructure/SupabaseRestClient.cs` makes HTTP requests to Supabase Auth and PostgREST, separating the generic and Luma projects and public, user and service credentials. Luma user-scoped operations forward the validated user's token. Game publishing validates the Luma user, enforces ownership and uses the dedicated Luma service-role key. The Games catalog needs the existing `public.games` schema from [Luma Store Website](https://github.com/FreetimeMaker/Luma-Store-Website) in the Luma project; the API revision adds no migration. Games and the Android APK catalog are separate.
 
 ### Luma Fastlane metadata
 
-Catalog list/detail GETs now enrich Android listings with developer display names and GitHub Fastlane metadata from `fastlane/metadata/android` on a pinned default-branch commit. Metadata includes title, descriptions, changelog, phone screenshots and localized entries, with an optional icon. Changelogs prefer `<versionCode>.txt`, then `default.txt`. The loader needs at least one complete locale and fills missing translations from that primary locale. Unsupported repositories or unavailable metadata leave stored listing content in place. GET enrichment does not write to the database.
+Public app reads enrich stored Android listings without writing to Supabase. The loader reads valid locales from `fastlane/metadata/android` in an HTTPS GitHub repository at one immutable commit. Missing translated fields fall back to a complete preferred locale. Changelogs prefer the requested `<versionCode>.txt`, then `default.txt`. Successful imports are cached for five minutes, failures for one minute; unavailable metadata leaves stored listing content in place. Webhook sync fetches fresh metadata, including same-version updates.
 
-The loader supports HTTPS `github.com/owner/repository` sources only, unlike the broader release resolver. `GITHUB_TOKEN` is optional for GitHub API requests. Successful metadata is cached for five minutes, failures for one minute, with bounded in-memory entries.
-
-For explicit synchronization:
+For bulk repair, use the commands below from the backend root. The default preview scans non-archived store apps and may make Supabase and GitHub requests; it does not write. `--apply` requires the dedicated Luma service-role key. The command exits when finished and returns a nonzero status on failure.
 
 ```bash
-node src/lib/sync-luma-metadata.js
-node src/lib/sync-luma-metadata.js --apply
+dotnet run --project Api/AllApi.csproj -- --sync-metadata
+dotnet run --project Api/AllApi.csproj -- --sync-metadata --apply
 ```
 
-These commands run from the backend repository root. The CLI loads `.env` quietly through `dotenv` (existing process environment variables take precedence), so the required settings may come from either source. Even the default dry run reads the database and fetches GitHub metadata—it is not an offline preview. The default is a dry run over non-archived `store_apps`. `--apply` requires the dedicated `LUMASTORE_SUPABASE_SERVICE_ROLE_KEY`, not the generic project key. Synchronization validates complete metadata and checks snapshots/scalar guards before writes. App and platform writes are not a transaction: a partial failure must be retried. Do not infer atomicity from a successful first write.
+With Compose and a configured `.env`, use `docker compose run --rm api --sync-metadata` (append `--apply` only to write).
 
-`POST /v2/lumastore/metadata/webhook` provides event-driven synchronization. Configure `LUMASTORE_METADATA_WEBHOOK_SECRET` and the dedicated service-role key on the server; see [API Reference](./api-reference.md). It awaits synchronization before replying rather than scheduling work after the response.
+For ongoing synchronization, configure Supabase `INSERT` and `UPDATE` webhooks for `public.luma_submissions`, `public.store_apps` and `public.store_app_platforms`. Send events to `POST /v2/lumastore/metadata/webhook` over HTTPS with `Authorization: Bearer <LUMASTORE_METADATA_WEBHOOK_SECRET>`. The server also needs the dedicated Luma service-role key. The handler reads current rows and awaits synchronization. Webhooks run after the database write, not as a publication gate. App and platform updates are separate requests, not a transaction; monitor failed deliveries and retry incomplete syncs. See [API Reference](./api-reference.md) for the endpoint contract.
 
-Focused Node tests exist in `src/lib/luma-metadata.test.js`, `src/lib/sync-luma-metadata.test.js` and `src/lib/luma-metadata-webhook.test.js`, despite the absence of an npm test script. This documentation review did not run them or execute synchronization against a database.
+### Backend tests
+
+```bash
+dotnet run --project Tests/AllApi.Tests.csproj --configuration Release
+```
+
+This is a regression executable, not a `dotnet test` project. It uses HTTP fakes and loopback endpoint tests, with no live Supabase or GitHub calls.
 
 ## Separate frontend
 

@@ -19,10 +19,18 @@ The website validates URLs syntactically, rejecting credentials, custom ports an
 
 ## Website API
 
-The [Next.js games handler](https://github.com/FreetimeMaker/Luma-Store-Website/blob/8d96f3c824d71fc466c2b6b2c08cef1264c08633/app/api/luma/games/route.ts) is not part of All-API-Node's `/v2/lumastore` API.
+The [Next.js games handler](https://github.com/FreetimeMaker/Luma-Store-Website/blob/8d96f3c824d71fc466c2b6b2c08cef1264c08633/app/api/luma/games/route.ts) remains separate from the standalone backend’s versioned games API.
 
 - `GET /api/luma/games` is **browser-only**. It reads the `browser_games` compatibility view and returns `{ games: [...] }` with up to 100 published rows, newest first, in the original response shape (no `platform` or `download_url`). Optional `?id=<uuid>` filters the array; an unpublished, missing or non-browser game yields an empty array. A malformed ID returns 400. The website's full catalog instead reads `games` through Supabase.
 - `POST /api/luma/games` takes a Luma Supabase user bearer token and a game object, not an APK submission payload. It writes all three platforms to `games`, defaults an omitted `platform` to `browser`, and enforces the platform-specific URL rules above. Without `id` it creates a listing (201); with `id` it replaces the editable fields on an owned listing (200). Both return `{ game: ... }` with `platform` and `download_url`. Ownership comes from the verified session, not the payload. Invalid input returns 400 with field errors when applicable, missing or invalid sessions return 401, and missing or non-owned update targets return 404.
+
+## Standalone backend API
+
+The [ASP.NET Core games handlers](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Features/GameEndpoints.cs) use the same `games` table as the website. They accept `/v2/lumastore/games` or `/api/v2/lumastore/games` and require the website’s games schema in the configured Luma Supabase project.
+
+- `GET /v2/lumastore/games` returns `{ games: [...] }` for published games across all three platforms. Optional filters are `id`, `platform`, `category` and `search` (title or description). `limit` defaults to 100 and accepts 1–100; `offset` defaults to 0.
+- `GET /v2/lumastore/games/:id` returns `{ game: ... }` for a published listing or 404 if no published listing matches. Unlike the website’s compatibility GET, the versioned responses include `platform` and `download_url`.
+- `POST /v2/lumastore/games` validates a Luma Supabase user token, then uses the dedicated server-side `LUMASTORE_SUPABASE_SERVICE_ROLE_KEY` to create a listing (201) or replace editable fields on an owned listing (200). As on the website, omit `id` to create; supply it to update. A missing or non-owned update target returns 404.
 
 ## Schema and game services
 

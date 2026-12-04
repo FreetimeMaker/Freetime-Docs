@@ -39,7 +39,7 @@ fastlane/metadata/android/<locale>/
   images/phoneScreenshots/      (at least one image)
 ```
 
-The feature graphic is optional. This layout describes the inspected loader, not a guarantee that a remote repository was fetched successfully. The website's GitHub-only import restriction is narrower than the final API's supported forge verification. Backend read-time enrichment is another implementation with its own caching and pinned-commit behavior; see [Development](../all-api/development.md).
+The feature graphic is optional. This layout describes the inspected loader, not a guarantee that a remote repository was fetched successfully. The website's GitHub-only import restriction is narrower than the final API's supported forge verification. Backend read-time enrichment is another implementation with its own caching and pinned-commit behavior; see the [ASP.NET Core Fastlane metadata service](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Metadata/FastlaneMetadataService.cs).
 
 ## Review and updates
 
@@ -55,7 +55,7 @@ The handler also includes authenticated deletion/archive logic. Archiving a publ
 
 ## Visibility troubleshooting
 
-If an app is present in the dashboard but absent from the catalog, inspect review state, publication into store tables, archive state and Android platform metadata before investigating client rendering. The separate All API frontend's previously documented public `/api/luma/apps` route selected `Approved` submission rows; the Express catalog reads `store_apps` instead.
+If an app is present in the dashboard but absent from the catalog, inspect review state, publication into store tables, archive state and Android platform metadata before investigating client rendering. The separate All API frontend's previously documented public `/api/luma/apps` route selected `Approved` submission rows; the ASP.NET Core catalog reads `store_apps` instead.
 
 :::callout info Separate frontend not revalidated
 `All-API-FrontEnd` was unavailable locally on 2026-11-20. References to its submission feed or proxy describe earlier documentation, not a current source-verified contract.

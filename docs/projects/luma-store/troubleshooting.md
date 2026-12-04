@@ -26,7 +26,7 @@ If service counts fail to load, check that you are signed in as the listing owne
 
 **Expected:** The deployed alias must resolve to the intended versioned handler. Source code alone does not confirm that it exists in production.
 
-**Fix:** The website calls the unversioned `https://api.free-time.me/lumastore` alias. The inspected Express entry point mounts `/v2/lumastore`; it does not define that alias. Check deployed proxy/rewrite configuration separately. The backend repository removed its root `CNAME` file, but that does not establish whether the live hostname or alias changed. Production routing was not tested. See the [All API reference](../all-api/api-reference.md) for the versioned routes.
+**Fix:** The website calls the unversioned `https://api.free-time.me/lumastore` alias. The ASP.NET Core backend accepts `/v2/lumastore` and `/api/v2/lumastore`; it does not define that alias. Check deployed proxy/rewrite configuration separately. Production routing was not tested. See [Custom clients](./custom-clients.md#building-custom-luma-store-clients-public-api) for the versioned routes.
 
 ## App details return 404
 

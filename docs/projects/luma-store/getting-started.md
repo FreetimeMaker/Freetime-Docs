@@ -61,7 +61,7 @@ Never place privileged values in `NEXT_PUBLIC_*` variables.
 
 The versioned Android catalog routes below were rechecked at the [2026-12-04 backend pin](./index.md#luma-store-source-review). The website serves a separate [games API](./browser-games.md#games-website-api).
 
-The [All API backend](https://github.com/FreetimeMaker/All-API-Node) mounts:
+The [All API backend](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Features/LumaEndpoints.cs) mounts:
 
 ```text
 GET /v2/lumastore/apps?platform=Android
@@ -71,7 +71,11 @@ GET /v2/lumastore/developers/:id
 
 App details use the catalog's store app ID. The current normalized catalog is Android-only and has no `/package-formats` route. The separate [All API frontend](https://github.com/FreetimeMaker/All-API-FrontEnd) was previously documented as implementing `/api/luma/apps` as a manually reviewed submission feed; do not assume the two responses are interchangeable.
 
-The standalone website also uses `https://api.free-time.me/lumastore` for API calls. That unversioned alias is not mounted in the inspected Express entry point and depends on deployment configuration; use the explicit versioned backend paths for direct integration.
+The standalone website also uses `https://api.free-time.me/lumastore` for API calls. The ASP.NET Core backend also accepts `/api/v2/lumastore`, but neither versioned prefix defines the website’s unversioned alias. That alias still depends on deployment routing.
+
+### Run the optional standalone backend
+
+Follow the [pinned backend README](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/README.md) for Docker Compose or `dotnet run --project Api/AllApi.csproj` with a compatible .NET 10 SDK. Local defaults use port 3000; `dotnet run` does not load `.env` automatically. Configure the intended Luma Supabase project; keep its service-role key server-side for game publishing and metadata writes. The backend no longer uses `npm start`.
 
 ## Developer access
 
