@@ -15,7 +15,7 @@ Compare the full fingerprint before trusting a downloaded key. If it differs, st
 | [License Generator](../license-generator/index.md) | `license-gen` | `1.3.0` | `all` | Offline CLI and GUI for generating open-source license files. |
 | [XMRiGUI](../xmrigui/index.md) | `xmrigui` | `2.2.0` | `amd64` | Graphical wrapper for XMRig. |
 
-Source: the [checked-in `stable/main` package index](https://github.com/FreetimeMaker/Repoitories/blob/3b3211bcfd859745e0b6d8f787a963ae7acc28e2/apt/dists/stable/main/binary-amd64/Packages). `all` describes the package, not the architectures supported by this repository source. The [hosted package index](https://repo.free-time.me/apt/dists/stable/main/binary-amd64/Packages) matched both the pinned index and the previous baseline (`f05f334`) byte for byte on **2026-12-04**. The APT release metadata was refreshed without changing the package list. Hosted DEBs, installation and signature verification were not tested in this review.
+Source: the [checked-in `stable/main` package index](https://github.com/FreetimeMaker/Repoitories/blob/4425e1f01cfdc75d987186e01e4cbcb2e5b3f21e/apt/dists/stable/main/binary-amd64/Packages). `all` describes the package, not the architectures supported by this repository source. The checked-in package list matches both the December 4 pin (`3b3211bc`) and the older `f05f334` baseline byte for byte. The APT release metadata changed since `f05f334`, not the inventory.
 
 ## Add the APT source
 

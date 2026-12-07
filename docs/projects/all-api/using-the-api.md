@@ -1,10 +1,10 @@
 # Using All API
 
-All API exposes versioned HTTP contracts for Freetime Maker services. These examples target the ASP.NET Core / .NET 10 replacement (API **2.8.2**), reviewed **2026-12-04** at [`4f08d3d`](https://github.com/FreetimeMaker/All-API-Node/tree/4f08d3d11ba011501079f0aad2293bec9d592803) against `cfc6f9c`.
+These examples target the Express/TypeScript backend (API **2.8.4**), reviewed at [`42671ec`](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) on **2026-12-07**.
 
 ## Base URL
 
-Use the backend deployment origin or `http://localhost:3000` for a default local run. Docker Compose maps host port 3000 to container port 8080. To run directly, use `dotnet run --project Api/AllApi.csproj` with the .NET 10 SDK and exported configuration; `dotnet run` does not automatically load `.env`. Compose loads `.env` through `env_file`. The former Node start command no longer applies.
+Use the backend deployment origin or `http://localhost:3000` after starting the backend with `npm run dev` or `npm run build` followed by `npm start`.
 
 Append the documented `/v1` or `/v2` path. The backend also accepts `/api/v1` and `/api/v2` aliases; these are not routes on the separate Next.js origin. Previously inspected clients use `https://api.free-time.me`; production routing was not verified.
 
@@ -34,7 +34,7 @@ async function api(path, options = {}) {
 }
 ```
 
-The helper is a documentation integration example derived from the [mounted handlers](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Features/LumaEndpoints.cs), not a copied SDK or a live-tested request. It returns `null` for empty/non-JSON bodies and includes the parsed error body when available. Add cancellation/timeouts and runtime response validation appropriate to your application.
+The helper is a documentation integration example derived from the [mounted handlers](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/lumastore/store.ts), not a copied SDK or a live-tested request. It returns `null` for empty/non-JSON bodies and includes the parsed error body when available. Add cancellation/timeouts and runtime response validation appropriate to your application.
 
 ## Authentication
 
@@ -60,7 +60,7 @@ const ratings = first
     : null
 ```
 
-The current catalog exposes Android platform rows only. Linux/Windows filtering does not return matching apps, and `/package-formats` / `package_format` are not implemented. Ratings accept a UUID or package name; app details use the store app ID.
+The catalog retains Android, Windows and Linux platform rows. The case-insensitive `platform` filter selects a matching row and excludes nonmatching apps from the list. App details still return the app with null selected download fields if there is no match. Without a filter, Android is preferred, then the first supported row. No `/package-formats` route or `package_format` filter is implemented. Ratings accept a UUID or package name; app details use the store app ID.
 
 For JSON writes, set `Content-Type: application/json` and serialize the body. The helper tolerates empty responses, including successful 204 deletes. Protected Luma routes require a token from Luma Store's Supabase project.
 

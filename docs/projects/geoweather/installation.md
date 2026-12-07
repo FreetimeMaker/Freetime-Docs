@@ -2,7 +2,7 @@
 
 ## Install the app
 
-The app README lists [GitHub Releases](https://github.com/FreetimeMaker/GeoWeather/releases/latest), [F-Droid](https://f-droid.org/packages/com.freetime.geoweather/), [OpenAPK](https://www.openapk.net/de/geoweather/com.freetime.geoweather/), [GitHub Store](https://github-store.org/app?repo=FreetimeMaker/GeoWeather) and [Luma Store](https://luma.free-time.me/com.freetime.geoweather). Previously documented website links also include [Freetime F-Droid repository](../repositories/f-droid.md) and [Luma’s discover page](https://luma.free-time.me/discover/com.freetime.geoweather); the website was not re-reviewed here. These links do not verify downloads, channel versions or deployment success. The README now uses a repository-local Luma Store badge; its destination is unchanged. The Android package is `com.freetime.geoweather`; the local source requires API 26+.
+The app README lists [GitHub Releases](https://github.com/FreetimeMaker/GeoWeather/releases/latest), [F-Droid](https://f-droid.org/packages/com.freetime.geoweather/), [OpenAPK](https://www.openapk.net/de/geoweather/com.freetime.geoweather/), [GitHub Store](https://github-store.org/app?repo=FreetimeMaker/GeoWeather) and [Luma Store](https://luma.free-time.me/com.freetime.geoweather). For the separate Freetime-hosted F-Droid channel, see the [checked-in package inventory](../repositories/f-droid.md). These links do not verify downloads, channel versions or deployment success. The Android package is `com.freetime.geoweather`; the local source requires API 26+.
 
 ## Wear OS
 
@@ -36,7 +36,7 @@ The local build declares version 4.7.7 (code 96). Release availability in indivi
 
 ## Project layout
 
-There is one Android `:app` module and no shared multiplatform module. Runtime dependencies include Freetime Core 4.0.2 (`com.github.FreetimeMaker.Freetime-Core` artifacts via JitPack), Ktor, Room/bundled SQLite, Coil, WorkManager, Glance and osmdroid. The six Freetime artifacts are Core, Design, Browser, Donations, FreetimeWarn and Notifications. Retain the 4.0.2-only Android API/runtime AAR filename correction in `settings.gradle.kts`; see [Configuration](./configuration.md). Do not substitute Core’s separate Maven coordinates for GeoWeather’s JitPack coordinates.
+There is one Android `:app` module and no shared multiplatform module. See [Architecture](./architecture.md) for the runtime stack and [Configuration](./configuration.md#configuration-android-and-build-toolchain) for the dependency pins and JitPack settings.
 
 ## Build and integration targets
 

@@ -4,42 +4,26 @@
 
 | Scope | Prerequisite |
 | --- | --- |
-| Required | Git and either Docker with Compose or a compatible .NET 10 SDK; a terminal, curl, and a free local port. |
-| Optional | The separate frontend uses Node.js/npm and a browser. Supabase configuration is needed for database/auth features, not the backend health check. |
-| Publishing only | Deployment access and the appropriate server-side credentials, schema and policies. |
+| Required | Git, Node.js 26.x (per `package.json`), npm, curl and a free local port. |
+| Optional | Supabase configuration for database and auth features; a browser for the separate frontend. |
 
 ## Start the backend
 
 ```bash
 git clone https://github.com/FreetimeMaker/All-API-Node.git
 cd All-API-Node
-git checkout --detach 4f08d3d11ba011501079f0aad2293bec9d592803
+git checkout --detach 42671ec787bb85b4714478257d6314aeaa07d04d
+npm ci
+npm run dev
 ```
 
-With Docker Compose:
-
-```bash
-cp .env.example .env
-# Set the Supabase configuration and server secrets needed by your features.
-docker compose up --build -d
-```
-
-Compose reads `.env` through `env_file` and maps host port 3000 to port 8080 in the container. For local development without Docker, `global.json` requests SDK `10.0.404` with `latestFeature` roll-forward:
-
-```bash
-dotnet build AllApi.slnx --configuration Release
-dotnet run --project Api/AllApi.csproj
-```
-
-Local `dotnet run` does **not** load `.env`; export the required variables or configure them in your IDE. The default listener is HTTP on `0.0.0.0:3000` when no ASP.NET Core listener settings are present. Set `PORT` to change that default, or set `ASPNETCORE_URLS` or `ASPNETCORE_HTTP_PORTS` explicitly.
-
-With the server running, check it from another terminal:
+The server loads `.env` via dotenv and listens on `0.0.0.0:3000` by default. Set `PORT` to an integer from 1 to 65535 to override it. For a compiled start, use `npm run build` followed by `npm start`.
 
 ```bash
 curl -i --max-time 5 http://localhost:3000/v2/health
 ```
 
-Expect HTTP **200** and `{"status":"ok"}`. This checks the ASP.NET Core process, not Supabase, release providers or deployment routing. No credentials are needed.
+Expect HTTP **200** and `{"status":"ok"}`. This check requires no credentials and does not verify Supabase.
 
 ## Configuration
 
@@ -53,7 +37,7 @@ Expect HTTP **200** and `{"status":"ok"}`. This checks the ASP.NET Core process,
 | `SUPABASE_DEFAULT_REDIRECT`, `SUPABASE_ALLOWED_REDIRECT_ORIGINS` | Optional OAuth redirect base and comma-separated additional allowed origins. |
 | `TRUSTED_PROXIES` | Comma-separated IP addresses of actual reverse proxies when using forwarded headers. |
 
-For production, run the container behind an HTTPS reverse proxy. The old Node/Vercel start and build commands do not apply to this backend.
+`vercel.json` selects Express and invokes `npm run build`. Confirm host support for the manifest’s Node.js `26.x` requirement; the README still says 24. Hosting was not tested.
 
 ## Optional account/dashboard frontend
 

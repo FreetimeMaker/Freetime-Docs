@@ -2,7 +2,7 @@
 
 Luma Store has two distinct source mechanisms: tracked release URLs in the website and catalog repositories in the Android client.
 
-The backend resolver was rechecked in the 2026-12-04 follow-up; website and Android behavior retain their earlier source pins. [Games](./browser-games.md) are separate from both source mechanisms. See [source pins and review limits](./index.md#luma-store-source-review).
+The backend resolver was rechecked in the 2026-12-07 local review; website and Android behavior retain their earlier source pins. [Games](./browser-games.md) are separate from both source mechanisms. See [source pins and review limits](./index.md#luma-store-source-review).
 
 ## Tracked release sources
 
@@ -14,7 +14,7 @@ The [website's sources page](https://github.com/FreetimeMaker/Luma-Store-Website
 
 Other HTTPS URLs are treated as direct downloads. The resolver rejects URLs with credentials or a non-default port. Tracked sources do not require a developer submission. The list is saved in browser local storage, not synchronized as an account-owned source list. Refresh checks the latest release again.
 
-The [backend resolver](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Features/LumaEndpoints.cs) recognizes `.apk` asset names as Android and filters out all other assets. A direct non-APK URL or a latest release without APK assets can return an empty list even when resolution succeeds. Linux/Windows assets are not supported by this implementation.
+The [backend resolver](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/lumastore/store.ts) recognizes `.apk` asset names as Android and filters out all other assets. A direct non-APK URL or a latest release without APK assets can return an empty list even when resolution succeeds. Linux/Windows assets are not supported by this implementation.
 
 ## Signed-in forge access
 
@@ -24,14 +24,14 @@ This provider token is different from the Supabase user token required for ratin
 
 ## Resolver paths
 
-The ASP.NET Core backend accepts:
+The Express backend accepts:
 
 ```text
 GET /v2/lumastore/sources/resolve?url=<https-url>&platform=Android
 GET /api/v2/lumastore/sources/resolve?url=<https-url>&platform=Android
 ```
 
-The inspected website calls `https://api.free-time.me/lumastore/sources/resolve`. That unversioned alias requires deployment routing not present in the inspected ASP.NET Core entry point; its live availability was not tested.
+The inspected website calls `https://api.free-time.me/lumastore/sources/resolve`. That unversioned alias requires deployment routing not present in the inspected Express entry point; its live availability was not tested.
 
 The response includes `source_url`, `provider`, latest release `version` / `title` / `published_at` and an `assets` array. Direct URLs do not supply forge release metadata.
 
@@ -47,7 +47,7 @@ Built-in Freetime F-Droid, F-Droid and IzzyOnDroid repositories are disabled by 
 
 ## Public catalog filters
 
-`GET /v2/lumastore/apps` accepts `category` (category ID), `platform` and `search` (name matching). The current normalized platform list contains Android rows only. There is no `package_format` filter.
+`GET /v2/lumastore/apps` accepts `category` (category ID), `platform` and `search` (name matching). The catalog retains Android, Windows and Linux platform rows. This is separate from the APK-only tracked-release resolver. There is no `package_format` filter.
 
 ## Keep source types separate
 

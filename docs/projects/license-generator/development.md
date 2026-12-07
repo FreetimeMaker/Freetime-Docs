@@ -53,7 +53,9 @@ At the reviewed HEAD, `Makefile` declares `VERSION := 1.3.0`, the Debian control
 
 ## Install from source
 
-On Linux, `make install` uses `/usr/local` by default. Override `PREFIX` to install elsewhere, and use the same `PREFIX` for `make uninstall`. Direct installation does not install Python or PyQt6 for you. Since 1.3.0, both staging and uninstall include `templates/spdx-catalog.json`, so a mixed-version manual uninstall may leave that file behind.
+From the source checkout on Linux, use `sudo make install` for the default `/usr/local` prefix and `sudo make uninstall` to remove it. For a user-local installation, use `make install PREFIX="$HOME/.local"`, ensure `$HOME/.local/bin` is on `PATH`, and use `make uninstall PREFIX="$HOME/.local"` to remove it.
+
+Both targets honor `DESTDIR`, and uninstall leaves user settings in place. The wrapper invokes `/usr/bin/python3`; direct installation does not install Python 3.9+ or PyQt6 for that interpreter. Since 1.3.0, both staging and uninstall include `templates/spdx-catalog.json`, so uninstalling with an older checkout may leave that file behind.
 
 ## Installed files
 

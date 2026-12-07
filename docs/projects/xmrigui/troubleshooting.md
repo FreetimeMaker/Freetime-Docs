@@ -1,10 +1,12 @@
 # Troubleshooting
 
-Source reviewed on **2026-11-30** at local HEAD `d4d6320c1c40b0bf4fbf6a3ade6cb93424d5d26b`; see [Source review](./index.md#xmrigui-source-review) for scope and limits.
+[Project overview](./index.md) · [Linux setup](./getting-started.md) · [Native Windows port](./windows.md)
 
 ## The window does not open
 
 Run `xmrigui` from a terminal to see startup errors. Check that PyQt6 and QtDBus are available in the Python environment and that the session has a graphical display and D-Bus. If the error specifically reports a missing session bus, try `dbus-run-session -- xmrigui` from the graphical session.
+
+On WSL, use WSL 2 with WSLg and run as your normal user. From PowerShell, `wsl --list --verbose` shows the distribution version and `wsl --update` updates WSL. On Ubuntu with pip-installed PyQt6, a missing `xcb` plugin dependency may require `libxcb-cursor0`. If a session bus is unavailable, install `dbus` and try `dbus-run-session -- xmrigui` (or `dbus-run-session -- python xmrigui.py` from source). Separate private buses do not share the single-instance check; launch only one copy when using that workaround.
 
 If loading `~/.config/xmrigui.json` fails, back it up before inspecting or moving it. The application does not intentionally overwrite an existing configuration that it cannot parse.
 

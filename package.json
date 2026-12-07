@@ -1,6 +1,6 @@
 {
     "name": "freetime-docs",
-    "version": "2.7.1",
+    "version": "2.7.3",
     "type": "module",
     "allowScripts": {
         "@docmd/engine-rust": true,

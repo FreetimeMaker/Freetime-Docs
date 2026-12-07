@@ -1,6 +1,6 @@
 # Development
 
-Source reviewed on **2026-11-30** at local HEAD `d4d6320c1c40b0bf4fbf6a3ade6cb93424d5d26b`; see [Source review](./index.md#xmrigui-source-review) for scope and limits.
+[Project overview](./index.md) · [Windows build instructions](./windows.md)
 
 ## Run from source
 
@@ -34,4 +34,16 @@ The suite uses temporary configurations and fake miners. Running the tests does 
 
 ## Packaging
 
-The Makefile installs the Python application directly; PyInstaller is not required. Use `make deb` or `make rpm` in a compatible Linux environment. The Makefile's `package` variable is `xmrigui_2.2.0_amd64`; `make deb` builds that directory with `dpkg-deb`, and `make rpm` uses `xmrigui.spec`, which declares `Version: 2.2.0`. By default the targets may install dependencies via APT or DNF, using `sudo` when needed. In an already prepared environment, pass `SKIP_DEPS=1` to avoid package-manager changes. The version in the source packaging metadata is a declaration only; it does not prove that a release is available from the hosted repository.
+Run the matching command from the checkout on a compatible Linux system:
+
+```sh
+sudo make install  # Direct installation
+make deb           # Debian / Ubuntu package
+make rpm           # Fedora / RPM package
+```
+
+These targets install dependencies via APT or DNF by default, using `sudo` when needed. APT also refreshes its index. To avoid package-manager changes on a prepared system, use `sudo make install SKIP_DEPS=1`, `make deb SKIP_DEPS=1` or `make rpm SKIP_DEPS=1`. On other distributions, prepare the dependencies manually and use `SKIP_DEPS=1`.
+
+- Direct installation copies Python scripts to `/usr/local/bin` and the desktop entry and icon to `/usr/share`; it does not use PyInstaller. At this revision, `sudo make uninstall` removes the helper scripts, icon and desktop entry but leaves `/usr/local/bin/xmrigui` behind. Remove that launcher separately only if it came from this direct install.
+- `make deb` stages files in `xmrigui_2.2.0_amd64/` and writes `xmrigui_2.2.0_amd64.deb` at the checkout root. The package declares Python 3.10+, `python3-pyqt6` and `libuv1-dev`. Install a locally built package with `sudo apt install ./xmrigui_2.2.0_amd64.deb`.
+- `make rpm` builds an `x86_64` RPM using `xmrigui.spec` and copies it to the checkout root. Its release suffix depends on the build distribution. The RPM declares Python 3.10+ and `python3-pyqt6`; install the exact local RPM filename with `sudo dnf install ./<filename>.rpm`.

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Work from the symptom below. Commands are local checks; the health endpoint was also verified in a temporary checkout. Use your configured ports/origins; never include credentials in shared logs.
+These are suggested checks, not runtime results from the 2026-12-07 review. Use your configured ports/origins and never include credentials in shared logs.
 
 ## 404 or outdated endpoint examples
 
@@ -10,9 +10,9 @@ Work from the symptom below. Commands are local checks; the health endpoint was 
 curl -i --max-time 5 http://localhost:3000/v2/health
 ```
 
-**Expected:** The directly mounted health route returns HTTP 200 and `{"status":"ok"}`; frontend-only routes must be requested from Next.js, not ASP.NET Core.
+**Expected:** The directly mounted health route returns HTTP 200 and `{"status":"ok"}`; frontend-only routes must be requested from Next.js, not Express.
 
-**Fix:** The ASP.NET Core backend maps `/v1` and `/v2` and accepts `/api/v1` and `/api/v2` as aliases. It does not map unversioned `/lumastore`, GeoWeather, F-Port, Sol Arcade or Luma `/package-formats`. Luma Store Games use `/v2/lumastore/games`. Consult the [API Reference](./api-reference.md) before debugging deployment routing.
+**Fix:** The Express backend maps `/v1` and `/v2` and accepts `/api/v1` and `/api/v2` as aliases. It does not map unversioned `/lumastore`, GeoWeather, F-Port, Sol Arcade or Luma `/package-formats`. Luma Store Games use `/v2/lumastore/games`. Consult the [API Reference](./api-reference.md) before debugging deployment routing.
 
 The inspected Next.js source does not define `/api/luma/apps`, even though the frontend README lists it. Use `/v2/lumastore/apps` on the backend origin for the catalog.
 
@@ -42,13 +42,13 @@ curl -i --max-time 20 "http://localhost:3000/v2/lumastore/apps?platform=Android"
 
 **Expected:** A successful catalog request returns JSON containing the available Android entries; no particular entry count is guaranteed. A source needs an APK asset to survive filtering.
 
-**Fix:** The Luma apps catalog and tracked-source resolver concern Android entries and APK assets. Desktop and browser games belong to the separate Games catalog. Linux/Windows filters and non-APK direct URLs can legitimately return empty results. For forge sources, also check the latest release and provider rate limits/token permissions.
+**Fix:** The app catalog supports Android, Windows and Linux rows, but the tracked-source resolver still keeps only APK assets. For forge sources, check the latest release, rate limits and token permissions. Games are a separate catalog.
 
 ## OAuth returns to an unmounted callback
 
 **Check:** Inspect the login response's `redirectTo` or the browser redirect destination, without sharing token fragments.
 
-**Cause:** The default `/api/v1/auth/callback` now works on the backend. If it returns 404, check that the redirect reaches ASP.NET Core and that the reverse proxy preserves the path. A rejected redirect may instead indicate an origin mismatch or allowlist issue.
+**Cause:** The default `/api/v1/auth/callback` now works on the backend. If it returns 404, check that the redirect reaches Express and that the reverse proxy preserves the path. A rejected redirect may instead indicate an origin mismatch or allowlist issue.
 
 **Fix:** Verify the callback origin and scheme, especially behind TLS termination. Configure `TRUSTED_PROXIES` for actual proxy IPs if they supply forwarded headers. For a custom `redirectTo`, check the API origin rules and Supabase redirect allowlist. See [Authentication](./authentication.md#authentication-start-a-generic-oauth-login).
 
@@ -68,7 +68,7 @@ The forwarding fetch has a separate 15-second abort timer; a thrown forwarding e
 
 ## Backend does not start or health is unreachable
 
-For `dotnet run`, check `dotnet --version` from the backend checkout against `global.json`. Read the `Now listening on` line: `PORT` only applies when no ASP.NET Core listener setting is present. With Compose, check `docker compose ps` and `docker compose logs api`; the default mapping is host port 3000 to container port 8080. Ensure `.env` exists for Compose; for `dotnet run`, export settings separately. Old `npm start` or Vercel Node entry points will not start the API.
+Check `node --version` against the manifest’s `26.x` requirement. Verify `PORT` and the startup log. `npm start` requires `dist/index.js`; run `npm run build` first or use `npm run dev`.
 
 ## Documentation and deployment differ
 
@@ -83,4 +83,4 @@ Compare them with the revision recorded by your deployment.
 
 **Expected:** A full commit SHA and either an empty status (clean) or a list of local changes. Matching docs does not establish matching deployment routing.
 
-**Fix:** These pages describe the [inspected source revisions](./index.md#all-api-source-review). Docs versions, local revisions and deployed services may differ. Compare the [backend](https://github.com/FreetimeMaker/All-API-Node/tree/4f08d3d11ba011501079f0aad2293bec9d592803) and [frontend](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) revisions with the deployed artifacts; aliases and production availability were not tested.
+**Fix:** These pages describe the [inspected source revisions](./index.md#all-api-source-review). Docs versions, local revisions and deployed services may differ. Compare the [backend](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) and [frontend](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) revisions with the deployed artifacts; aliases and production availability were not tested.

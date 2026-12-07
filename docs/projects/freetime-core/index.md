@@ -8,6 +8,14 @@ Modular Kotlin Multiplatform building blocks for Android and desktop JVM applica
 
 [Get started](./getting-started.md) · [Source code](https://github.com/FreetimeMaker/Freetime-Core)
 
+## Choose an implementation
+
+- **Kotlin Multiplatform:** the original SDK for Android API 24+ and desktop JVM. Start with [Getting Started](./getting-started.md) and [Modules](./modules.md). It has no iOS or web target.
+- **[Windows port](./windows.md):** separate native C#/WinUI 3 library, with Fluent UI and Windows-specific update checks. NuGet identity: `Freetime.Core.Windows` 1.0.0.
+- **[JavaScript port](./javascript.md):** separate ES module library for Node.js 22+, browsers and Electron. Package identity: `freetime-core` 1.0.0.
+
+The ports follow the Kotlin 4.1.0 baseline but have independent package versions and platform-specific behavior. Package identities describe local source, not verified registry listings.
+
 ## Verified source baseline
 
 | Setting | Inspected value |
@@ -58,7 +66,7 @@ For 2.x integrations, replace removed generic glass modifiers and containers wit
 
 ## Source review
 
-Reviewed **2026-12-04** in a clean temporary clone of GitHub HEAD [`b97382d07475c4a35bf4a40c4ee7c5223f855c6b`](https://github.com/FreetimeMaker/Freetime-Core/tree/b97382d07475c4a35bf4a40c4ee7c5223f855c6b). The six project pages pin their source links to this revision.
+Rechecked **2026-12-07** against the local `Freetime-Core` HEAD [`b97382d07475c4a35bf4a40c4ee7c5223f855c6b`](https://github.com/FreetimeMaker/Freetime-Core/tree/b97382d07475c4a35bf4a40c4ee7c5223f855c6b), unchanged from the previous review. The local `Freetime-Core-port-source` directory is a shallow checkout of the same upstream repository, commit and `v4.1.0` tag. It is a reference snapshot, not another port or a distribution channel. The Windows and JavaScript pages record their own local revisions; no remotes were fetched.
 
 The [diff from `06a4b752` (4.0.2)](https://github.com/FreetimeMaker/Freetime-Core/compare/06a4b7523cf087659b1c727a3464da376fea27a6...b97382d07475c4a35bf4a40c4ee7c5223f855c6b) adds `Store`, `Updater` and `Games`, raises the compile SDK from 37 to 37.2 and the Android sample version code from 7 to 8, and updates Gradle, Kotlin and Compose pins. It also reformats existing Kotlin sources and replaces remote publishing tooling with local staging verification. CI now reads the release version from the version catalog; AGP remains at 9.5.3.
 

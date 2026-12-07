@@ -15,7 +15,7 @@ Compare the full fingerprint before trusting a downloaded key. If it differs, st
 | [License Generator](../license-generator/index.md) | `license-gen` | `1.3.0-1.fc45` | `noarch` | Offline generator for open-source license files. |
 | [XMRiGUI](../xmrigui/index.md) | `xmrigui` | `2.2.0-1.fc45` | `x86_64` | Graphical wrapper for XMRig. |
 
-Source: the primary package metadata referenced by the [checked-in `x86_64` repository index](https://github.com/FreetimeMaker/Repoitories/blob/3b3211bcfd859745e0b6d8f787a963ae7acc28e2/yum/x86_64/repodata/repomd.xml). The `fc45` suffix identifies the Fedora 45 build; it does not guarantee compatibility with other releases. The [hosted repository index](https://repo.free-time.me/yum/x86_64/repodata/repomd.xml) and its referenced primary metadata matched the pinned files byte for byte on **2026-12-04**. Both metadata files changed since `f05f334`, but the package versions and architectures did not. Hosted RPMs, installation and signature verification were not tested in this review.
+Source: the primary package metadata referenced by the [checked-in `x86_64` repository index](https://github.com/FreetimeMaker/Repoitories/blob/4425e1f01cfdc75d987186e01e4cbcb2e5b3f21e/yum/x86_64/repodata/repomd.xml). The `fc45` suffix identifies the Fedora 45 build; it does not guarantee compatibility with other releases. The local `repomd.xml` and referenced primary metadata match the December 4 pin (`3b3211bc`). Both changed since `f05f334`, but the package versions, releases and architectures did not.
 
 ## Add the RPM repository
 

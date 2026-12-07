@@ -1,6 +1,6 @@
 # API Reference
 
-**Source reviewed 2026-12-04:** [All-API-Node `4f08d3d`](https://github.com/FreetimeMaker/All-API-Node/tree/4f08d3d11ba011501079f0aad2293bec9d592803/Api) replaces the Express backend at `cfc6f9c` with **ASP.NET Core on .NET 10**, API version **2.8.2**. Paths below use the unprefixed backend form; `/api/v1/...` and `/api/v2/...` are also accepted on the backend origin. This is a source review, not a deployment check.
+**Source reviewed 2026-12-07:** [All-API-Node `42671ec`](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) is API **2.8.4**, built with Express and TypeScript. Paths below use the direct backend form; `/api/v1/...` and `/api/v2/...` are also mounted. This is a source review, not a deployment check.
 
 ## Entry point and version information
 
@@ -68,7 +68,7 @@ GET /apps/:id/ratings
 GET /apps/:id/reviews
 ```
 
-`/apps` returns an array and accepts `category` (category ID), `search` (case-insensitive name matching) and `platform`. The list excludes archived apps. Without a `platform` filter, rows without Android platform metadata can still appear with an empty `platforms` array and null selected download fields. Normalization keeps only Android platform rows; `platform=Linux` or `platform=Windows` therefore produces no matching list entries. There is no `/package-formats` route or `package_format` filter in this revision.
+`/apps` returns an array, excludes archived apps, and accepts `category` (category ID) and `search` (case-insensitive name matching). The catalog retains Android, Windows and Linux platform rows. The case-insensitive `platform` filter selects a matching row and excludes nonmatching apps from the list. App details still return the app with null selected download fields if there is no match. Without a filter, Android is preferred, then the first supported row. No `/package-formats` route or `package_format` filter is implemented.
 
 App details query the store app ID directly. Rating, review and per-app favorite handlers instead resolve either an app UUID or a package name. Do not assume package-name lookup is supported by the app detail handler. Unlike the list, the detail query does not itself filter `archived_at`; catalog exclusion is not an authorization guarantee.
 
@@ -86,7 +86,7 @@ This server-to-server endpoint requires `Authorization: Bearer <LUMASTORE_METADA
 
 Missing webhook-secret configuration returns 503, invalid authorization 401 and invalid event shape 400. Successful synchronization returns JSON with `ok: true` and synchronization details; inactive records or records without Android artifacts can be reported as skipped. Failed/incomplete synchronization returns 503 and asks the caller to retry. Responses use `Cache-Control: no-store`. The server also needs `LUMASTORE_SUPABASE_SERVICE_ROLE_KEY` for writes. This is distinct from the frontend's status webhook. Webhooks run after the database write, always fetch fresh metadata and are not a publication gate. Pending submissions do not overwrite older published releases. App and platform updates are separate writes; retry failed deliveries rather than assuming automatic retry. The backend body limit is 5 MiB for this endpoint and 100 KiB for ordinary requests.
 
-For manual repair, `dotnet run --project Api/AllApi.csproj -- --sync-metadata` previews published app changes. Append `--apply` to write changes with the dedicated Luma service-role key. Routine synchronization uses the webhook, not the repair command.
+For manual repair, `node dist/lib/sync-luma-metadata.js` (after `npm run build`) previews published app changes. Append `--apply` to write changes with the dedicated Luma service-role key. Routine synchronization uses the webhook, not the repair command.
 
 ### Authenticated user data
 
@@ -115,7 +115,7 @@ The response contains `source_url`, `provider`, `version`, `title`, `published_a
 
 ### Games catalog and publishing
 
-Games use the separate `public.games` catalog, not the Android APK catalog above. The Luma Store Website's existing Games migrations must already be applied; this backend adds no SQL migration.
+Games use the separate `public.games` catalog, not the app catalog above. The Luma Store Website's existing Games migrations must already be applied.
 
 | Method and path (under `/v2/lumastore`) | Result |
 | --- | --- |
@@ -135,11 +135,15 @@ GET /v2/blog/posts/:slug
 GET /v2/blog/categories
 ```
 
-The router reads Markdown from the MD-Blog repository. Lists return `{posts: [...]}` ordered by descending `releaseTimestamp`; `category` accepts comma-separated names and requires all requested categories (case-insensitive). Each summary contains `slug`, `title`, `releaseTimestamp` and `categories`; details add `markdown`. Categories return `{categories: [...]}`. Successful responses set `Cache-Control: public, max-age=60, s-maxage=300`; this is HTTP cache policy, not an in-process response cache. Invalid/missing post slugs return 404; upstream loading failures return 502.
+The router reads Markdown from the MD-Blog repository. Lists return `{posts: [...]}` ordered by descending `releaseTimestamp`; `category` accepts comma-separated names and requires all requested categories (case-insensitive). Each summary contains `slug`, `title`, `releaseTimestamp` and `categories`; details add `markdown`. Categories return `{categories: [...]}`. Invalid/missing post slugs return 404; upstream loading failures return 502.
+
+## Public response caching
+
+Eligible unauthenticated HTTP 200 JSON responses for blog, app, developer, public ratings/reviews and game GET routes receive `Cache-Control: public, max-age=15` and `Vercel-CDN-Cache-Control: public, s-maxage=60`. For those routes, requests with an Authorization header, errors, responses setting cookies and responses marked private/no-cache/no-store receive `no-store`. These headers do not establish that a CDN is active.
 
 ## Separate frontend routes
 
-These handlers are on the separate Next.js origin, not the ASP.NET Core backend. The frontend was not re-reviewed for the backend replacement; see the [earlier frontend source review](./index.md#all-api-source-review).
+These handlers are on the separate Next.js origin, not the Express backend. The [local frontend checkout](./index.md#all-api-source-review) matches the previously reviewed pin.
 
 | Method | Next.js path | Behavior |
 | --- | --- | --- |

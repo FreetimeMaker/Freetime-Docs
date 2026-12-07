@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Work from the symptom below. Commands are suggested local checks, not outputs observed during this documentation review. Use your configured ports/origins; never include credentials in shared logs. Expectations come from the [2026-12-04 source review](./index.md#luma-store-source-review).
+Work from the symptom below. Commands are suggested local checks, not outputs observed during this documentation review. Use your configured ports/origins; never include credentials in shared logs. Expectations come from the [pinned source reviews](./index.md#luma-store-source-review).
 
 ## A source shows no apps or assets
 
@@ -10,7 +10,7 @@ Work from the symptom below. Commands are suggested local checks, not outputs ob
 
 **Fix:** Check retrieval, HTTP status, parsing and filtering independently. Android's Luma catalog is enabled by default, while built-in F-Droid/community sources are disabled by default.
 
-The current public catalog contains Android platform rows only. Tracked release resolution keeps APK assets only; a latest release without an `.apk` asset or a non-APK direct URL can produce an empty list. Linux/Windows packages and `package_format` filtering are not supported by this backend revision.
+The public catalog supports Android, Windows and Linux platform rows. The Android client requests Android entries. Tracked release resolution still keeps only APK assets, so a non-APK direct URL or release without APKs can return an empty list. The backend does not support `package_format` filtering.
 
 ## Games or service counts do not load
 
@@ -26,7 +26,7 @@ If service counts fail to load, check that you are signed in as the listing owne
 
 **Expected:** The deployed alias must resolve to the intended versioned handler. Source code alone does not confirm that it exists in production.
 
-**Fix:** The website calls the unversioned `https://api.free-time.me/lumastore` alias. The ASP.NET Core backend accepts `/v2/lumastore` and `/api/v2/lumastore`; it does not define that alias. Check deployed proxy/rewrite configuration separately. Production routing was not tested. See [Custom clients](./custom-clients.md#building-custom-luma-store-clients-public-api) for the versioned routes.
+**Fix:** The website calls the unversioned `https://api.free-time.me/lumastore` alias. The Express backend accepts `/v2/lumastore` and `/api/v2/lumastore`; it does not define that alias. Check deployed proxy/rewrite configuration separately. Production routing was not tested. See [Custom clients](./custom-clients.md#building-custom-luma-store-clients-public-api) for the versioned routes.
 
 ## App details return 404
 

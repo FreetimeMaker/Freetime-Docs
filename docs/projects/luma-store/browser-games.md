@@ -26,7 +26,7 @@ The [Next.js games handler](https://github.com/FreetimeMaker/Luma-Store-Website/
 
 ## Standalone backend API
 
-The [ASP.NET Core games handlers](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Features/GameEndpoints.cs) use the same `games` table as the website. They accept `/v2/lumastore/games` or `/api/v2/lumastore/games` and require the website’s games schema in the configured Luma Supabase project.
+The [Express games handlers](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/lumastore/games.ts) use the same `games` table as the website. They accept `/v2/lumastore/games` or `/api/v2/lumastore/games` and require the website’s games schema in the configured Luma Supabase project.
 
 - `GET /v2/lumastore/games` returns `{ games: [...] }` for published games across all three platforms. Optional filters are `id`, `platform`, `category` and `search` (title or description). `limit` defaults to 100 and accepts 1–100; `offset` defaults to 0.
 - `GET /v2/lumastore/games/:id` returns `{ game: ... }` for a published listing or 404 if no published listing matches. Unlike the website’s compatibility GET, the versioned responses include `platform` and `download_url`.
@@ -42,4 +42,4 @@ The platform-neutral migration renames the service tables from `browser_game_*` 
 
 Analytics stores only an event count per game and UTC day in `game_analytics_daily`. The migration aggregates existing events and drops the raw event table, including IDs, names, precise timestamps and payloads. Trusted writers increment the total through the service-role-only `record_game_analytics_event(target_game_id)` RPC. The dashboard total counts events, not unique players; this does not alter external host logs or purge historical backups.
 
-These are source observations from [2026-12-04](./index.md#luma-store-source-review), not a deployed schema, download or playback check.
+These are observations from the [pinned source reviews](./index.md#luma-store-source-review), not a deployed schema, download or playback check.

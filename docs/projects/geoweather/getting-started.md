@@ -44,7 +44,7 @@ If search, installation or refresh fails, follow [Troubleshooting](./troubleshoo
 
 Choose units and startup/display preferences in Settings. Saved forecasts remain readable offline, but check their update timestamps. Configure notifications and each widget's location separately when using those features.
 
-The dependency catalog currently pins Freetime Core **4.0.2** under `com.github.FreetimeMaker.Freetime-Core`, resolved through JitPack. Do not substitute library versions as part of this walkthrough. All six modules (Core, Design, Browser, Donations, FreetimeWarn and Notifications) use that version and group. Keep the version-scoped Android API/runtime AAR correction in `settings.gradle.kts`; it selects `<Module>-4.0.2-android.aar` while retaining module metadata. If resolution fails, diagnose repository availability and the rule before changing the pin. Do not substitute Core’s separate Maven coordinates for this app’s JitPack coordinates.
+Use the dependency versions and JitPack settings in [Configuration](./configuration.md#configuration-android-and-build-toolchain). If Gradle cannot resolve a Freetime Android artifact, check the configured repository and metadata rule before changing the pin.
 
 ## Next steps
 

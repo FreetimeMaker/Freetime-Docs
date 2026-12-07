@@ -106,6 +106,16 @@
                         "icon": "iconify:lucide:triangle-alert"
                     },
                     {
+                        "title": "JavaScript port",
+                        "path": "/projects/freetime-core/javascript/",
+                        "icon": "iconify:lucide:code"
+                    },
+                    {
+                        "title": "Windows port",
+                        "path": "/projects/freetime-core/windows/",
+                        "icon": "iconify:lucide:monitor"
+                    },
+                    {
                         "title": "Modules",
                         "path": "/projects/freetime-core/modules/",
                         "icon": "iconify:lucide:blocks"
@@ -374,6 +384,11 @@
                         "title": "Troubleshooting",
                         "path": "/projects/xmrigui/troubleshooting/",
                         "icon": "iconify:lucide:wrench"
+                    },
+                    {
+                        "title": "XMRiGUI for Windows",
+                        "path": "/projects/xmrigui/windows/",
+                        "icon": "iconify:lucide:monitor"
                     }
                 ]
             }

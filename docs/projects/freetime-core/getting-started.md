@@ -1,9 +1,9 @@
 # Getting Started
 
-Freetime Core **4.1.0** targets Android API 24+ and desktop JVM. Android compilation uses SDK 37.2; the sample still targets API 37. iOS and web are not supported.
+This guide covers the Kotlin SDK **4.1.0**, which targets Android API 24+ and desktop JVM, not iOS or web. Android compilation uses SDK 37.2; the sample targets API 37. For native WinUI 3 or browser/Node.js integration, use the separate [Windows port](./windows.md) or [JavaScript port](./javascript.md).
 
 ::: callout warning "Use local targets before verified publication"
-The 4.1.0 coordinates below describe intended publications, not verified downloads. The checked-in workflow validates a local Maven tree and can create a Git tag; it does not upload packages. Keep Gradle Module Metadata enabled; an AAR/POM-only release is insufficient for KMP. See the [2026-12-04 review and pinned sources](./index.md#freetime-core-source-review).
+The 4.1.0 coordinates below describe intended publications, not verified downloads. The checked-in workflow validates a local Maven tree and can create a Git tag; it does not upload packages. Keep Gradle Module Metadata enabled; an AAR/POM-only release is insufficient for KMP. See the [source review and pinned sources](./index.md#freetime-core-source-review).
 :::
 
 ## Prerequisites

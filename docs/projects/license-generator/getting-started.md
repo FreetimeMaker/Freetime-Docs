@@ -34,15 +34,14 @@ MIT and BSD require a nonempty single-line holder and a four-digit year or ascen
 
 ## Install a Linux package
 
-Obtain the appropriate package from [GitHub Releases](https://github.com/FreetimeMaker/License-Generator/releases), then install it with the distribution's package manager:
+Look for an appropriate package on [GitHub Releases](https://github.com/FreetimeMaker/License-Generator/releases), or [build it from source](./development.md). From the directory containing the package, use the matching command below. The Debian example uses the filename built by the 1.3.0 Makefile; substitute the actual filename for other versions and for the RPM, whose release suffix depends on the build distribution.
 
 ```bash
 # Debian or Ubuntu
-sudo apt install ./license-gen_*_all.deb
-
-# Fedora
-sudo dnf install ./license-gen-*.noarch.rpm
+sudo apt install ./license-gen_1.3.0_all.deb
 ```
+
+On Fedora, pass the local `.noarch.rpm` path (starting with `./`) to `sudo dnf install`.
 
 Alternatively, configure the signed [Freetime APT repository](../repositories/apt.md) or [DNF/YUM repository](../repositories/dnf-yum.md), verify its key fingerprint, and refresh package metadata before installing:
 
@@ -81,7 +80,7 @@ Save and close the editor to continue. `--edit` opens an editor even in quick mo
 
 ## Search, inspect and export
 
-These modes use bundled files rather than a network request:
+Search, detection, dry run, SPDX header and guide output work offline. The `--stdout` example also avoids a file write, but it fetches the selected license text from SPDX when available and falls back to the bundled text.
 
 ```bash
 python3 license_gen.py --search 'apache 2.0'

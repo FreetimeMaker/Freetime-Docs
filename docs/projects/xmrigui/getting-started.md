@@ -2,7 +2,7 @@
 
 [Project overview](./index.md) · [Troubleshooting](./troubleshooting.md)
 
-Source reviewed on **2026-11-30** at local HEAD `d4d6320c1c40b0bf4fbf6a3ade6cb93424d5d26b`; see [Source review](./index.md#xmrigui-source-review) for scope and limits.
+These instructions are for Linux. For a native Windows installation, see [XMRiGUI for Windows](./windows.md).
 
 ## Install on Linux
 

@@ -16,7 +16,7 @@ Use the case-sensitive `group:artifact` coordinate and append the version, for e
 | [Store](../freetime-core/modules.md#modules-store) | `com.freetime:Store` | `4.1.0` | Client for the public Luma Store catalog, app details and ratings. |
 | [Updater](../freetime-core/modules.md#modules-updater) | `com.freetime:Updater` | `4.1.0` | Checks Android release metadata against an installed version. |
 
-Source: the artifact-level `maven-metadata.xml` files in the [checked-in `com.freetime` repository tree](https://github.com/FreetimeMaker/Repoitories/tree/3b3211bcfd859745e0b6d8f787a963ae7acc28e2/maven/com/freetime). Metadata lists `4.1.0` as the release for all nine artifacts. Compared with `f05f334`, the original six retain both older versions; `Games`, `Store` and `Updater` are new. On **2026-12-04**, all nine hosted `maven-metadata.xml` files matched the pinned files byte for byte. Artifact downloads and dependency resolution were not tested.
+Source: the artifact-level `maven-metadata.xml` files in the [checked-in `com.freetime` repository tree](https://github.com/FreetimeMaker/Repoitories/tree/4425e1f01cfdc75d987186e01e4cbcb2e5b3f21e/maven/com/freetime). Metadata lists `4.1.0` as the release for all nine artifacts. Compared with `f05f334`, the original six retain both older versions; `Games`, `Store` and `Updater` are new. All nine local metadata files match the December 4 pin (`3b3211bc`). Artifact downloads and dependency resolution were not tested.
 
 ## Add the Maven repository
 

@@ -1,18 +1,18 @@
 # Building custom Luma Store clients
 
-A custom mobile, desktop, CLI or web client can browse the public catalog without reusing the official UI. The host platform does not change the current catalog's Android-only distribution scope.
+A custom mobile, desktop, CLI or web client can browse the public catalog without reusing the official UI. The backend catalog exposes Android, Windows and Linux platform rows; that is not a claim about support in each official client.
 
-The Android app API below was rechecked at the 2026-12-04 backend pin. Game listings are separate from the Android app catalog. The [standalone games routes](./browser-games.md#games-standalone-backend-api) and the website compatibility route have different read contracts. The [website games API](./browser-games.md#games-website-api) lists only browser games on GET, but accepts browser, mobile and desktop listings on authenticated POST. See [review scope](./index.md#luma-store-source-review).
+The app API below was rechecked at the 2026-12-07 backend pin. Game listings are separate from the app catalog. The [standalone games routes](./browser-games.md#games-standalone-backend-api) and the website compatibility route have different read contracts. The [website games API](./browser-games.md#games-website-api) lists only browser games on GET, but accepts browser, mobile and desktop listings on authenticated POST. See [review scope](./index.md#luma-store-source-review).
 
 ## Source code
 
-- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Features/LumaEndpoints.cs) — backend contract.
+- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/lumastore/store.ts) — backend contract.
 - [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android/tree/59287a49d3b225fc5cd4387bb949e6813b66aa4a) — native client and F-Droid adapters.
 - [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website/tree/8d96f3c824d71fc466c2b6b2c08cef1264c08633) — web client and developer workflow.
 
 ## Public API
 
-Use the explicit backend paths below. The ASP.NET Core backend also accepts the same routes with an `/api` prefix (for example, `/api/v2/lumastore/apps`).
+Use the explicit backend paths below. The Express backend also accepts the same routes with an `/api` prefix (for example, `/api/v2/lumastore/apps`).
 
 ```text
 GET /v2/lumastore/apps
@@ -22,7 +22,7 @@ GET /v2/lumastore/apps/:id/ratings
 GET /v2/lumastore/apps/:id/reviews
 ```
 
-The [backend handlers](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Features/LumaEndpoints.cs) define the contract. The list endpoint returns an array and accepts `category` (category ID), `platform` and `search` (name matching). It excludes archived apps and normalizes platform rows to Android only. Linux/Windows filters do not return matching apps. `/package-formats` and `package_format` are not implemented.
+The [backend handlers](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/lumastore/store.ts) define the contract. The list endpoint returns an array and accepts `category` (category ID), `platform` and `search` (name matching). It excludes archived apps and keeps Android, Windows and Linux rows. A case-insensitive `platform` filter selects matching download metadata; without it, Android is preferred, then the first supported row. Detail requests also accept `platform`, but do not exclude the app for a missing match. `/package-formats` and `package_format` are not implemented.
 
 App detail requests require the catalog's store app ID. Ratings, reviews and per-app favorites resolve either a UUID or a package name. Do not apply that flexible identifier contract to app details.
 
@@ -41,12 +41,8 @@ Send a user bearer token from the Luma Store Supabase project. A rating write ac
 
 ## Architecture and security
 
-Keep catalog/source adapters, normalized models, application state, UI and platform download/install integration separate. F-Droid data and Luma API responses need their own adapters; the separate All API frontend's `/api/luma/apps` feed is not an interchangeable catalog response.
+Keep catalog/source adapters, normalized models, application state, UI and platform download/install integration separate. F-Droid data and Luma API responses need their own adapters; the separate All API frontend does not implement `/api/luma/apps` at the checked pin.
 
 Public catalog browsing does not need privileged credentials. Never embed service-role keys or email/webhook secrets in a client. Distinguish Supabase user tokens from forge provider tokens used by [tracked sources](./sources.md).
 
-Validate HTTP status, tolerate empty bodies and preserve stable IDs. Installing an APK is Android-specific; a desktop browser of this catalog must not advertise Linux package installation merely because it runs on Linux.
-
-:::callout info Separate frontend not revalidated
-`All-API-FrontEnd` was unavailable locally on 2026-11-20. References to its submission feed or proxy describe earlier documentation, not a current source-verified contract.
-:::
+Validate HTTP status, tolerate empty bodies and preserve stable IDs. Installing an APK is Android-specific; only offer download or install actions supported by the returned platform metadata and your client.

@@ -4,7 +4,7 @@ title: All API
 
 # All API
 
-All API is the ASP.NET Core backend for shared Freetime Maker services. A separate Next.js frontend provides account and dashboard functionality; its `/api/*` routes are not backend mounts.
+All API is the Express backend for shared Freetime Maker services. A separate Next.js frontend provides account and dashboard functionality; its `/api/*` routes are not backend mounts.
 
 ## Choose a task
 
@@ -20,10 +20,10 @@ All API is the ASP.NET Core backend for shared Freetime Maker services. A separa
 
 | Component | Source declaration / scope |
 | --- | --- |
-| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/4f08d3d11ba011501079f0aad2293bec9d592803) | API **2.8.2**, ASP.NET Core on **.NET 10 LTS** (`net10.0`); the repository name is unchanged |
+| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) | API **2.8.4**, Express **5**, TypeScript and Node.js **26.x** |
 | Backend mounts | `/v1` and `/v2`: health, generic Supabase auth and Wallora; v2 additionally provides Luma Store (including Games) and MD-Blog; `/api/v1` and `/api/v2` are compatibility aliases |
 | [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) | Package **2.2.0**, Next.js **16.4.6**, React **19.3.1**; see [frontend setup](./getting-started.md#getting-started-optional-accountdashboard-frontend) |
-| Luma distribution | Android platform metadata and APK release assets; not a Linux/Windows package catalog |
+| Luma distribution | Android, Windows and Linux catalog rows; tracked releases remain APK-only |
 
 Versions are source declarations, not release or deployment claims. The v1 version-info handler marks v1 deprecated; use v2 for new integrations. GeoWeather, F-Port and Sol Arcade are not mounted in the inspected backend.
 
@@ -32,10 +32,16 @@ Versions are source declarations, not release or deployment claims. The v1 versi
 Clients call the backend origin plus an explicit versioned path, for example `/v2/lumastore/apps`. Supabase supplies authentication and database access. Luma Store uses a dedicated project rather than the generic auth project. Public catalog reads, user-scoped writes and server-only metadata synchronization have different credential requirements.
 
 :::callout warning Deployment is a separate check
-The Android client uses `https://api.free-time.me/v2/lumastore`; the standalone website uses an unversioned `/lumastore` alias. The unversioned `/lumastore` alias is not mapped by ASP.NET Core. The repository does not declare a production hostname. Production DNS, rewrites and availability were not tested.
+The Android client uses `https://api.free-time.me/v2/lumastore`; the standalone website uses an unversioned `/lumastore` alias. The unversioned `/lumastore` alias is not mapped by the backend. The repository does not declare a production hostname. Production DNS, rewrites and availability were not tested.
 :::
 
 ## Source review
+
+**Local source review, 2026-12-07.** Clean `All-API-Node` HEAD [`42671ec`](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) is six commits ahead of `4f08d3d`, zero behind. Reviewed runtime/build declarations, router mounts, Supabase and auth wiring, Luma platform selection, the tracked-source resolver, metadata tooling and public response caching. The manifest requires Node.js `26.x`; the README still says 24.
+
+The clean `All-API-Frontend` checkout matches `81d030b`. The route tree, health/proxy configuration and login callback were rechecked; the frontend has no `/api/luma/apps` or `/api/luma/submissions` handler. No remotes were fetched, no apps, builds or tests were run, and no secret files, live services or deployments were checked.
+
+### Historical .NET review
 
 **Backend source and setup review, 2026-12-04.** Verified remote HEAD in a clean temporary clone of [All-API-Node `4f08d3d11ba011501079f0aad2293bec9d592803`](https://github.com/FreetimeMaker/All-API-Node/tree/4f08d3d11ba011501079f0aad2293bec9d592803). Checked the .NET project and SDK pin, listener and route mappings, configuration, Docker files, metadata repair and webhook code, and regression runner. This revision replaces the Node/Express runtime with ASP.NET Core; it adds no SQL migrations. The frontend was not re-reviewed and retains its existing pin.
 

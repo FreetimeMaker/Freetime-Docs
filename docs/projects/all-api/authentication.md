@@ -1,6 +1,6 @@
 # Authentication
 
-The ASP.NET Core backend uses Supabase Auth exclusively; it does not issue its own JWTs or maintain local accounts, sessions or linked identities. Distinguish Supabase user access tokens from forge provider tokens and server-only secrets.
+The Express backend uses Supabase Auth exclusively; it does not issue its own JWTs or maintain local accounts, sessions or linked identities. Distinguish Supabase user access tokens from forge provider tokens and server-only secrets.
 
 ## User authentication
 
@@ -56,8 +56,8 @@ Public clients may contain public/publishable Supabase configuration, never serv
 
 ## Source code
 
-Backend source reviewed **2026-12-04**, at `4f08d3d` versus the previous `cfc6f9c` pin. The website and frontend were not re-reviewed.
+Backend auth routes and configuration were rechecked in the [2026-12-07 local review](./index.md#all-api-source-review). Website submission claims retain their separate pinned review.
 
-- [Backend auth endpoints](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Features/AuthEndpoints.cs) and [Supabase REST client](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Infrastructure/SupabaseRestClient.cs)
+- [Backend auth endpoints](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/auth/supabase.ts) and [Supabase configuration](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/lib/supabase.ts)
 - [Account/dashboard frontend](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436)
 - [Standalone Luma website](https://github.com/FreetimeMaker/Luma-Store-Website)

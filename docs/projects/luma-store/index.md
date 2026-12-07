@@ -24,11 +24,11 @@ Luma Store combines an Android app-store client, public web discovery, a multi-p
 | --- | --- |
 | [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android) | **4.4.3 (33)**; Android API **24+**, compile **37** minor API level **2**, target **37**; Kotlin **2.4.21**, AGP **9.5.3**, Freetime Core **4.0.2** |
 | [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website) | Package **1.0.0**; Next.js **16.5.0**, React **19.3.1**; discovery, browser/mobile/desktop games, tracked sources and developer dashboard |
-| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/4f08d3d11ba011501079f0aad2293bec9d592803) | **2.8.2**, ASP.NET Core on **.NET 10** (SDK pin **10.0.404**); Supabase Auth and REST; `/v2/lumastore` app catalog, profiles, ratings/reviews, favorites, APK resolver and separate games routes |
+| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) | **2.8.4**, Express/TypeScript, Node.js **26.x**; app catalog, profiles, ratings/reviews, favorites, APK resolver and separate games routes |
 | [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd) | Separate frontend; historically unavailable, current implementation/version unverified |
 | [Luma-Store-Dekstop](https://github.com/FreetimeMaker/Luma-Store-Dekstop) | Historical [Developer Console](./linux.md) pin only, package **1.0.0**; DEB/RPM and EXE/MSI declared then; current checkout/HEAD/status unknown |
 
-These are source declarations, not published release guarantees. The inspected catalog normalizes Android platform rows and the website accepts Android/APK app submissions; neither establishes Linux/Windows package distribution.
+The backend catalog can return Android, Windows and Linux platform rows. This does not extend the reviewed website’s Android/APK submission workflow or the APK-only tracked-source resolver, and does not verify published packages.
 
 ## How the pieces fit
 
@@ -41,10 +41,18 @@ Browser, mobile and desktop games are listed separately at `/games` and self-pub
 Tracked sources instead follow a latest forge release or a direct HTTPS APK URL. The website keeps this list in browser local storage; it is not the Android client's repository list or a submitted store listing.
 
 :::callout warning Security and deployment boundaries
-Use a Luma Supabase user token for user-scoped operations, a matching forge token for repository access, and server-only credentials for privileged work. The website's unversioned `/lumastore` API alias depends on deployment routing outside the inspected ASP.NET Core route mappings. No live availability was checked.
+Use a Luma Supabase user token for user-scoped operations, a matching forge token for repository access, and server-only credentials for privileged work. The website's unversioned `/lumastore` API alias depends on deployment routing outside the inspected Express route mappings. No live availability was checked.
 :::
 
 ## Source review
+
+**Local source review, 2026-12-07.** Clean `All-API-Node` HEAD [`42671ec`](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) advances the `4f08d3d` review by six commits. The catalog now retains Windows and Linux rows alongside Android; the resolver still filters to APKs. See [All API review scope](../all-api/index.md#all-api-source-review).
+
+- Clean `Luma-Store-Android` HEAD `a993657` predates the recorded `59287a4` review. The newer object is absent locally; retain the pinned localization review below.
+- Clean `Luma-Store-Website` HEAD `7b69d4a` is the baseline recorded for `8d96f3c` below. The reviewed object is absent locally; retain website behavior at that pin.
+- Clean `All-API-Frontend` matches `81d030b`; its route tree has no public `/api/luma/apps` or `/api/luma/submissions` handler. No Desktop checkout was located.
+
+No fetches, app runs, builds, migrations, live requests or secret reads. Local source does not establish deployed behavior.
 
 **2026-12-04, backend-only follow-up.** Compared [`cfc6f9c…4f08d3d`](https://github.com/FreetimeMaker/All-API-Node/compare/cfc6f9cb67719b4716ea78e0fea8623ebf2103e9...4f08d3d11ba011501079f0aad2293bec9d592803) in a clean temporary clone from the local All-API-Node repository, whose HEAD matched the requested SHA. Backend version **2.8.2** replaces Express with ASP.NET Core on .NET 10, keeps Supabase and does not change backend SQL migrations. The [entry point](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Program.cs) keeps `/v2/lumastore` and also accepts `/api/v2/lumastore`; `/v2` discovery lists selected routes, not the full contract. The [catalog handlers](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Features/LumaEndpoints.cs) retain the Android-only platform rows and APK-only resolver. The backend adds [versioned games endpoints](./browser-games.md#games-standalone-backend-api) distinct from the website handler. Generic account and identity flows delegate to Supabase Auth; protected Luma operations validate users against the dedicated Luma project. Android and website pins below are unchanged and were not re-reviewed. No upstream build, tests, migrations, OAuth or live deployment checks were performed.
 

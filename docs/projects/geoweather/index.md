@@ -23,7 +23,7 @@ GeoWeather is a native Android weather app inspired by MeteoSwiss, with multiple
 
 Evidence: [version catalog](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/gradle/libs.versions.toml) · [Android build](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/app/build.gradle.kts) · [daemon criteria](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/gradle/gradle-daemon-jvm.properties).
 
-These are local source values, not verified channel versions. All six Freetime modules (Core, Design, Browser, Donations, FreetimeWarn and Notifications) remain on 4.0.2 from JitPack. The [settings rule](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/settings.gradle.kts) corrects their 4.0.2 Android API/runtime variant filenames to `<Module>-4.0.2-android.aar`; it does not bypass module metadata or prove that JitPack serves the artifacts. GeoWeather still uses JitPack coordinates, not Core’s separate Maven coordinates.
+These are local source values, not verified channel versions. See [Configuration](./configuration.md#configuration-android-and-build-toolchain) for the six dependencies and the version-scoped AAR filename rule.
 
 ## Choose your route
 
@@ -55,12 +55,12 @@ The day planner is not safety advice. Suggestions are hidden when weather data i
 
 ## Weather and widgets
 
-The widget system now has four variants with responsive layouts, per-widget locations and improved configuration. Refresh work coordinates Open-Meteo requests, uses freshness checks and cached forecasts, and behaves better with offline/Data Saver conditions.
+The widget system has four variants with responsive layouts and per-widget locations. Refresh work coordinates Open-Meteo requests and uses freshness checks and cached forecasts when fresh data cannot be fetched.
 
-Day/night styling and forecast icons use each location's timezone and sunrise/sunset data. Obsolete weather-provider parsing was removed and Open-Meteo hourly/16-day validation was strengthened. The JSON location export preserves saved locations, their notification/change-alert settings and the default-location flag, while excluding rebuildable weather caches. It is not a full export of all application preferences.
+Day/night styling and forecast icons use each location's timezone and sunrise/sunset data. Obsolete weather-provider parsing was removed and Open-Meteo hourly/16-day validation was strengthened. The JSON location export preserves saved locations, their notification/change-alert settings and the default-location flag, while excluding rebuildable weather caches.
 
 ::: callout info "Location export scope"
-The JSON location export is not a full backup of application preferences and excludes rebuildable weather caches.
+The JSON location export is not a full backup of application preferences.
 :::
 
 ## Android stack
@@ -92,7 +92,7 @@ The source lists GitHub Releases, F-Droid, OpenAPK, GitHub Store and Luma Store.
 
 ## Source review
 
-Reviewed **2026-12-02** against a clean temporary clone of GitHub’s `FreetimeMaker/GeoWeather` at HEAD [`d99915a9e64c27f7d89b1ec8696005f36040d366`](https://github.com/FreetimeMaker/GeoWeather/tree/d99915a9e64c27f7d89b1ec8696005f36040d366). All seven pages were reviewed against the changes since `dff41781a6a8d931eba003983cf6d436551093cd`; current GeoWeather evidence links use the new full revision.
+Rechecked the clean local sibling on **2026-12-07**. HEAD matches the [December 2 pin](https://github.com/FreetimeMaker/GeoWeather/tree/d99915a9e64c27f7d89b1ec8696005f36040d366) exactly; there is no tracked delta. The [comparison with the older pin](https://github.com/FreetimeMaker/GeoWeather/compare/dff41781a6a8d931eba003983cf6d436551093cd...d99915a9e64c27f7d89b1ec8696005f36040d366) adds the Wear OS screen, Tile and sync paths, updates the toolchain and adds optional formatting tooling. The seven pages use the matching December 2 evidence links.
 
 Scope: app 4.7.7/code 96, compile API 37 with minor API level 2 and target 37, wrapper/daemon criteria, AGP 9.5.3/KSP 2.3.14, all six Freetime 4.0.2 JitPack coordinates and the version-scoped settings correction; Ktor 3.6.2, Wear OS transfer and refresh, optional formatting tooling, and unchanged release/F-Droid scripts. Earlier All API route evidence above is historical context only; that repository and deployed services were not re-reviewed.
 

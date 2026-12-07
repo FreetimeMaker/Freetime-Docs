@@ -4,7 +4,7 @@
 
 ## Install from F-Droid
 
-Add the [Freetime F-Droid repository](../repositories/f-droid.md), verify its signing fingerprint, and refresh the index. Find **Dualist** (`com.freetime.dualist`) and install a compatible version. The app requires Android 7.0 (API 24) or newer.
+Add the [Freetime F-Droid repository](../repositories/f-droid.md), verify its signing fingerprint, and refresh the index. Find **Dualist** (`com.freetime.dualist`) and install a compatible version. The [checked-in index](../repositories/f-droid.md#f-droid-apps-in-the-main-repository) lists versions `1.1.8` and `1.1.7`; it does not verify what your client can download. The app requires Android 7.0 (API 24) or newer.
 
 ## Create your first task
 

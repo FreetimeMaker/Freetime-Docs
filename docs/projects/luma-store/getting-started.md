@@ -59,9 +59,9 @@ Never place privileged values in `NEXT_PUBLIC_*` variables.
 
 ## Public store API
 
-The versioned Android catalog routes below were rechecked at the [2026-12-04 backend pin](./index.md#luma-store-source-review). The website serves a separate [games API](./browser-games.md#games-website-api).
+The versioned catalog routes below were rechecked at the [2026-12-07 backend pin](./index.md#luma-store-source-review). The website serves a separate [games API](./browser-games.md#games-website-api).
 
-The [All API backend](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/Api/Features/LumaEndpoints.cs) mounts:
+The [All API backend](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/lumastore/store.ts) mounts:
 
 ```text
 GET /v2/lumastore/apps?platform=Android
@@ -69,13 +69,13 @@ GET /v2/lumastore/apps/:id
 GET /v2/lumastore/developers/:id
 ```
 
-App details use the catalog's store app ID. The current normalized catalog is Android-only and has no `/package-formats` route. The separate [All API frontend](https://github.com/FreetimeMaker/All-API-FrontEnd) was previously documented as implementing `/api/luma/apps` as a manually reviewed submission feed; do not assume the two responses are interchangeable.
+App details use the store app ID. The catalog supports Android, Windows and Linux platform rows, but has no `/package-formats` route. The separate All API frontend has no `/api/luma/apps` handler at the checked pin.
 
-The standalone website also uses `https://api.free-time.me/lumastore` for API calls. The ASP.NET Core backend also accepts `/api/v2/lumastore`, but neither versioned prefix defines the website’s unversioned alias. That alias still depends on deployment routing.
+The standalone website also uses `https://api.free-time.me/lumastore` for API calls. The Express backend also accepts `/api/v2/lumastore`, but neither versioned prefix defines the website’s unversioned alias. That alias still depends on deployment routing.
 
 ### Run the optional standalone backend
 
-Follow the [pinned backend README](https://github.com/FreetimeMaker/All-API-Node/blob/4f08d3d11ba011501079f0aad2293bec9d592803/README.md) for Docker Compose or `dotnet run --project Api/AllApi.csproj` with a compatible .NET 10 SDK. Local defaults use port 3000; `dotnet run` does not load `.env` automatically. Configure the intended Luma Supabase project; keep its service-role key server-side for game publishing and metadata writes. The backend no longer uses `npm start`.
+Use [All API setup](../all-api/getting-started.md) with Node.js `26.x` as declared in the backend manifest. `npm run dev` loads `.env` and defaults to port 3000. Configure the intended Luma Supabase project; keep its service-role key server-side.
 
 ## Developer access
 
