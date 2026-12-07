@@ -2,7 +2,7 @@
 
 The standalone website's [submission handler](https://github.com/FreetimeMaker/Luma-Store-Website/blob/8d96f3c824d71fc466c2b6b2c08cef1264c08633/app/api/luma/submissions/route.ts) implements developer draft, final submission and archive operations. It is separate from the submission API in [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd).
 
-Use the website dashboard for the full publishing workflow. At its historical 2026-11-25 pin, the [Desktop Developer Console](./linux.md) could submit a hosted Android APK and resubmit eligible metadata edits through the website API; its current checkout/HEAD/status were not revalidated. The [Android client](./android.md) can display submissions but no longer edits or resubmits them.
+Use the website dashboard for the full publishing workflow. The [Android client](./android.md) can display submissions but no longer edits or resubmits them.
 
 The 2026-12-04 website diff reformats the submission handler; the documented Android/APK boundary remains in place. [Games](./browser-games.md) use a separate publishing flow without APK submission or review. This was not a live publishing test; see [review scope](./index.md#luma-store-source-review).
 

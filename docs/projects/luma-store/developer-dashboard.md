@@ -2,7 +2,7 @@
 
 The [Luma Store Website](https://github.com/FreetimeMaker/Luma-Store-Website) combines public Discover pages with the authenticated developer experience. The 2026-12-04 review inspected pinned revision [`8d96f3c824d71fc466c2b6b2c08cef1264c08633`](https://github.com/FreetimeMaker/Luma-Store-Website/tree/8d96f3c824d71fc466c2b6b2c08cef1264c08633) in a clean temporary clone; see [review scope and limits](./index.md#luma-store-source-review). It is separate from the developer pages in [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd).
 
-The [Linux Developer Console](./linux.md) was documented as a separate Desktop JVM client for developer workflows at its historical 2026-11-25 pin; its current checkout, HEAD and status were not verified on 2026-11-30. The following Desktop description retains that historical evidence. It uses the same Luma Supabase project and calls the website API to submit already-hosted Android APKs and resubmit metadata edits. Its Linux packaging does not add Linux app publishing support. The [Android developer area](./android.md) shows published-app analytics and submission details, but no longer edits or resubmits listings.
+The [Android developer area](./android.md) shows published-app analytics and submission details, but no longer edits or resubmits listings.
 
 ## Stack
 

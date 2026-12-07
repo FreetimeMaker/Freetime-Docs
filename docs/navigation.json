@@ -237,11 +237,6 @@
                         "icon": "iconify:lucide:layout-dashboard"
                     },
                     {
-                        "title": "Linux Developer Console",
-                        "path": "/projects/luma-store/linux/",
-                        "icon": "iconify:lucide:monitor"
-                    },
-                    {
                         "title": "Sources",
                         "path": "/projects/luma-store/sources/",
                         "icon": "iconify:lucide:database"
