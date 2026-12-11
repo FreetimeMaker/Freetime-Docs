@@ -21,4 +21,4 @@ yarn-error.log*
 site/**
 
 # docmd build cache (including downloaded Iconify SVGs)
-/.docmd/cache/
+/.docmd/

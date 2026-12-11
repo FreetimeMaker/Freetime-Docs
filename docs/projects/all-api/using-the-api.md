@@ -1,6 +1,6 @@
 # Using All API
 
-These examples target the Express/TypeScript backend (API **2.8.4**), reviewed at [`42671ec`](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) on **2026-12-07**.
+These examples target the Express/TypeScript backend (API **2.8.4**), reviewed at [`ba49dad`](https://github.com/FreetimeMaker/All-API-Node/tree/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d) on **2026-12-11**. The deployed revision was not verified.
 
 ## Base URL
 
@@ -34,7 +34,7 @@ async function api(path, options = {}) {
 }
 ```
 
-The helper is a documentation integration example derived from the [mounted handlers](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/lumastore/store.ts), not a copied SDK or a live-tested request. It returns `null` for empty/non-JSON bodies and includes the parsed error body when available. Add cancellation/timeouts and runtime response validation appropriate to your application.
+The helper is a documentation integration example derived from the [mounted handlers](https://github.com/FreetimeMaker/All-API-Node/blob/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d/src/v2/lumastore/store.ts), not a copied SDK or a live-tested request. It returns `null` for empty/non-JSON bodies and includes the parsed error body when available. Add cancellation/timeouts and runtime response validation appropriate to your application.
 
 ## Authentication
 

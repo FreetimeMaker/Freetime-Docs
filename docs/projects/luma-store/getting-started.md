@@ -6,7 +6,7 @@
 | --- | --- |
 | Required | For the quick start: an already installed Android client on Android API 24+, network access and a reachable, configured public catalog. |
 | Optional | For Android source builds: Git and the repository-compatible Gradle JDK/Android SDK (compile SDK 37, minor API level 2). For website development: Node.js/npm, a browser and configured public Supabase values. |
-| Publishing only | A developer Supabase session, a supported public forge repository with verified ownership/write access, Android APK data and the dashboard/backend schema and policies. Deployment/email/webhook operations also need their corresponding server-only credentials. |
+| Publishing only | A developer Supabase session, a supported public forge repository with verified ownership/write access, supported package data and the dashboard/backend schema and policies. Deployment/email/webhook operations also need their corresponding server-only credentials. |
 
 ## First success in five minutes
 
@@ -28,7 +28,7 @@ cd Luma-Store-Android
 ./gradlew assembleDebug
 ```
 
-The inspected app is **4.4.3**, targets SDK 37, compiles against SDK 37 minor API level 2, and supports Android API 24 or later. The wrapper selects Gradle 9.9.3 and daemon criteria request JDK 21. Install the required Android SDK before building. See [Android build dependencies](./android.md#android-client-build-dependencies) for the current unfiltered JitPack declaration and declared Freetime Core coordinates.
+The inspected app is **4.4.4 (34)**, targets SDK 37, compiles against SDK 37 minor API level 2, and supports Android API 24 or later. The wrapper selects Gradle 9.9.3 and daemon criteria request JDK 21. Install the required Android SDK before building. See [Android build dependencies](./android.md#android-client-build-dependencies) for the current unfiltered JitPack declaration and declared Freetime Core coordinates.
 
 ## Website and Developer Dashboard
 
@@ -42,7 +42,7 @@ npm install
 npm run dev
 ```
 
-The website uses Next.js **16.5.0**, React **19.3.1**, TypeScript and Tailwind CSS 4. Configure:
+The website uses Next.js **16.5.1**, React **19.3.1**, TypeScript and Tailwind CSS 4. Configure:
 
 | Variable | Purpose |
 | --- | --- |
@@ -59,9 +59,9 @@ Never place privileged values in `NEXT_PUBLIC_*` variables.
 
 ## Public store API
 
-The versioned catalog routes below were rechecked at the [2026-12-07 backend pin](./index.md#luma-store-source-review). The website serves a separate [games API](./browser-games.md#games-website-api).
+The versioned catalog routes below were documented at the [reviewed backend pin](./index.md#luma-store-source-review). The website serves a separate [games API](./browser-games.md#games-website-api).
 
-The [All API backend](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/lumastore/store.ts) mounts:
+The [All API backend](https://github.com/FreetimeMaker/All-API-Node/blob/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d/src/v2/lumastore/store.ts) mounts:
 
 ```text
 GET /v2/lumastore/apps?platform=Android
@@ -79,12 +79,12 @@ Use [All API setup](../all-api/getting-started.md) with Node.js `26.x` as declar
 
 ## Developer access
 
-The website dashboard's `AuthGate` requires a Supabase session and redirects unauthenticated visitors to login. It does not enforce an invite check in that gate. Final submissions additionally verify a supported public repository and require Android APK data. Public Discover browsing does not require developer sign-in.
+The website dashboard's `AuthGate` requires a Supabase session and redirects unauthenticated visitors to login. It does not enforce an invite check in that gate. Final submissions additionally verify a supported public repository and require supported package data. Public Discover browsing does not require developer sign-in.
 
 ## Next
 
 For publishing, continue with [Developer Dashboard](./developer-dashboard.md). To integrate the catalog rather than operate the official clients, use [Custom Clients](./custom-clients.md).
 
-:::callout info Separate frontend not revalidated
-`All-API-FrontEnd` was unavailable locally on 2026-11-20. References to its submission feed or proxy describe earlier documentation, not a current source-verified contract.
+:::callout info Separate All API frontend
+At the reviewed `81d030b` pin, `All-API-FrontEnd` has no public `/api/luma/apps` or `/api/luma/submissions` handler. The standalone website is a separate project.
 :::

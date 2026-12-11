@@ -1,22 +1,22 @@
 # Android client
 
-The Luma Store Android application is the native mobile store client. The inspected source declares **4.4.3** (version code **33**). See the [F-Droid repository guide](../repositories/f-droid.md#f-droid-apps-in-the-main-repository) for the separately checked package index.
+The Luma Store Android application is the native mobile store client. The inspected source declares **4.4.4** (version code **34**). See the [F-Droid repository guide](../repositories/f-droid.md#f-droid-apps-in-the-main-repository) for the separately checked package index.
 
-Source code: [Luma-Store-Android at `59287a49d3b225fc5cd4387bb949e6813b66aa4a`](https://github.com/FreetimeMaker/Luma-Store-Android/tree/59287a49d3b225fc5cd4387bb949e6813b66aa4a), reviewed in a clean temporary clone on **2026-12-04**. The delta from `a993657` changes only German string resources; the app version, build and catalog implementation are unchanged. See [review scope](./index.md#luma-store-source-review).
+Source code: [Luma-Store-Android at `1fae35f`](https://github.com/FreetimeMaker/Luma-Store-Android/tree/1fae35fd6d8db338f23cf53fa795329133f34469), reviewed from clean local HEAD. See [review scope](./index.md#luma-store-source-review).
 
 ## Platform
 
 - Application ID: `com.freetime.lumastore`
 - Minimum SDK: 24
 - Compile SDK: 37, minor API level 2; target SDK: 37
-- Kotlin: 2.4.21
+- Kotlin Compose plugin: 2.5.0; Kotlin serialization plugin: 2.4.21
 - Android Gradle Plugin: 9.5.3
-- Compose BOM: 2026.11.01
-- Freetime Core: **4.0.2**
+- Compose BOM: 2026.12.00
+- Freetime Core: **4.2.0**
 
 ## UI
 
-The Compose client depends on Freetime Core/Design 4.0.2. Source configuration is not a visual validation of the running interface; no device or emulator was used in this review.
+The Compose client depends on Freetime Core/Design 4.2.0. Source configuration is not a visual validation of the running interface; no device or emulator was used in this review.
 
 ## Discover and app details
 
@@ -41,15 +41,15 @@ Authentication and developer metadata use Supabase. **Download analytics for pub
 
 ## Sources and updates
 
-The default enabled catalog is `https://api.free-time.me/v2/lumastore/apps?platform=android`. Built-in Freetime F-Droid, F-Droid and IzzyOnDroid sources are optional and disabled by default. The repository layer also supports custom sources, search, installed-app management and update workflows.
+The default enabled catalog is `https://repo.free-time.me/luma-store/catalog-android.json`. Built-in Freetime F-Droid, F-Droid and IzzyOnDroid sources are optional and disabled by default. The repository layer also supports custom sources, search, installed-app management and update workflows.
 
 APK installation is handled by the platform integration in `install/ApkInstaller.kt`. Developer notification synchronization uses Android `JobService` (`NotificationSyncJobService`), not WorkManager. A saved developer session is required to load dashboard notifications.
 
-Eligible operations can fall back to Supabase during an API outage. Android 4.4.3 recognizes HTTP 402 as disabled hosting when `X-Vercel-Error` is `DEPLOYMENT_DISABLED` or the body contains that marker on its own line. An ordinary 402 or an authorization failure does not qualify; see [Troubleshooting](./troubleshooting.md).
+The local catalog cache can provide entries when refresh fails or returns an empty source. App details, public developer profiles, ratings, reviews and favorites use the versioned HTTP API without a direct Supabase fallback. Sign-in and developer dashboard operations still use Supabase.
 
 ## Build dependencies
 
-The wrapper selects Gradle **9.9.3**, and daemon criteria request JDK **21**. Ktor is **3.6.2** and the Kotlin serialization library is **1.13.0**. In the current pin, `settings.gradle.kts` declares `https://jitpack.io` as a Maven repository without a `content`/`includeGroup(...)` filter; commit [`a9936572f7749dccbd188f2098f5d3510a088256` “Remove JitPack Group Filter”](https://github.com/FreetimeMaker/Luma-Store-Android/commit/a9936572f7749dccbd188f2098f5d3510a088256) removed the filter that restricted JitPack to `com.github.FreetimeMaker.Freetime-Core` at the earlier pin. No Freetime Maven repository is configured in this checkout. The app uses `Core`, `Design` and `FreetimeWarn` from that group at **4.0.2**; `Notifications` is declared in the catalog but is not a direct app dependency. The [component metadata rule](https://github.com/FreetimeMaker/Luma-Store-Android/blob/59287a49d3b225fc5cd4387bb949e6813b66aa4a/settings.gradle.kts) covers Core, Design, Browser, Donations, FreetimeWarn and Notifications, but does not add them as dependencies. For version 4.0.2 only, it replaces files in `androidApiElements-published` and `androidRuntimeElements-published` with `<module>-4.0.2-android.aar`. Dependency resolution/publication was not tested. JDK 21 is the daemon requirement; the app's Java source/target compatibility is separately set to Java 11.
+The wrapper selects Gradle **9.9.3** and daemon criteria request JDK **21**. Ktor is **3.6.2**, the Kotlin serialization library is **1.13.0**, and the Supabase BOM is **3.9.0**. Unfiltered JitPack supplies `Core`, `Design` and `FreetimeWarn` from `com.github.FreetimeMaker.Freetime-Core` at **4.2.0**; `Notifications` is catalog-only. The [component metadata rule](https://github.com/FreetimeMaker/Luma-Store-Android/blob/1fae35fd6d8db338f23cf53fa795329133f34469/settings.gradle.kts) rewrites the Android API and runtime variant files for those four modules to `<module>-4.2.0-android.aar`. Browser and Donations are no longer in the override list. Dependency resolution/publication was not tested. The app separately targets Java 11 source and bytecode compatibility.
 
 ## Release CI
 

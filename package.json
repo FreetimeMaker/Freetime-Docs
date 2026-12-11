@@ -1,6 +1,6 @@
 {
     "name": "freetime-docs",
-    "version": "2.7.4",
+    "version": "2.7.5",
     "type": "module",
     "allowScripts": {
         "@docmd/engine-rust": true,
@@ -8,16 +8,16 @@
         "lefthook": true
     },
     "dependencies": {
-        "@docmd/core": "^0.10.2",
-        "@docmd/plugin-git": "^0.10.2",
-        "@docmd/plugin-iconify": "^0.10.2"
+        "@docmd/core": "^0.10.3",
+        "@docmd/plugin-git": "^0.10.3",
+        "@docmd/plugin-iconify": "^0.10.3"
     },
     "devDependencies": {
-        "lefthook": "^2.3.1",
+        "lefthook": "^2.3.2",
         "markdown-link-check": "^3.15.0",
         "markdownlint-cli2": "^0.24.2",
         "prettier": "^3.10.2",
         "prettier-plugin-markdown-compact-tables": "^1.0.0",
-        "prettier-plugin-yaml": "^1.3.2"
+        "prettier-plugin-yaml": "^1.4.0"
     }
 }

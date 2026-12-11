@@ -6,9 +6,9 @@ The app API below was rechecked at the 2026-12-07 backend pin. Game listings are
 
 ## Source code
 
-- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/lumastore/store.ts) — backend contract.
+- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/blob/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d/src/v2/lumastore/store.ts) — backend contract.
 - [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android/tree/59287a49d3b225fc5cd4387bb949e6813b66aa4a) — native client and F-Droid adapters.
-- [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website/tree/8d96f3c824d71fc466c2b6b2c08cef1264c08633) — web client and developer workflow.
+- [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website/tree/56537c0df7e755e308d9def947c7cd41368c9a58) — web client and developer workflow.
 
 ## Public API
 
@@ -22,7 +22,7 @@ GET /v2/lumastore/apps/:id/ratings
 GET /v2/lumastore/apps/:id/reviews
 ```
 
-The [backend handlers](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/lumastore/store.ts) define the contract. The list endpoint returns an array and accepts `category` (category ID), `platform` and `search` (name matching). It excludes archived apps and keeps Android, Windows and Linux rows. A case-insensitive `platform` filter selects matching download metadata; without it, Android is preferred, then the first supported row. Detail requests also accept `platform`, but do not exclude the app for a missing match. `/package-formats` and `package_format` are not implemented.
+The [backend handlers](https://github.com/FreetimeMaker/All-API-Node/blob/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d/src/v2/lumastore/store.ts) define the contract. The list endpoint returns an array and accepts `category` (category ID), `platform` and `search` (name matching). It excludes archived apps and keeps Android, Windows and Linux rows. A case-insensitive `platform` filter selects matching download metadata; without it, Android is preferred, then the first supported row. Detail requests also accept `platform`, but do not exclude the app for a missing match. `/package-formats` and `package_format` are not implemented.
 
 App detail requests require the catalog's store app ID. Ratings, reviews and per-app favorites resolve either a UUID or a package name. Do not apply that flexible identifier contract to app details.
 

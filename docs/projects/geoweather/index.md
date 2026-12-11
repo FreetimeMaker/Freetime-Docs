@@ -14,14 +14,14 @@ GeoWeather is a native Android weather app inspired by MeteoSwiss, with multiple
 
 | Setting | Inspected value |
 | --- | --- |
-| App version | **4.7.7** (code **96**) |
+| App version | **4.7.8** (code **97**) |
 | Platform / package | Android API 26+ / `com.freetime.geoweather` |
 | Compile / target SDK | API 37 with minor API level 2 / API 37 |
 | Gradle wrapper / daemon / Kotlin output | 9.9.3 / JDK 21 / JVM 11 |
-| Kotlin / AGP / KSP | 2.4.21 / 9.5.3 / **2.3.14** |
-| Freetime libraries | **4.0.2** via JitPack (`com.github.FreetimeMaker.Freetime-Core`) |
+| Kotlin / AGP / KSP | 2.5.0 / 9.5.3 / **2.3.15** |
+| Freetime libraries | **4.2.0** via JitPack (`com.github.FreetimeMaker.Freetime-Core`) |
 
-Evidence: [version catalog](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/gradle/libs.versions.toml) · [Android build](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/app/build.gradle.kts) · [daemon criteria](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/gradle/gradle-daemon-jvm.properties).
+Evidence: [version catalog](https://github.com/FreetimeMaker/GeoWeather/blob/3f9bc4995d12fc97b7fd8606610cdb3b36cf7a01/gradle/libs.versions.toml) · [Android build](https://github.com/FreetimeMaker/GeoWeather/blob/3f9bc4995d12fc97b7fd8606610cdb3b36cf7a01/app/build.gradle.kts) · [daemon criteria](https://github.com/FreetimeMaker/GeoWeather/blob/3f9bc4995d12fc97b7fd8606610cdb3b36cf7a01/gradle/gradle-daemon-jvm.properties).
 
 These are local source values, not verified channel versions. See [Configuration](./configuration.md#configuration-android-and-build-toolchain) for the six dependencies and the version-scoped AAR filename rule.
 
@@ -41,7 +41,6 @@ These are local source values, not verified channel versions. See [Configuration
 - localization and integrated changelog
 - Material You dynamic colors
 - home-screen weather widgets
-- Wear OS weather screen and Tile with Bluetooth or manual Wi-Fi transfer
 
 ## Personalization and sharing
 
@@ -65,14 +64,14 @@ The JSON location export is not a full backup of application preferences.
 
 ## Android stack
 
-- Kotlin 2.4.21 and Android Gradle Plugin 9.5.3
-- Jetpack Compose (BOM 2026.11.01) and Material 3 1.5.0
-- Freetime Core 4.0.2 (`com.github.FreetimeMaker.Freetime-Core` artifacts from JitPack)
+- Kotlin 2.5.0 and Android Gradle Plugin 9.5.3
+- Jetpack Compose (BOM 2026.12.00) and Material 3 1.5.0
+- Freetime Core 4.2.0 (`com.github.FreetimeMaker.Freetime-Core` artifacts from JitPack)
 - Room / SQLite
 - Ktor 3.6.2
-- Coil 3
+- Coil 3.7.0
 - WorkManager
-- AndroidX Glance for widgets and AndroidX Wear Tiles 1.6.2 for the watch Tile
+- AndroidX Glance for widgets
 
 ## Backend
 
@@ -82,18 +81,18 @@ In the previously reviewed revision, the [All API](../all-api/index.md) source m
 
 ## Distribution
 
-The source lists GitHub Releases, F-Droid, OpenAPK, GitHub Store and Luma Store. See [Installation](./installation.md) for links and verification limits.
+The source lists GitHub Releases, F-Droid, OpenAPK, GitHub Store and Luma Store. The separate [Freetime F-Droid index](../repositories/f-droid.md) lists `4.7.8` (code `97`); that does not verify a hosted download. See [Installation](./installation.md) for links and verification limits.
 
 ## Maintained next steps
 
 - **Use:** complete the saved-location exercise, then configure units, startup behavior and each widget separately.
 - **Develop:** keep Ktor response validation, forecast freshness and Room migration behavior explicit; use the [configuration example](./configuration.md#configuration-location-backup-api) for the actual backup boundary.
-- **Validate later:** test alerts, widgets, Wear OS sync and foreground-service behavior on a prepared device; a configured interval is not delivery evidence.
+- **Validate later:** test alerts, widgets and foreground-service behavior on a prepared device; a configured interval is not delivery evidence.
 
 ## Source review
 
-Rechecked the clean local sibling on **2026-12-07**. HEAD matches the [December 2 pin](https://github.com/FreetimeMaker/GeoWeather/tree/d99915a9e64c27f7d89b1ec8696005f36040d366) exactly; there is no tracked delta. The [comparison with the older pin](https://github.com/FreetimeMaker/GeoWeather/compare/dff41781a6a8d931eba003983cf6d436551093cd...d99915a9e64c27f7d89b1ec8696005f36040d366) adds the Wear OS screen, Tile and sync paths, updates the toolchain and adds optional formatting tooling. The seven pages use the matching December 2 evidence links.
+The clean local `../GeoWeather` checkout is at [`3f9bc499`](https://github.com/FreetimeMaker/GeoWeather/tree/3f9bc4995d12fc97b7fd8606610cdb3b36cf7a01), with fetch and push origin `https://github.com/FreetimeMaker/GeoWeather`. It declares `4.7.8` (code `97`); the local `v4.7.8` tag points to the preceding version-bump commit, not HEAD. HEAD refines weather icons and removes unused code.
 
-Scope: app 4.7.7/code 96, compile API 37 with minor API level 2 and target 37, wrapper/daemon criteria, AGP 9.5.3/KSP 2.3.14, all six Freetime 4.0.2 JitPack coordinates and the version-scoped settings correction; Ktor 3.6.2, Wear OS transfer and refresh, optional formatting tooling, and unchanged release/F-Droid scripts. Earlier All API route evidence above is historical context only; that repository and deployed services were not re-reviewed.
+The [December 2 pin](https://github.com/FreetimeMaker/GeoWeather/tree/d99915a9e64c27f7d89b1ec8696005f36040d366), rechecked December 7, documented a Wear OS screen, Tile and Bluetooth/manual Wi-Fi transfer. [The removal commit](https://github.com/FreetimeMaker/GeoWeather/commit/d3a2a683) removes those paths and improves detail-screen refresh; the phone’s Glance widgets remain. Earlier All API evidence above is historical only and was not re-reviewed.
 
 Static inspection only: no Gradle/build/test tasks, device execution, live API calls, dependency resolution, artifact/channel downloads, CI/container execution or network publication. The AAR rule is source-side filename correction, not evidence of repaired upstream metadata or a successful download. Workflow configuration does not establish successful signing, reproducibility, production F-Droid acceptance or deployment.

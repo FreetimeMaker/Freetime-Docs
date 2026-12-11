@@ -13,7 +13,7 @@ Luma Store combines an Android app-store client, public web discovery, a multi-p
 | Browse apps or set up a checkout | [Getting Started](./getting-started.md) |
 | Play, download or publish a game | [Games](./browser-games.md) |
 | Explore the Android client | [Android](./android.md) |
-| Publish an Android app | [Developer Dashboard](./developer-dashboard.md), then [App submissions](./submissions.md) |
+| Publish an app | [Developer Dashboard](./developer-dashboard.md), then [App submissions](./submissions.md) |
 | Follow releases without submitting an app | [Sources](./sources.md) |
 | Build another client | [Custom clients](./custom-clients.md) |
 | Diagnose a failure | [Troubleshooting](./troubleshooting.md) |
@@ -22,20 +22,20 @@ Luma Store combines an Android app-store client, public web discovery, a multi-p
 
 | Component / source | Evidence scope |
 | --- | --- |
-| [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android) | **4.4.3 (33)**; Android API **24+**, compile **37** minor API level **2**, target **37**; Kotlin **2.4.21**, AGP **9.5.3**, Freetime Core **4.0.2** |
-| [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website) | Package **1.0.0**; Next.js **16.5.0**, React **19.3.1**; discovery, browser/mobile/desktop games, tracked sources and developer dashboard |
-| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) | **2.8.4**, Express/TypeScript, Node.js **26.x**; app catalog, profiles, ratings/reviews, favorites, APK resolver and separate games routes |
-| [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd) | Separate frontend; historically unavailable, current implementation/version unverified |
+| [Luma-Store-Android](https://github.com/FreetimeMaker/Luma-Store-Android) | **4.4.4 (34)**; Android API **24+**, compile **37** minor API level **2**, target **37**; Kotlin Compose plugin **2.5.0**, AGP **9.5.3**, Freetime Core **4.2.0** |
+| [Luma-Store-Website](https://github.com/FreetimeMaker/Luma-Store-Website) | Package **1.0.0**; Next.js **16.5.1**, React **19.3.1**; discovery, browser/mobile/desktop games, tracked sources and developer dashboard |
+| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d) | **2.8.4**, Express/TypeScript, Node.js **26.x**; app catalog, profiles, ratings/reviews, favorites, APK resolver and separate games routes |
+| [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd) | Separate frontend; `81d030b` has no public `/api/luma/apps` or `/api/luma/submissions` handler |
 
-The backend catalog can return Android, Windows and Linux platform rows. This does not extend the reviewed website’s Android/APK submission workflow or the APK-only tracked-source resolver, and does not verify published packages.
+The backend catalog and website app listings support Android, Windows and Linux. The tracked-source resolver is still APK-only. Source support does not verify published packages.
 
 ## How the pieces fit
 
-The Android client enables the Luma catalog by default and can additionally read F-Droid-compatible repositories. It provides discovery collections, app details, ratings and download metrics, APK installation and developer profile/funding tools. The developer area lists published-app analytics separately from submissions. Developer notification synchronization uses Android `JobService`.
+The Android client enables the hosted Android JSON catalog by default and can additionally read F-Droid-compatible repositories. It provides discovery collections, app details, ratings and download metrics, APK installation and developer profile/funding tools. The developer area lists published-app analytics separately from submissions. Developer notification synchronization uses Android `JobService`.
 
-The website separates public app/developer pages from session-protected dashboard tools. Developers save drafts, verify a public forge repository, submit APK metadata for review, inspect status/history and manage profile/funding information. A `Pending` submission does not mean a published catalog record has changed.
+The website separates public app/developer pages from session-protected dashboard tools. Developers save drafts, verify a public forge repository, submit Android, Windows or Linux package metadata for review, inspect status/history and manage profile/funding information. A `Pending` submission does not mean a published catalog record has changed.
 
-Browser, mobile and desktop games are listed separately at `/games` and self-published from `/dashboard/games`. Browser listings embed externally hosted games; mobile and desktop listings point to external downloads. They are not `store_apps` records or APK submissions.
+Browser, mobile and desktop games are listed separately at `/games` and self-published from `/dashboard/games`. Browser listings embed externally hosted games; mobile and desktop listings point to external downloads. They are not `store_apps` records or app submissions.
 
 Tracked sources instead follow a latest forge release or a direct HTTPS APK URL. The website keeps this list in browser local storage; it is not the Android client's repository list or a submitted store listing.
 
@@ -44,6 +44,15 @@ Use a Luma Supabase user token for user-scoped operations, a matching forge toke
 :::
 
 ## Source review
+
+**2026-12-11, static local source review.** The reviewed repositories had clean working trees.
+
+- **Android:** [`59287a4…1fae35f`](https://github.com/FreetimeMaker/Luma-Store-Android/compare/59287a49d3b225fc5cd4387bb949e6813b66aa4a...1fae35fd6d8db338f23cf53fa795329133f34469) advances to 4.4.4 (34), switches the built-in catalog to a JSON feed, removes direct Supabase store fallbacks and updates dependencies and German resources.
+- **Website:** [`8d96f3c…56537c0`](https://github.com/FreetimeMaker/Luma-Store-Website/compare/8d96f3c824d71fc466c2b6b2c08cef1264c08633...56537c0df7e755e308d9def947c7cd41368c9a58) advances the documented pin. It adds Windows/Linux app listings and submission/upload support, upgrades Next.js to 16.5.1 and adds SQL, Markdown table and YAML formatting tools. The earlier games and tracked-source contracts are retained.
+- **Backend:** [`42671ec…ba49dad`](https://github.com/FreetimeMaker/All-API-Node/compare/42671ec787bb85b4714478257d6314aeaa07d04d...ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d) updates dependencies and adds tests for unsupported MSIX and AppImage assets without changing route implementation. The separate frontend remains at `81d030b`.
+- **Catalog CLI:** Local HEAD `612615d` adds official and self-hosted static catalog generation; see [Sources](./sources.md#sources-generate-a-static-catalog).
+
+No apps, builds, upstream tests, migrations or live requests were run. These source checks do not verify deployments or release availability.
 
 **Local source review, 2026-12-07.** Clean `All-API-Node` HEAD [`42671ec`](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) advances the `4f08d3d` review by six commits. The catalog now retains Windows and Linux rows alongside Android; the resolver still filters to APKs. See [All API review scope](../all-api/index.md#all-api-source-review).
 

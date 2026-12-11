@@ -12,7 +12,7 @@
 ```bash
 git clone https://github.com/FreetimeMaker/All-API-Node.git
 cd All-API-Node
-git checkout --detach 42671ec787bb85b4714478257d6314aeaa07d04d
+git checkout --detach ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d
 npm ci
 npm run dev
 ```

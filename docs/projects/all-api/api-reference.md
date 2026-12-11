@@ -1,6 +1,6 @@
 # API Reference
 
-**Source reviewed 2026-12-07:** [All-API-Node `42671ec`](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) is API **2.8.4**, built with Express and TypeScript. Paths below use the direct backend form; `/api/v1/...` and `/api/v2/...` are also mounted. This is a source review, not a deployment check.
+**Source reviewed 2026-12-11:** [All-API-Node `ba49dad`](https://github.com/FreetimeMaker/All-API-Node/tree/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d) is API **2.8.4**, built with Express and TypeScript. Paths below use the direct backend form; `/api/v1/...` and `/api/v2/...` are also mounted. This is a source review, not a deployment check.
 
 ## Entry point and version information
 
@@ -109,7 +109,7 @@ Send the Luma Store Supabase access token as a bearer token. Rating writes accep
 GET /sources/resolve?url=<https-url>&platform=Android
 ```
 
-Supported forge hosts are `github.com`, `gitlab.com` and `codeberg.org`; other HTTPS URLs are treated as direct downloads. URLs must use the default HTTPS port and contain no user credentials. Forge lookup requests the latest release. Only assets whose names end in `.apk` survive the current Android-only filter. Non-APK direct URLs can therefore resolve successfully with an empty asset list.
+Supported forge hosts are `github.com`, `gitlab.com` and `codeberg.org`; other HTTPS URLs are treated as direct downloads. URLs must use the default HTTPS port and contain no user credentials. Forge lookup requests the latest release. Only assets whose names end in `.apk` survive the current Android-only filter. MSIX and AppImage are not recognized by the release-asset classifier. Non-APK direct URLs can therefore resolve successfully with an empty asset list. This filter is separate from selection of existing desktop catalog rows.
 
 The response contains `source_url`, `provider`, `version`, `title`, `published_at` and `assets`. Provider credentials are optional; see [Authentication](./authentication.md).
 

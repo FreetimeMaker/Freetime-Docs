@@ -20,7 +20,7 @@ All API is the Express backend for shared Freetime Maker services. A separate Ne
 
 | Component | Source declaration / scope |
 | --- | --- |
-| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) | API **2.8.4**, Express **5**, TypeScript and Node.js **26.x** |
+| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d) | API **2.8.4**, Express **5**, TypeScript and Node.js **26.x** |
 | Backend mounts | `/v1` and `/v2`: health, generic Supabase auth and Wallora; v2 additionally provides Luma Store (including Games) and MD-Blog; `/api/v1` and `/api/v2` are compatibility aliases |
 | [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) | Package **2.2.0**, Next.js **16.4.6**, React **19.3.1**; see [frontend setup](./getting-started.md#getting-started-optional-accountdashboard-frontend) |
 | Luma distribution | Android, Windows and Linux catalog rows; tracked releases remain APK-only |
@@ -37,7 +37,9 @@ The Android client uses `https://api.free-time.me/v2/lumastore`; the standalone 
 
 ## Source review
 
-**Local source review, 2026-12-07.** Clean `All-API-Node` HEAD [`42671ec`](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) is six commits ahead of `4f08d3d`, zero behind. Reviewed runtime/build declarations, router mounts, Supabase and auth wiring, Luma platform selection, the tracked-source resolver, metadata tooling and public response caching. The manifest requires Node.js `26.x`; the README still says 24.
+**Local source delta, 2026-12-11.** Clean `All-API-Node` HEAD [`ba49dad`](https://github.com/FreetimeMaker/All-API-Node/tree/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d) updates Helmet to `^8.3.1` and the development dependency Lefthook to `^2.3.2`. The other change since `42671ec` is a regression-test update for Luma release assets and desktop catalog rows; no route implementation changed. API **2.8.4** and Node.js **26.x** remain source declarations. The frontend was not re-reviewed. No fetches, app runs, builds, tests, live requests or secret inspection were performed; the deployed backend revision was not verified.
+
+**Previous local source review, 2026-12-07.** Clean `All-API-Node` HEAD [`42671ec`](https://github.com/FreetimeMaker/All-API-Node/tree/42671ec787bb85b4714478257d6314aeaa07d04d) is six commits ahead of `4f08d3d`, zero behind. Reviewed runtime/build declarations, router mounts, Supabase and auth wiring, Luma platform selection, the tracked-source resolver, metadata tooling and public response caching. The manifest requires Node.js `26.x`; the README still says 24.
 
 The clean `All-API-Frontend` checkout matches `81d030b`. The route tree, health/proxy configuration and login callback were rechecked; the frontend has no `/api/luma/apps` or `/api/luma/submissions` handler. No remotes were fetched, no apps, builds or tests were run, and no secret files, live services or deployments were checked.
 

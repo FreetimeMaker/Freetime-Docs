@@ -10,7 +10,7 @@ Work from the symptom below. Commands are suggested local checks, not outputs ob
 
 **Fix:** Check retrieval, HTTP status, parsing and filtering independently. Android's Luma catalog is enabled by default, while built-in F-Droid/community sources are disabled by default.
 
-The public catalog supports Android, Windows and Linux platform rows. The Android client requests Android entries. Tracked release resolution still keeps only APK assets, so a non-APK direct URL or release without APKs can return an empty list. The backend does not support `package_format` filtering.
+The public catalog supports Android, Windows and Linux platform rows. Android 4.4.4 uses the separate hosted `catalog-android.json` feed. Tracked release resolution still keeps only APK assets, so a non-APK direct URL or release without APKs can return an empty list. The backend does not support `package_format` filtering.
 
 ## Games or service counts do not load
 
@@ -46,17 +46,17 @@ If service counts fail to load, check that you are signed in as the listing owne
 
 ## Submission is rejected or not visible
 
-**Check:** In the dashboard, check repository visibility, forge authorization, APK download data and review/publication/archive status. Compare the submission record with the published catalog record.
+**Check:** In the dashboard, check repository visibility, forge authorization, package and download data and review/publication/archive status. Compare the submission record with the published catalog record.
 
-**Expected:** An authorized public supported repository and Android APK data pass these prerequisites; visibility still depends on review/publication state.
+**Expected:** An authorized public supported repository and supported package data pass these prerequisites; visibility still depends on review/publication state.
 
-**Fix:** Final submissions require an Android APK download and a public supported repository with verified ownership/write access. Confirm matching forge authorization. Check review/publication/archive state before treating dashboard/catalog differences as a rendering bug; a submission row and a published `store_apps` row are different records.
+**Fix:** Final submissions require a supported package download and a public supported repository with verified ownership/write access. Confirm matching forge authorization. Check review/publication/archive state before treating dashboard/catalog differences as a rendering bug; a submission row and a published `store_apps` row are different records.
 
-## Android reports an API outage
+## Android lists apps but details or account actions fail
 
-**Check:** For HTTP 402, inspect `X-Vercel-Error` and the response body. Android 4.4.3 treats `DEPLOYMENT_DISABLED` in that header or on its own body line as a hosting outage.
+**Check:** Inspect the JSON feed and `/v2/lumastore` API separately. Catalog entries can appear from the feed or local cache even if the API is unavailable.
 
-**Next step:** Eligible catalog, profile, ratings/reviews and favorites operations can use Supabase fallback on that outage, server errors or I/O failures. If fallback also fails, check Supabase connectivity, policies and the user session where required. A plain 402 or an authentication/authorization error does not trigger this fallback.
+**Next step:** Check the API response status and the Luma user session for signed-in actions. App details, public developer profiles, ratings, reviews and favorites no longer fall back directly to Supabase in 4.4.4. Sign-in and developer dashboard operations still use Supabase.
 
 ## Android download analytics are missing
 
@@ -84,7 +84,7 @@ If service counts fail to load, check that you are signed in as the listing owne
 
 **Check:** Compare the version catalog and configured Maven repositories with [Android build dependencies](./android.md#android-client-build-dependencies).
 
-**Expected configuration:** Gradle 9.9.3, daemon JDK 21, compile SDK 37 with minor API level 2, and Core/Design/FreetimeWarn 4.0.2 declared from `com.github.FreetimeMaker.Freetime-Core`. The current `settings.gradle.kts` declares JitPack without a group content filter; the earlier `4ea4c29121531d7b1e9e1296888d175674c98d2a` pin had one. AGP is 9.5.3 and Ktor is 3.6.2. For missing AARs, check the version-4.0.2 Android variant metadata rule in `settings.gradle.kts`.
+**Expected configuration:** Gradle 9.9.3, daemon JDK 21, compile SDK 37 with minor API level 2, and Core/Design/FreetimeWarn 4.2.0 declared from `com.github.FreetimeMaker.Freetime-Core`. The current `settings.gradle.kts` declares JitPack without a group content filter; the earlier `4ea4c29121531d7b1e9e1296888d175674c98d2a` pin had one. AGP is 9.5.3 and Ktor is 3.6.2. For missing AARs, check the version-4.2.0 Android variant metadata rule in `settings.gradle.kts`.
 
 **Next step:** Inspect the specific unresolved artifact, SDK requirement or JDK error. This review did not resolve dependencies or establish that every declared artifact is published; do not treat configuration as a passing build.
 

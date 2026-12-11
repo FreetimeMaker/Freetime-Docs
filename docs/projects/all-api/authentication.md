@@ -58,6 +58,6 @@ Public clients may contain public/publishable Supabase configuration, never serv
 
 Backend auth routes and configuration were rechecked in the [2026-12-07 local review](./index.md#all-api-source-review). Website submission claims retain their separate pinned review.
 
-- [Backend auth endpoints](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/auth/supabase.ts) and [Supabase configuration](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/lib/supabase.ts)
+- [Backend auth endpoints](https://github.com/FreetimeMaker/All-API-Node/blob/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d/src/v2/auth/supabase.ts) and [Supabase configuration](https://github.com/FreetimeMaker/All-API-Node/blob/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d/src/lib/supabase.ts)
 - [Account/dashboard frontend](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436)
 - [Standalone Luma website](https://github.com/FreetimeMaker/Luma-Store-Website)

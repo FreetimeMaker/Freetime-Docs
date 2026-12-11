@@ -1,6 +1,6 @@
 # Development
 
-Source reviewed in a clean temporary GitHub clone at `31a80f0` on **2026-12-02**. See [Source review](./index.md#multi-ai-chat-source-review) for the pinned commit and validation limits.
+Local source reviewed at `d5f08d9` on **2026-12-11**. See [Source review](./index.md#multi-ai-chat-source-review) for the pinned commit and validation limits.
 
 Multi AI Chat is a JetBrains IDE plugin rather than a standalone desktop application.
 
@@ -11,6 +11,10 @@ Multi AI Chat is a JetBrains IDE plugin rather than a standalone desktop applica
 - Java 21 toolchain (separate from the JDK running Gradle)
 - IntelliJ Platform Gradle Plugin 2.20.1
 - IntelliJ IDEA 2026.1 target
+
+## Formatting tools
+
+The npm development tooling uses `prettier-android` (`^1.2.0`) in `.prettierrc` in place of the separate Kotlin and YAML Prettier plugins. The manifest also updates Prettier to `^3.10.2` and Lefthook to `^2.3.2`. These dependencies are for repository tooling, not the JetBrains plugin runtime. The Gradle wrapper properties were reformatted but still point to Gradle 9.9.3.
 
 ## Networking and data
 

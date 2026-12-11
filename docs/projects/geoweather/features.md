@@ -1,6 +1,6 @@
 # Features
 
-GeoWeather is a native Android weather app. The local build version is 4.7.7.
+GeoWeather is a native Android weather app. The local build version is 4.7.8.
 
 ## Forecasts and locations
 
@@ -8,6 +8,8 @@ GeoWeather is a native Android weather app. The local build version is 4.7.7.
 - View current conditions, hourly forecasts for the next 24 hours in the location’s time zone, and daily details from the 16-day Open-Meteo forecast.
 - Switch Celsius/Fahrenheit, km/h/mph and hPa/mmHg units.
 - Read saved forecasts offline with their update timestamp; offline data is not a new forecast.
+
+The detail screen attempts a fetch when a saved location first loads without usable cached data. It ignores overlapping refresh requests and offers a manual refresh when no weather data is shown.
 
 ## Startup and display
 
@@ -31,16 +33,12 @@ Separate Freetime settings control Updates, Changelogs and Developer messages fr
 
 Glance provides Responsive, Compact, Forecast and Detailed widget variants, with per-widget location settings. WorkManager coordinates refreshes; cached forecasts remain useful when fresh data cannot be fetched.
 
-## Wear OS
-
-The watch app and **GeoWeather weather** Tile show the last received location and conditions, including next-hour precipitation probability when available. After a first manual Bluetooth transfer, they can try to sync when opened or refreshed if the phone app is open or its optional background Bluetooth service is running. Manual Wi-Fi transfer is also available. Once coordinates have been transferred, the watch can refresh directly from Open-Meteo over Wi-Fi or LTE; it keeps its last snapshot offline or when Data Saver prevents refresh. See [Wear OS setup](./installation.md#installation-build-wear-os) and the [Tile implementation](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/app/src/main/java/com/freetime/geoweather/WeatherTileService.kt).
-
 ## Sharing and backup
 
 Share a weather card as an image with its data timestamp and source. The share dialog supports a custom title and hiding the location before opening Android's share sheet.
 
 JSON backup/restore preserves saved locations, their notification/change-alert settings and the default-location flag. It excludes rebuildable weather caches and is not a full application-preferences backup. Room and bundled SQLite hold structured local data; Multiplatform Settings handles lightweight preferences.
 
-Source check **2026-12-02**: [planner](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/app/src/main/java/com/freetime/geoweather/WeatherDayPlanner.kt), [rain policy](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/app/src/main/java/com/freetime/geoweather/RainAlertPolicy.kt) and [notification configuration](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/app/src/main/java/com/freetime/geoweather/FreetimeNotificationConfiguration.kt). Features are source-derived, not device-tested delivery or availability guarantees; see the [review limits](./index.md#geoweather-source-review).
+Source check at `3f9bc499`: [planner](https://github.com/FreetimeMaker/GeoWeather/blob/3f9bc4995d12fc97b7fd8606610cdb3b36cf7a01/app/src/main/java/com/freetime/geoweather/WeatherDayPlanner.kt), [rain policy](https://github.com/FreetimeMaker/GeoWeather/blob/3f9bc4995d12fc97b7fd8606610cdb3b36cf7a01/app/src/main/java/com/freetime/geoweather/RainAlertPolicy.kt) and [notification configuration](https://github.com/FreetimeMaker/GeoWeather/blob/3f9bc4995d12fc97b7fd8606610cdb3b36cf7a01/app/src/main/java/com/freetime/geoweather/FreetimeNotificationConfiguration.kt). Features are source-derived, not device-tested delivery or availability guarantees; see the [review limits](./index.md#geoweather-source-review).
 
 Next: configure [user settings](./configuration.md#configuration-user-settings), then use [Troubleshooting](./troubleshooting.md) when freshness or delivery differs from expectations.

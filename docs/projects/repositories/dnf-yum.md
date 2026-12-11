@@ -12,10 +12,10 @@ Compare the full fingerprint before trusting a downloaded key. If it differs, st
 
 | App | Package name | Indexed version–release | Package architecture | Purpose |
 | --- | --- | --- | --- | --- |
-| [License Generator](../license-generator/index.md) | `license-gen` | `1.3.0-1.fc45` | `noarch` | Offline generator for open-source license files. |
-| [XMRiGUI](../xmrigui/index.md) | `xmrigui` | `2.2.0-1.fc45` | `x86_64` | Graphical wrapper for XMRig. |
+| [License Generator](../license-generator/index.md) | `license-gen` | `1.3.0-1` | `noarch` | Offline generator for open-source license files. |
+| [XMRiGUI](../xmrigui/index.md) | `xmrigui` | `2.2.0-1` | `x86_64` | Graphical wrapper for XMRig. |
 
-Source: the primary package metadata referenced by the [checked-in `x86_64` repository index](https://github.com/FreetimeMaker/Repoitories/blob/4425e1f01cfdc75d987186e01e4cbcb2e5b3f21e/yum/x86_64/repodata/repomd.xml). The `fc45` suffix identifies the Fedora 45 build; it does not guarantee compatibility with other releases. The local `repomd.xml` and referenced primary metadata match the December 4 pin (`3b3211bc`). Both changed since `f05f334`, but the package versions, releases and architectures did not.
+Source: the primary package metadata referenced by the [checked-in `x86_64` repository index](https://github.com/FreetimeMaker/Repoitories/blob/0100f867e0b9bc01483bc6c0e2d55e5d698e1867/yum/x86_64/repodata/repomd.xml). The current index references Zstandard-compressed primary metadata. Both packages retain their upstream versions and architectures, but their RPM release changed from `1.fc45` in the earlier snapshots to `1`.
 
 ## Add the RPM repository
 

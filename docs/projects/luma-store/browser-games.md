@@ -26,7 +26,7 @@ The [Next.js games handler](https://github.com/FreetimeMaker/Luma-Store-Website/
 
 ## Standalone backend API
 
-The [Express games handlers](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/lumastore/games.ts) use the same `games` table as the website. They accept `/v2/lumastore/games` or `/api/v2/lumastore/games` and require the website’s games schema in the configured Luma Supabase project.
+The [Express games handlers](https://github.com/FreetimeMaker/All-API-Node/blob/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d/src/v2/lumastore/games.ts) use the same `games` table as the website. They accept `/v2/lumastore/games` or `/api/v2/lumastore/games` and require the website’s games schema in the configured Luma Supabase project.
 
 - `GET /v2/lumastore/games` returns `{ games: [...] }` for published games across all three platforms. Optional filters are `id`, `platform`, `category` and `search` (title or description). `limit` defaults to 100 and accepts 1–100; `offset` defaults to 0.
 - `GET /v2/lumastore/games/:id` returns `{ game: ... }` for a published listing or 404 if no published listing matches. Unlike the website’s compatibility GET, the versioned responses include `platform` and `download_url`.

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Source reviewed in a clean temporary GitHub clone at `31a80f0` on **2026-12-02**. See [Source review](./index.md#multi-ai-chat-source-review) for the pinned commit and validation limits.
+Local source reviewed at `d5f08d9` on **2026-12-11**. See [Source review](./index.md#multi-ai-chat-source-review) for the pinned commit and validation limits.
 
 Work from the symptom below. Commands are suggested local checks, not outputs observed during this documentation review. When sharing diagnostics, never include credentials in shared logs.
 

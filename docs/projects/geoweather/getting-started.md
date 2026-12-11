@@ -1,6 +1,6 @@
 # Getting Started
 
-GeoWeather is an Android app for API 26+. The local source declares version **4.7.7** (code 96).
+GeoWeather is an Android app for API 26+. The local source declares version **4.7.8** (code 97).
 
 ## Prerequisites
 
@@ -48,8 +48,6 @@ Use the dependency versions and JitPack settings in [Configuration](./configurat
 
 ## Next steps
 
-Source check **2026-12-02**: [Android build](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/app/build.gradle.kts) and [repository/metadata rules](https://github.com/FreetimeMaker/GeoWeather/blob/d99915a9e64c27f7d89b1ec8696005f36040d366/settings.gradle.kts). The walkthrough was not executed and JitPack availability was not tested; see the [review limits](./index.md#geoweather-source-review).
-
-For the optional watch app and Tile, follow [Wear OS setup](./installation.md#installation-build-wear-os) after saving a location on the phone.
+Source check at `3f9bc499`: [Android build](https://github.com/FreetimeMaker/GeoWeather/blob/3f9bc4995d12fc97b7fd8606610cdb3b36cf7a01/app/build.gradle.kts) and [repository/metadata rules](https://github.com/FreetimeMaker/GeoWeather/blob/3f9bc4995d12fc97b7fd8606610cdb3b36cf7a01/settings.gradle.kts). The walkthrough was not executed and JitPack availability was not tested; see the [review limits](./index.md#geoweather-source-review).
 
 Continue with [Installation & Build](./installation.md), [Features](./features.md), [Architecture](./architecture.md), [Configuration](./configuration.md) and [Troubleshooting](./troubleshooting.md).

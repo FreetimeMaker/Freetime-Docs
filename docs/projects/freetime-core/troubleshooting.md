@@ -1,6 +1,6 @@
 # Troubleshooting
 
-These checks follow the reviewed 4.1.0 source. Expected results below are diagnostic targets, not claims that builds, installations or public artifact requests were executed during this review. Run shell commands from the Freetime Core checkout unless noted.
+These checks follow the reviewed 4.2.0 source. Expected results below are diagnostic targets, not claims that builds, installations or public artifact requests were executed during this review. Run shell commands from the Freetime Core checkout unless noted.
 
 ## Gradle fails before compilation
 
@@ -19,7 +19,7 @@ cat local.properties
 
 ## A consumer cannot resolve a library
 
-**Check:** compare repository, root artifact names and variant metadata with [Getting Started](./getting-started.md). The checked-in workflow stages and verifies locally and does not upload packages. The `v4.1.0` tag does not establish public artifact availability.
+**Check:** compare repository, root artifact names and variant metadata with [Getting Started](./getting-started.md). The checked-in workflow stages and verifies locally and does not upload packages. The `v4.2.0` tag does not establish public artifact availability.
 
 **Expected:** a usable KMP publication includes `.module` metadata and both Android/desktop artifacts, not just a POM/root JAR. Android/desktop selection comes from the root coordinate, not a separately named target package.
 
@@ -79,4 +79,4 @@ adb shell am start -n com.freetime.sample/.MainActivity
 
 **Fix:** run GUI integrations in a supported graphical session, show returned failures to the user, use one notification instance per directory and call suspending `shutdown()` on UI teardown. Do not call blocking `close()` on the AWT event thread or promise delivery while the app is closed.
 
-Source check **2026-12-04**: [root README](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/README.md), [Notifications guide](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/Notifications/README.md) and [publication tasks](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/build.gradle.kts). Diagnostic commands were not run; see the [review limits](./index.md#freetime-core-source-review).
+Source check **2026-12-11**: [root README](https://github.com/FreetimeMaker/Freetime-Core/blob/09ed762aad52205e4260159fc71c369584004cd9/README.md), [Notifications guide](https://github.com/FreetimeMaker/Freetime-Core/blob/09ed762aad52205e4260159fc71c369584004cd9/Notifications/README.md) and [publication tasks](https://github.com/FreetimeMaker/Freetime-Core/blob/09ed762aad52205e4260159fc71c369584004cd9/build.gradle.kts). Diagnostic commands were not run; see the [review limits](./index.md#freetime-core-source-review).

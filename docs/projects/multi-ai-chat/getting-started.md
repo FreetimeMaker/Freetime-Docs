@@ -1,6 +1,6 @@
 # Getting Started
 
-Source reviewed in a clean temporary GitHub clone at `31a80f0` on **2026-12-02**. See [Source review](./index.md#multi-ai-chat-source-review) for the pinned commit and validation limits.
+Local source reviewed at `d5f08d9` on **2026-12-11**. The `v1.2.1` tag points to an older commit; check the revision of any CI artifact or listing before assuming it matches this source. See [Source review](./index.md#multi-ai-chat-source-review) for the pinned commit and validation limits.
 
 ## Prerequisites
 

@@ -1,12 +1,12 @@
 # Developer Dashboard
 
-The [Luma Store Website](https://github.com/FreetimeMaker/Luma-Store-Website) combines public Discover pages with the authenticated developer experience. The 2026-12-04 review inspected pinned revision [`8d96f3c824d71fc466c2b6b2c08cef1264c08633`](https://github.com/FreetimeMaker/Luma-Store-Website/tree/8d96f3c824d71fc466c2b6b2c08cef1264c08633) in a clean temporary clone; see [review scope and limits](./index.md#luma-store-source-review). It is separate from the developer pages in [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd).
+The [Luma Store Website](https://github.com/FreetimeMaker/Luma-Store-Website) combines public Discover pages with the authenticated developer experience. The app workflow was reviewed at local HEAD [`56537c0`](https://github.com/FreetimeMaker/Luma-Store-Website/tree/56537c0df7e755e308d9def947c7cd41368c9a58); see [review scope and limits](./index.md#luma-store-source-review). It is separate from the developer pages in [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd).
 
 The [Android developer area](./android.md) shows published-app analytics and submission details, but no longer edits or resubmits listings.
 
 ## Stack
 
-- Next.js 16.5.0
+- Next.js 16.5.1
 - React 19.3.1
 - TypeScript
 - Tailwind CSS (`^4.3.5`)
@@ -30,20 +30,20 @@ The public navigation's **Developers** link opens `/login?next=/dashboard`. Its 
 
 ## Publish a game
 
-Open **Games** from the dashboard to publish a browser, mobile or desktop listing with an external play or download URL. This is self-publishing, not Android APK submission or review. Edit a saved listing to view its game-service counts. See [Games](./browser-games.md) for URL rules, visibility and service limits.
+Open **Games** from the dashboard to publish a browser, mobile or desktop listing with an external play or download URL. This is self-publishing, not app submission or review. Edit a saved listing to view its game-service counts. See [Games](./browser-games.md) for URL rules, visibility and service limits.
 
 ## A practical publishing path
 
 1. Open **Developers**, sign in, and create a draft before collecting all release data.
-2. Prepare the public repository, Android package/version data and APK download. Repository verification is a server-side check, not merely a successful sign-in.
-3. Load Android Fastlane metadata, check the imported listing and submit for review. The current dashboard loader is GitHub-only even though the final submission API verifies GitHub, GitLab and Codeberg repositories.
+2. Prepare the public repository, platform package/version data and download. Repository verification is a server-side check, not merely a successful sign-in.
+3. Import Android Fastlane metadata or enter desktop listing metadata manually, then submit for review. The current dashboard loader is GitHub-only even though the final submission API verifies GitHub, GitLab and Codeberg repositories.
 4. Read the saved review status/history. After a requested change, update and resubmit rather than assuming a local form edit updates the public catalog.
 
-The [submission guide](./submissions.md) explains the metadata layout, accepted states and archive behavior. The form still contains legacy multi-platform data structures; the server's Android/APK filter is the effective publishing boundary.
+The [submission guide](./submissions.md) explains the metadata layout, accepted states and archive behavior.
 
 ## Dashboard capabilities
 
-Developers can submit and maintain Android apps, inspect submission state/history, edit published metadata and manage developer-wide funding. The current submission handler retains only `platform: "Android"` / `packageType: "apk"` entries and rejects final submissions without an APK download. Older multi-platform UI/data fields do not establish current Linux/Windows publishing support.
+Developers can submit and maintain Android, Windows and Linux listings, inspect submission state/history, edit published metadata and manage developer-wide funding. The submission and upload handlers accept Android APK, Windows EXE/MSI and Linux DEB/RPM. The accepted server formats are not necessarily all exposed in every form.
 
 The dashboard requires a Supabase session. Drafts can be saved before final repository verification; final submissions enter `Pending` review. See [App Submissions](./submissions.md) for validation and resubmission rules.
 
@@ -61,7 +61,7 @@ Funding is stored once on the developer profile and reused by the developer's pu
 
 ## Public Discover
 
-Discover remains separate from developer authentication. Public app and developer pages can expose ratings, downloads, developer information and funding data without private dashboard controls.
+Discover remains separate from developer authentication. Public app and developer pages can expose ratings, downloads, developer information and funding data without private dashboard controls. App pages let visitors select an available platform and show downloads for that platform.
 
 ## Local development
 

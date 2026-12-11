@@ -1,20 +1,20 @@
 # App submissions
 
-The standalone website's [submission handler](https://github.com/FreetimeMaker/Luma-Store-Website/blob/8d96f3c824d71fc466c2b6b2c08cef1264c08633/app/api/luma/submissions/route.ts) implements developer draft, final submission and archive operations. It is separate from the submission API in [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd).
+The standalone website's [submission handler](https://github.com/FreetimeMaker/Luma-Store-Website/blob/56537c0df7e755e308d9def947c7cd41368c9a58/app/api/luma/submissions/route.ts) implements developer draft, final submission and archive operations. It is separate from the submission API in [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd).
 
 Use the website dashboard for the full publishing workflow. The [Android client](./android.md) can display submissions but no longer edits or resubmits them.
 
-The 2026-12-04 website diff reformats the submission handler; the documented Android/APK boundary remains in place. [Games](./browser-games.md) use a separate publishing flow without APK submission or review. This was not a live publishing test; see [review scope](./index.md#luma-store-source-review).
+[Games](./browser-games.md) use a separate publishing flow without app submission or review. This was not a live publishing test; see [review scope](./index.md#luma-store-source-review).
 
 ## Authentication and platform requirements
 
 `POST /api/luma/submissions` requires a Supabase user bearer token. Forge authorization is passed separately through `x-github-token`, `x-gitlab-token` or `x-codeberg-token` when needed for repository verification.
 
-The handler retains only platform entries with `platform: "Android"`, `packageType: "apk"` and a valid HTTP/HTTPS download URL. A final submission without such an entry is rejected. Windows/Linux entries are not accepted as a substitute. Closed-source submissions and a `Proprietary` license type are rejected.
+Final submissions need at least one platform entry, and every supplied entry must be valid. Supported pairs are Android `apk`, Windows `exe`/`msi`, and Linux `deb`/`rpm`, each with an HTTP or HTTPS download URL. The [signed-upload handler](https://github.com/FreetimeMaker/Luma-Store-Website/blob/56537c0df7e755e308d9def947c7cd41368c9a58/app/api/luma/upload-url/route.ts) accepts the same platform/format pairs. MSIX and AppImage are not accepted. Closed-source submissions and a `Proprietary` license type are rejected.
 
 ## Before submitting
 
-Prepare the package identity, public source repository, license, display metadata/screenshots and an Android APK download. Use the dashboard form for its full evolving payload rather than guessing a minimal JSON submission from a route name. The endpoint expects a `submission` object; draft and edit controls are separate request fields. HTTP success confirms that save operation, not approval or catalog publication.
+Prepare the package identity, public source repository, license, display metadata/screenshots and a supported package download. Use the dashboard form for its full evolving payload rather than guessing a minimal JSON submission from a route name. The endpoint expects a `submission` object; draft and edit controls are separate request fields. HTTP success confirms that save operation, not approval or catalog publication.
 
 ## Drafts
 
@@ -24,11 +24,11 @@ Draft saves use `draft: true` and can persist incomplete metadata without final 
 
 Final submissions require a public repository on GitHub, GitLab or Codeberg. Verification checks the authenticated forge identity's ownership or sufficient write permissions; a public URL alone is not proof of control. Reauthorize the relevant forge if a required provider token is missing or expired.
 
-When separate platform repositories are enabled, the handler also validates repository URLs and complete per-platform metadata/screenshots. This retained data structure does not override the website submission handler’s Android-only platform filter.
+When separate platform repositories are enabled, the handler also validates repository URLs and complete per-platform metadata/screenshots.
 
 ## Android Fastlane listing
 
-The website's [Fastlane loader](https://github.com/FreetimeMaker/Luma-Store-Website/blob/8d96f3c824d71fc466c2b6b2c08cef1264c08633/app/dashboard/page.tsx) requires a positive integer Android `versionCode` and a GitHub repository. It tries locales `en-US`, `en-GB`, `de-DE`, `en` and `de`. At least one locale must provide all of the following:
+The website's [Fastlane loader](https://github.com/FreetimeMaker/Luma-Store-Website/blob/56537c0df7e755e308d9def947c7cd41368c9a58/app/dashboard/page.tsx) requires a positive integer Android `versionCode` and a GitHub repository. It tries locales `en-US`, `en-GB`, `de-DE`, `en` and `de`. At least one locale must provide all of the following:
 
 ```text
 fastlane/metadata/android/<locale>/
@@ -39,7 +39,7 @@ fastlane/metadata/android/<locale>/
   images/phoneScreenshots/      (at least one image)
 ```
 
-The feature graphic is optional. This layout describes the inspected loader, not a guarantee that a remote repository was fetched successfully. The website's GitHub-only import restriction is narrower than the final API's supported forge verification. Backend read-time enrichment is another implementation with its own caching and pinned-commit behavior; see the [Express backend’s Fastlane metadata service](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/lib/luma-metadata.ts).
+The feature graphic is optional. This layout describes the inspected loader, not a guarantee that a remote repository was fetched successfully. The website's GitHub-only import restriction is narrower than the final API's supported forge verification. Backend read-time enrichment is another implementation with its own caching and pinned-commit behavior; see the [Express backend’s Fastlane metadata service](https://github.com/FreetimeMaker/All-API-Node/blob/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d/src/lib/luma-metadata.ts).
 
 ## Review and updates
 
@@ -49,7 +49,7 @@ The dashboard provides status/history and reviewer information, Fastlane metadat
 
 ## Metadata and archiving
 
-Keep display/localized store metadata distinct from version, APK download and release metadata. Updates should retain their association with the existing store app.
+Keep display/localized store metadata distinct from version, package download and release metadata. Updates should retain their association with the existing store app.
 
 The handler also includes authenticated deletion/archive logic. Archiving a published store app sets `archived_at`; the public catalog list excludes archived rows. Do not equate every removal operation with permanent deletion of all related data.
 

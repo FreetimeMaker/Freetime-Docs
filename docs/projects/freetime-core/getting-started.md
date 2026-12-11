@@ -1,9 +1,9 @@
 # Getting Started
 
-This guide covers the Kotlin SDK **4.1.0**, which targets Android API 24+ and desktop JVM, not iOS or web. Android compilation uses SDK 37.2; the sample targets API 37. For native WinUI 3 or browser/Node.js integration, use the separate [Windows port](./windows.md) or [JavaScript port](./javascript.md).
+This guide covers the Kotlin SDK **4.2.0**, which targets Android API 24+ and desktop JVM, not iOS or web. Android compilation uses SDK 37.2; the sample targets API 37. For native WinUI 3 or browser/Node.js integration, use the separate [Windows port](./windows.md) or [JavaScript port](./javascript.md).
 
 ::: callout warning "Use local targets before verified publication"
-The 4.1.0 coordinates below describe intended publications, not verified downloads. The checked-in workflow validates a local Maven tree and can create a Git tag; it does not upload packages. Keep Gradle Module Metadata enabled; an AAR/POM-only release is insufficient for KMP. See the [source review and pinned sources](./index.md#freetime-core-source-review).
+The 4.2.0 coordinates below describe intended publications, not verified downloads. The checked-in workflow validates a local Maven tree and can create a Git tag; it does not upload packages. Keep Gradle Module Metadata enabled; an AAR/POM-only release is insufficient for KMP. See the [source review and pinned sources](./index.md#freetime-core-source-review).
 :::
 
 ## Prerequisites
@@ -32,7 +32,9 @@ Goal: build the existing local sample, open it and trigger its snackbar without 
     On Windows, replace `./gradlew` with `.\gradlew.bat`. If the APK filename differs, inspect `Sample/androidApp/build/outputs/apk/debug/` before installing.
 
 2. Expected build/install result: Gradle ends with `BUILD SUCCESSFUL`, an APK is present in that directory, and adb installation reports `Success`. These are expected checkpoints, not results from an executed build in this documentation review.
-3. Expected UI: the sample displays **Freetime Core**, a **Material 3 Expressive** heading and **Design**, **Settings**, **Donate** and **Browser** navigation actions. On Design, press **Show message**: the snackbar should read **Hello from Material 3 Expressive**.
+3. Expected UI: the sample displays **Freetime Core**, a **Material 3 Expressive** heading and **Design**, **Settings**, **Browser**, **Donate** and **Catalog** destinations in a bottom bar, rail or drawer depending on width. On Design, press **Show message**: the snackbar should read **Hello from Material 3 Expressive**.
+
+In **Design**, try the floating glass preview. **Settings** adds reduced motion, reduced transparency and high contrast. **Catalog** shows four Design status states and offers explicit local diagnostics generation and copying, Store and Games model examples, an in-memory Updater check, a Notifications configuration and a manually opened FreetimeWarn dialog. The catalog does not call a live backend, start notification scheduling, or download or install updates.
 
 The **Browser** tab also offers **Open in-app browser**. The sample opens `https://keepandroidopen.org` in an Android WebView with JavaScript enabled; on desktop the screen offers an external-browser action instead. This optional check contacts an external site.
 
@@ -60,15 +62,15 @@ After publication, include only the modules you need, keeping their versions ali
 
 ```kotlin
 dependencies {
-    implementation("com.freetime:Core:4.1.0")
-    implementation("com.freetime:Design:4.1.0")
-    implementation("com.freetime:Browser:4.1.0")
-    implementation("com.freetime:Donations:4.1.0")
-    implementation("com.freetime:FreetimeWarn:4.1.0")
-    implementation("com.freetime:Notifications:4.1.0")
-    implementation("com.freetime:Store:4.1.0")
-    implementation("com.freetime:Updater:4.1.0")
-    implementation("com.freetime:Games:4.1.0")
+    implementation("com.freetime:Core:4.2.0")
+    implementation("com.freetime:Design:4.2.0")
+    implementation("com.freetime:Browser:4.2.0")
+    implementation("com.freetime:Donations:4.2.0")
+    implementation("com.freetime:FreetimeWarn:4.2.0")
+    implementation("com.freetime:Notifications:4.2.0")
+    implementation("com.freetime:Store:4.2.0")
+    implementation("com.freetime:Updater:4.2.0")
+    implementation("com.freetime:Games:4.2.0")
 }
 ```
 
@@ -80,12 +82,12 @@ The repository/group migration began in 3.1.0; Notifications arrived in 3.2.0. T
 
 ## Local publication staging
 
-Run `./gradlew stagePublications` to stage the nine unified KMP libraries under `build/public-maven` without uploading anything. The version comes from `-PreleaseVersion`, then `VERSION`, then the version catalog. A leading `v` is stripped, so `-PreleaseVersion=v4.1.0` stages version `4.1.0`.
+Run `./gradlew stagePublications` to stage the nine unified KMP libraries under `build/public-maven` without uploading anything. The version comes from `-PreleaseVersion`, then `VERSION`, then the version catalog. A leading `v` is stripped, so `-PreleaseVersion=v4.2.0` stages version `4.2.0`.
 
 Gradle calls `python3` by default; use `-PpythonExecutable=/path/to/python3` to select another interpreter. The consolidator targets Python 3.5 compatibility; its test suite uses Python 3.11+. `./gradlew publishToMavenLocal` publishes only the unified coordinates to Maven Local, not the native root or target publications. Neither task verifies public access. To validate the staged tree offline, use the same checker as CI:
 
 ```bash
-python3 .github/scripts/verify_staged_maven.py 4.1.0 --staging build/public-maven
+python3 .github/scripts/verify_staged_maven.py 4.2.0 --staging build/public-maven
 ```
 
 Pass the actual staged version if you overrode it.
@@ -122,7 +124,7 @@ The host app owns observable UI state and maps stored settings into its theme. D
 
 In the default theme, only floating bottom navigation uses Liquid Glass. See [Design & Liquid Glass](./design.md) for the backdrop root and bar APIs. Ordinary screens, cards, dialogs and controls use Material 3.
 
-Introduced in 3.1.0 and retained in 4.1.0 are copyable classic Material 3 and Expressive theme templates with app-owned tokens and no Liquid Glass.
+Introduced in 3.1.0 and retained in 4.2.0 are copyable classic Material 3 and Expressive theme templates with app-owned tokens and no Liquid Glass.
 
 ## Next
 
@@ -131,4 +133,4 @@ Introduced in 3.1.0 and retained in 4.1.0 are copyable classic Material 3 and Ex
 - [FreetimeWarn](./freetime-warn.md)
 - [Troubleshooting](./troubleshooting.md)
 
-Source check **2026-12-04**: [settings](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/settings.gradle.kts) and [publication tasks](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/build.gradle.kts). Commands and UI checkpoints are instructions, not executed validation; see the [review limits](./index.md#freetime-core-source-review).
+Source check **2026-12-11**: [settings](https://github.com/FreetimeMaker/Freetime-Core/blob/09ed762aad52205e4260159fc71c369584004cd9/settings.gradle.kts) and [publication tasks](https://github.com/FreetimeMaker/Freetime-Core/blob/09ed762aad52205e4260159fc71c369584004cd9/build.gradle.kts). Commands and UI checkpoints are instructions, not executed validation; see the [review limits](./index.md#freetime-core-source-review).

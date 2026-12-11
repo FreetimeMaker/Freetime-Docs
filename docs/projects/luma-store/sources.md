@@ -2,7 +2,7 @@
 
 Luma Store has two distinct source mechanisms: tracked release URLs in the website and catalog repositories in the Android client.
 
-The backend resolver was rechecked in the 2026-12-07 local review; website and Android behavior retain their earlier source pins. [Games](./browser-games.md) are separate from both source mechanisms. See [source pins and review limits](./index.md#luma-store-source-review).
+[Games](./browser-games.md) are separate from both source mechanisms. See [source pins and review limits](./index.md#luma-store-source-review).
 
 ## Tracked release sources
 
@@ -14,7 +14,7 @@ The [website's sources page](https://github.com/FreetimeMaker/Luma-Store-Website
 
 Other HTTPS URLs are treated as direct downloads. The resolver rejects URLs with credentials or a non-default port. Tracked sources do not require a developer submission. The list is saved in browser local storage, not synchronized as an account-owned source list. Refresh checks the latest release again.
 
-The [backend resolver](https://github.com/FreetimeMaker/All-API-Node/blob/42671ec787bb85b4714478257d6314aeaa07d04d/src/v2/lumastore/store.ts) recognizes `.apk` asset names as Android and filters out all other assets. A direct non-APK URL or a latest release without APK assets can return an empty list even when resolution succeeds. Linux/Windows assets are not supported by this implementation.
+The [backend resolver](https://github.com/FreetimeMaker/All-API-Node/blob/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d/src/v2/lumastore/store.ts) recognizes `.apk` asset names as Android and filters out all other assets. A direct non-APK URL or a latest release without APK assets can return an empty list even when resolution succeeds. Linux/Windows assets are not supported by this implementation.
 
 ## Signed-in forge access
 
@@ -37,13 +37,17 @@ The response includes `source_url`, `provider`, latest release `version` / `titl
 
 ## Android catalog repositories
 
-The [Android repository layer](https://github.com/FreetimeMaker/Luma-Store-Android/blob/59287a49d3b225fc5cd4387bb949e6813b66aa4a/app/src/main/java/com/freetime/lumastore/data/AppRepository.kt) enables the Luma Store catalog by default:
+The [Android repository layer](https://github.com/FreetimeMaker/Luma-Store-Android/blob/1fae35fd6d8db338f23cf53fa795329133f34469/app/src/main/java/com/freetime/lumastore/data/AppRepository.kt) enables the Luma Store catalog by default:
 
 ```text
-https://api.free-time.me/v2/lumastore/apps?platform=android
+https://repo.free-time.me/luma-store/catalog-android.json
 ```
 
 Built-in Freetime F-Droid, F-Droid and IzzyOnDroid repositories are disabled by default and can be enabled separately. As of Android 4.4.3, the built-in Freetime source uses `https://repo.free-time.me/fdroid/repo/index-v2.json` instead of the old `fdroid.free-time.me` host. Custom F-Droid-compatible sources are also supported. These catalogs are separate from the website's locally tracked release URLs.
+
+## Generate a static catalog
+
+The [Luma Store catalog CLI](https://github.com/FreetimeMaker/Luma-Store-Build-Server/tree/612615d3f0e417a60a5020b349562d6d523c61de) generates JSON snapshots; it does not run a server or build app binaries. Its `build` command exports published listings from the configured Supabase project. For self-hosting without a Luma account or Supabase key, `build-repo` reads a local manifest and generates a combined catalog, platform catalogs and an Android `index-v2.json`. Host the output and artifacts together over HTTPS and add the `index-v2.json` URL as a custom Android source. This does not submit apps to the official catalog.
 
 ## Public catalog filters
 

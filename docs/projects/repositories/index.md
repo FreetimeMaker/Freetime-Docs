@@ -19,6 +19,14 @@ The repository homepage shows expandable package catalogs and setup instructions
 
 ## Repository review
 
+The clean local `../Repos` checkout (formerly `../Repoitories`) is at [`0100f867`](https://github.com/FreetimeMaker/Repoitories/tree/0100f867e0b9bc01483bc6c0e2d55e5d698e1867). Its configured fetch and push origin still uses `https://github.com/FreetimeMaker/Repoitories`. The directory rename does not change the remote or client endpoints.
+
+The current indices list four F-Droid apps and nine versions, the same two APT package versions, two RPMs without the earlier `fc45` release suffix, and nine Maven artifacts with `4.2.0` as their release. The client guides link to the corresponding indices.
+
+The [current Pages workflow](https://github.com/FreetimeMaker/Repoitories/blob/0100f867e0b9bc01483bc6c0e2d55e5d698e1867/.github/workflows/deploy.yml) enables Git LFS and packages the checked-out files rather than using `git archive`. It checks the F-Droid v2 index hash against `entry.jar` and the APK hashes against the index. It also builds the public Luma Store catalog and platform catalogs. These are workflow steps, not evidence that Pages deployed them.
+
+### Earlier snapshots
+
 On **2026-12-07**, the clean local sibling checkout was at [`4425e1f01cfdc75d987186e01e4cbcb2e5b3f21e`](https://github.com/FreetimeMaker/Repoitories/tree/4425e1f01cfdc75d987186e01e4cbcb2e5b3f21e), one commit before the [December 4 pin](https://github.com/FreetimeMaker/Repoitories/tree/3b3211bcfd859745e0b6d8f787a963ae7acc28e2). Only generated F-Droid files differ between them; the APT, RPM and Maven trees are identical. The older [`f05f334` baseline](https://github.com/FreetimeMaker/Repoitories/tree/f05f334e7550c3b61d7afa678c740fa969c964b1) shows the following changes:
 
 - **APT:** Release metadata was refreshed; the indexed packages and architectures did not change.
@@ -26,4 +34,4 @@ On **2026-12-07**, the clean local sibling checkout was at [`4425e1f01cfdc75d987
 - **F-Droid:** The four apps, eight versions and anti-feature declarations are unchanged. APK files moved to Git LFS, and the publishing checkout enables LFS. See [F-Droid](./f-droid.md) for the differences in generated metadata between the two most recent pins.
 - **Maven:** The original six modules add `4.1.0` and retain `4.0.1` and `4.0.2`. `Games`, `Store` and `Updater` debut at `4.1.0` and are required by the importer starting with that release. The build reads `compileSdkMinor` from the tagged version catalog rather than assuming zero.
 
-**Source vs. hosted:** This pass compared local Git objects only. The December 4 hosted comparisons are historical, not evidence of what is served now or which commit is deployed. The [Pages workflow](https://github.com/FreetimeMaker/Repoitories/blob/4425e1f01cfdc75d987186e01e4cbcb2e5b3f21e/.github/workflows/deploy.yml) assembles its package tree with `git archive HEAD` and has no explicit LFS checkout or hydration step; the tracked APKs, DEBs and RPMs are LFS pointers. No hosted metadata, payloads, signatures, installation or dependency resolution were checked in this pass.
+**Source vs. hosted:** This pass inspected local Git objects and checked-in metadata only. The December 4 hosted comparisons are historical, not evidence of what is served now or which commit is deployed. The [earlier Pages workflow](https://github.com/FreetimeMaker/Repoitories/blob/4425e1f01cfdc75d987186e01e4cbcb2e5b3f21e/.github/workflows/deploy.yml) assembled its package tree with `git archive HEAD` and had no explicit LFS checkout or hydration step; the tracked APKs, DEBs and RPMs are LFS pointers. No hosted metadata, payloads, signatures, installation or dependency resolution were checked in this pass.
