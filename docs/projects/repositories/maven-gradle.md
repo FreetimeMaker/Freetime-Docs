@@ -39,4 +39,16 @@ For Maven, add the endpoint under `<repositories>` in `pom.xml`:
 </repository>
 ```
 
+or for Apps that are going to [F-Droid](https://f-droid.org) use:
+
+```kotlin
+maven { url = uri("https://jitpack.io") }
+```
+
+then add:
+
+```kotlin
+implementation("com.github.FreetimeMaker.Freetme-Core:Core:4.2.0")
+```
+
 Use the coordinates published for your target. Maven does not select Kotlin Multiplatform variants from Gradle `.module` metadata the way Gradle does.
