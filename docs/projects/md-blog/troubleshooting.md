@@ -1,59 +1,45 @@
 # Troubleshooting
 
-These are source-derived checks from local HEAD `2636b06`, reviewed on **2026-11-30**, not observed runtime results. See [Source review](./index.md#md-blog-source-review) for pinned evidence and scope. Start with the failing stage.
+These checks are based on the local source, not on a live deployment. See [Source review](./index.md#md-blog-source-review) for scope.
 
 ## Build cannot discover posts
 
-**Check:** Read the error from `scripts/post-pages.js` and check access to `https://api.free-time.me/v2/blog/posts`.
+**Check:** Run `npm run build` from the MD-Blog root and read the first error. Check that `public/blogs/` exists and the Markdown files are readable. The loader walks subdirectories and reads `.md` files case-insensitively.
 
-**Expected:** A valid `posts` array within 20 seconds, or a `[build] API unavailable; using local blog posts:` warning and a build using local routes. HTTP/network failures, timeouts, invalid JSON and route-validation errors trigger this fallback; API failure alone is not fatal. An explicitly empty API array is valid, and local shells are still generated.
-
-**Action:** Restore API access or fix invalid metadata if you need shells for API-only posts. If the build stops before replacing `dist`, check local Markdown, filename slugs and routes first. Later failures can still leave a partial artifact. Do not deploy a partial `dist`.
+**Action:** Fix missing inputs or invalid metadata. There is no network discovery or alternate post source. Validation runs before `dist` is replaced, so a failed build can leave old output in place; later failures can leave partial output. Deploy only after a successful rebuild.
 
 ## Invalid or conflicting routes
 
-**Check:** Compare the slugs and titles named in the error in the API response or local Markdown.
+**Check:** Compare the filenames and headings behind the slugs or paths named in the error. Filename stems must be portable directory names and unique ignoring case, even in separate subdirectories. Title paths must normalize to non-empty ASCII and be at most 180 characters. A title path cannot collide with another post’s title path or filename alias.
 
-**Expected:** Portable slugs and non-empty ASCII title paths of at most 180 characters, without duplicate or alias collisions.
+**Action:** Fix the filenames or headings and rebuild rather than removing validation. See [routing rules](./architecture.md#architecture-routes-and-canonical-urls).
 
-**Action:** Correct API metadata or local filenames and headings rather than removing validation. Title-only non-ASCII text can normalize to an empty path. See [routing rules](./architecture.md#architecture-routes-and-canonical-urls).
+## Content edits do not appear
 
-## Homepage edits do not appear
+**Check:** Compare `public/md/index.md` with `dist/index.html`, or compare the post in `public/blogs/` with `dist/data/local-posts.json`. For a deployed site, check whether the browser receives the latest bundle.
 
-**Check:** Compare `public/md/index.md` with `dist/index.html`.
-
-**Expected:** Preview serves the generated artifact, not source.
-
-**Action:** Stop and rerun `npm run dev`. There is no watcher. A file added under `public/blogs/` becomes fallback content only after rebuilding; it does not change the homepage or publish to the API.
+**Action:** Stop and rerun `npm run dev` locally; there is no watcher. For Pages, deploy the new `dist` and verify the workflow succeeded. The script’s version query changes when the script changes, not when only a Markdown post changes.
 
 ## Blog unavailable or stuck loading
 
-**Check:** Inspect browser script/vendor requests and API requests for posts, categories and individual post content.
+**Check:** Inspect browser requests for `/scripts/blog.js`, its module dependencies and `/data/local-posts.json`. The data URL should return JSON with a `posts` array, not a 404 or an HTML shell. Look for `[blog]` errors in the browser console.
 
-**Expected:** JavaScript assets load. The API permits credential-free CORS requests or the browser resolves a failed request using `/data/local-posts.json`. List rendering needs both posts and categories, even if they come from different sources.
-
-**Action:** Verify that `/data/local-posts.json` is deployed and contains the expected local post. A successful API list omits local-only entries; the fallback is not a merge. If a local-only title path fails while live discovery succeeds, try its filename-slug alias. Fix API availability/CORS for live content. `no-cors` makes JSON unreadable and is not a fix. A working homepage does not prove blog requests work. Check the console's `[blog]` and `[blog routes]` errors without sharing sensitive data.
+**Action:** Enable JavaScript and verify that the entire `dist` artifact is served from the domain root. Rebuild and redeploy if the bundle is missing, stale or invalid. A working homepage does not prove the blog assets are present. “Post not found” means the bundle loaded but did not contain a matching post; check the URL and bundle contents.
 
 ## Unexpected post order, category order or timestamp language
 
-**Check:** Inspect `publishedAt` in the resolved list and any `Released on <t:...>` token in its Markdown. For category/filter titles, inspect the category strings passed in the URL and API/local category data.
+**Check:** Inspect the source `Released on <t:...>` token and the generated `publishedAt` value. Without a valid token the loader records `null` and the post sorts last. Equal dates keep the bundle’s slug order. Category labels and filter-page titles use case-insensitive numeric English sorting; filters require **all** selected categories.
 
-**Expected:** Runtime sorting is descending: numeric `publishedAt` means epoch seconds; string values use `Date.parse`. Only a missing/non-number/non-string value permits the Markdown token fallback. Missing or invalid dates sort last; equal dates keep input order. Category labels and filter-page titles use case-insensitive, numeric English ordering (`Intl.Collator('en', { sensitivity: 'base', numeric: true })`). A successful API list is not enriched from local Markdown.
-
-**Action:** Correct the source date rather than relying on filename order. Rebuild for local Markdown changes. Timestamp labels intentionally use English (`en`), not the browser's preferred language; absolute times still use the viewer's time zone.
+**Action:** Correct the timestamp or `Categories:` line in the Markdown and rebuild. Timestamp labels use English, regardless of browser language; absolute times use the viewer’s time zone.
 
 ## Post renders with HTTP 404
 
-**Check:** Inspect the initial HTTP response and whether `dist/blog/<path>/index.html` exists.
+**Check:** Inspect the initial HTTP response and whether `dist/blog/<path>/index.html` exists. Old `/api/blog/<filename-slug>` links on the blog domain render via `404.html` and intentionally retain HTTP 404. `/api/blog.js` similarly uses the 404 shell for the list. In contrast, `/blog/?post=<filename-slug>` uses the generated list shell.
 
-**Expected:** New or legacy API-style paths may render through `404.html` while retaining HTTP 404.
+**Action:** Use the generated canonical `/blog/<title-path>/` URL for HTTP 200. Rebuild and deploy for new posts; they cannot appear before the local bundle is published. An old title path is not retained after a rename, but an unchanged filename alias still works. Address-bar replacement and canonical tags do not change the original response status.
 
-**Action:** Rebuild/deploy for current title paths and use those links. Canonicals and address-bar replacement do not change HTTP status. Old title paths are not automatically retained after a rename.
+## Broken deployment assets
 
-## Wrong backend or broken deployment assets
+**Check:** Inspect the workflow logs, Pages settings and hosting path. All assets and the data URL are root-relative. Hosting `dist` under a repository subpath without adjusting URLs can break the blog even when the homepage opens.
 
-**Check:** Inspect `API` in both build discovery and browser code, the workflow logs, Pages settings and hosting base path.
-
-**Expected:** `ALL_API_URL` has no effect. Root-relative assets assume `blog.free-time.me`, not a repository subpath.
-
-**Action:** Change both constants and rebuild, or restore root hosting. Verify DNS/HTTPS separately. Follow [setup and deployment](./getting-started.md); no successful deployment is certified by this review.
+**Action:** Serve the entire `dist` directory at the custom-domain root and verify DNS and HTTPS separately. Follow [setup and deployment](./getting-started.md#getting-started-deploy-with-pages).

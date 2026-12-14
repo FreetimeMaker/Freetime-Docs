@@ -1,6 +1,6 @@
 # Using All API
 
-These examples target the Express/TypeScript backend (API **2.8.4**), reviewed at [`ba49dad`](https://github.com/FreetimeMaker/All-API-Node/tree/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d) on **2026-12-11**. The deployed revision was not verified.
+These examples target the Express/TypeScript backend (API **2.8.4**), reviewed at [`5cb5a5b`](https://github.com/FreetimeMaker/All-API-Node/tree/5cb5a5b812e537f9baef0b558619b38177a50b61) on **2026-12-14**. The deployed revision was not verified.
 
 ## Base URL
 
@@ -10,7 +10,7 @@ Append the documented `/v1` or `/v2` path. The backend also accepts `/api/v1` an
 
 ## Versioning
 
-Use v2 for Luma Store (including Games) and MD-Blog. `GET /v2` returns version information; `GET /v2/health` is a lightweight health check. Replace old discovery URLs `/v1/v1` and `/v2/v2` with `/v1` and `/v2`. The current backend does not mount Sol Arcade, GeoWeather or F-Port APIs. Do not silently rewrite v1 resource paths to v2.
+Use v2 for Luma Store (including Games). The former blog routes are no longer mounted; see [MD-Blog](../md-blog/index.md) for the local Markdown workflow. `GET /v2` returns version information; `GET /v2/health` is a lightweight health check. Replace old discovery URLs `/v1/v1` and `/v2/v2` with `/v1` and `/v2`. The current backend does not mount Sol Arcade, GeoWeather or F-Port APIs. Do not silently rewrite v1 resource paths to v2.
 
 ## Shared request helper
 
@@ -34,7 +34,7 @@ async function api(path, options = {}) {
 }
 ```
 
-The helper is a documentation integration example derived from the [mounted handlers](https://github.com/FreetimeMaker/All-API-Node/blob/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d/src/v2/lumastore/store.ts), not a copied SDK or a live-tested request. It returns `null` for empty/non-JSON bodies and includes the parsed error body when available. Add cancellation/timeouts and runtime response validation appropriate to your application.
+The helper is a documentation integration example derived from the [mounted handlers](https://github.com/FreetimeMaker/All-API-Node/blob/5cb5a5b812e537f9baef0b558619b38177a50b61/src/v2/lumastore/store.ts), not a copied SDK or a live-tested request. It returns `null` for empty/non-JSON bodies and includes the parsed error body when available. Add cancellation/timeouts and runtime response validation appropriate to your application.
 
 ## Authentication
 
@@ -75,18 +75,6 @@ const game = selected?.game ?? null
 ```
 
 Games have a separate response shape and support browser, mobile and desktop platforms. Public reads only show published games. `POST /v2/lumastore/games` creates a game or replaces an owned game's editable fields when `id` is supplied. See the [Games contract](./api-reference.md#api-reference-luma-store-v2-games-catalog-and-publishing) before sending writes.
-
-## MD-Blog example
-
-```js
-const { posts } = await api('/v2/blog/posts')
-const post = posts.length
-    ? await api(`/v2/blog/posts/${encodeURIComponent(posts[0].slug)}`)
-    : null
-const { categories } = await api('/v2/blog/categories')
-```
-
-The posts endpoint can filter categories and returns posts ordered by release timestamp. Post details include the Markdown body.
 
 ## Compatibility
 

@@ -2,7 +2,7 @@
 
 ## Source code and stack
 
-- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d): API **2.8.4**, Express **5**, TypeScript and Node.js **26.x** per the manifest.
+- [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/5cb5a5b812e537f9baef0b558619b38177a50b61): API **2.8.4**, Express **5**, TypeScript and Node.js **26.x** per the manifest.
 - [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436): package **2.2.0**, Next.js **16.4.6** App Router, React **19.3.1**, TypeScript ^7, Tailwind CSS 4, Supabase SSR ^0.12.7 and Supabase JavaScript ^2.120.0.
 
 ## Backend runtime

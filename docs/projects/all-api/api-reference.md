@@ -1,6 +1,6 @@
 # API Reference
 
-**Source reviewed 2026-12-11:** [All-API-Node `ba49dad`](https://github.com/FreetimeMaker/All-API-Node/tree/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d) is API **2.8.4**, built with Express and TypeScript. Paths below use the direct backend form; `/api/v1/...` and `/api/v2/...` are also mounted. This is a source review, not a deployment check.
+**Source reviewed 2026-12-14:** [All-API-Node `5cb5a5b`](https://github.com/FreetimeMaker/All-API-Node/tree/5cb5a5b812e537f9baef0b558619b38177a50b61) is API **2.8.4**, built with Express and TypeScript. Paths below use the direct backend form; `/api/v1/...` and `/api/v2/...` are also mounted. This is a source review, not a deployment check.
 
 ## Entry point and version information
 
@@ -10,7 +10,7 @@ GET /v1        legacy version information (deprecated)
 GET /v2        v2 version information
 ```
 
-The old `/v1/v1` and `/v2/v2` information paths are no longer mapped. Discovery JSON is descriptive, not a routing table: its blog examples omit `/v2`. Use the actual paths below. Static files are served under `/assets`.
+The old `/v1/v1` and `/v2/v2` information paths are no longer mapped. Discovery JSON is descriptive, not a complete routing table. Use the actual paths below. Static files are served under `/assets`.
 
 ## Shared routes
 
@@ -127,19 +127,13 @@ List filters: `id` (UUID), `platform` (`browser`, `mobile`, `desktop`), `categor
 
 Publishing requires a Luma user bearer token and the server's dedicated `LUMASTORE_SUPABASE_SERVICE_ROLE_KEY`. Send `title`, `description`, `instructions`, `category`, `status` (`draft` or `published`), and optionally `platform` (default `browser`), `id`, `play_url`, `download_url`, `cover_url` and `source_url`. Title is limited to 120 Unicode characters; description and instructions to 5,000 each. Updates are full replacements: omitted optional URLs become null. Browser games require `play_url` and cannot have `download_url`; mobile/desktop games cannot have `play_url` and require `download_url` when published. URLs must pass public HTTPS URL validation; the API does not fetch them. The server derives ownership from the session, rejects unknown/read-only fields, and returns 404 for an inaccessible update. Invalid input returns 400, an invalid session 401, and missing publishing configuration 503. These routes do not expose gameplay services such as saves or leaderboards.
 
-## MD-Blog — v2
+## Removed blog routes
 
-```text
-GET /v2/blog/posts
-GET /v2/blog/posts/:slug
-GET /v2/blog/categories
-```
-
-The router reads Markdown from the MD-Blog repository. Lists return `{posts: [...]}` ordered by descending `releaseTimestamp`; `category` accepts comma-separated names and requires all requested categories (case-insensitive). Each summary contains `slug`, `title`, `releaseTimestamp` and `categories`; details add `markdown`. Categories return `{categories: [...]}`. Invalid/missing post slugs return 404; upstream loading failures return 502.
+The backend no longer serves `/v2/blog/posts`, `/v2/blog/posts/:slug`, or `/v2/blog/categories`. The same paths under `/api/v2/blog` are also removed. Source regression tests expect HTTP 404 and no CDN cache header for these requests. [MD-Blog](../md-blog/index.md) now builds from local Markdown.
 
 ## Public response caching
 
-Eligible unauthenticated HTTP 200 JSON responses for blog, app, developer, public ratings/reviews and game GET routes receive `Cache-Control: public, max-age=15` and `Vercel-CDN-Cache-Control: public, s-maxage=60`. For those routes, requests with an Authorization header, errors, responses setting cookies and responses marked private/no-cache/no-store receive `no-store`. These headers do not establish that a CDN is active.
+Eligible unauthenticated HTTP 200 JSON responses for Luma app, developer, public ratings/reviews and game GET routes receive `Cache-Control: public, max-age=15` and `Vercel-CDN-Cache-Control: public, s-maxage=60`. For those routes, requests with an Authorization header, errors, responses setting cookies and responses marked private/no-cache/no-store receive `no-store`. These headers do not establish that a CDN is active.
 
 ## Separate frontend routes
 

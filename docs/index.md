@@ -14,7 +14,7 @@ Setup, integration and troubleshooting guides for Freetime Maker projects. Start
 - **Manage XMRig:** follow the [Linux setup](./projects/xmrigui/getting-started.md) or the [native Windows guide](./projects/xmrigui/windows.md).
 - **Use Freetime Core outside Kotlin:** see the [Windows port](./projects/freetime-core/windows.md) or [JavaScript port](./projects/freetime-core/javascript.md).
 - **Connect a service:** read [Using All API](./projects/all-api/using-the-api.md).
-- **Publish a Markdown blog:** set up [MD-Blog](./projects/md-blog/getting-started.md) with API-backed posts and a bundled local fallback.
+- **Publish a Markdown blog:** set up [MD-Blog](./projects/md-blog/getting-started.md) with bundled local Markdown posts.
 - **Install a JetBrains plugin:** see [Multi AI Chat](./projects/multi-ai-chat/index.md) for setup, compatibility and privacy notes.
 - **Generate a license file offline:** use [License Generator](./projects/license-generator/index.md) through its Python CLI or Linux desktop interface.
 - **Set up a package source:** see [Repositories](./projects/repositories/index.md) for Android, Linux and JVM clients.

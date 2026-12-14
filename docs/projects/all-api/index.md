@@ -11,7 +11,7 @@ All API is the Express backend for shared Freetime Maker services. A separate Ne
 | You want to… | Start here |
 | --- | --- |
 | Run a local backend | [Getting Started](./getting-started.md) — install, configure and check process health |
-| Call a service | [Using the API](./using-the-api.md) — request helper and catalog/blog examples |
+| Call a service | [Using the API](./using-the-api.md) — request helper and catalog examples |
 | Look up a contract | [API Reference](./api-reference.md) — mounted routes, parameters and responses |
 | Authenticate a request | [Authentication](./authentication.md) — user, forge and webhook credentials |
 | Change or diagnose the backend | [Development](./development.md) or [Troubleshooting](./troubleshooting.md) |
@@ -20,8 +20,8 @@ All API is the Express backend for shared Freetime Maker services. A separate Ne
 
 | Component | Source declaration / scope |
 | --- | --- |
-| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d) | API **2.8.4**, Express **5**, TypeScript and Node.js **26.x** |
-| Backend mounts | `/v1` and `/v2`: health, generic Supabase auth and Wallora; v2 additionally provides Luma Store (including Games) and MD-Blog; `/api/v1` and `/api/v2` are compatibility aliases |
+| [All-API-Node](https://github.com/FreetimeMaker/All-API-Node/tree/5cb5a5b812e537f9baef0b558619b38177a50b61) | API **2.8.4**, Express **5**, TypeScript and Node.js **26.x** |
+| Backend mounts | `/v1` and `/v2`: health, generic Supabase auth and Wallora; v2 additionally provides Luma Store (including Games); `/api/v1` and `/api/v2` are compatibility aliases |
 | [All-API-FrontEnd](https://github.com/FreetimeMaker/All-API-FrontEnd/tree/81d030be5a3715b4e1ec53b78f898072c1fe9436) | Package **2.2.0**, Next.js **16.4.6**, React **19.3.1**; see [frontend setup](./getting-started.md#getting-started-optional-accountdashboard-frontend) |
 | Luma distribution | Android, Windows and Linux catalog rows; tracked releases remain APK-only |
 
@@ -36,6 +36,8 @@ The Android client uses `https://api.free-time.me/v2/lumastore`; the standalone 
 :::
 
 ## Source review
+
+**Local source delta, 2026-12-14.** Clean [All-API-Node `5cb5a5b`](https://github.com/FreetimeMaker/All-API-Node/tree/5cb5a5b812e537f9baef0b558619b38177a50b61) removes the MD-Blog router, discovery entries and blog cache matching; it updates Helmet to `^9.0.0` and Lefthook to `^2.3.3`. API 2.8.4 and Node.js 26.x remain unchanged. The frontend revision is unchanged. No live routes or backend tests were run.
 
 **Local source delta, 2026-12-11.** Clean `All-API-Node` HEAD [`ba49dad`](https://github.com/FreetimeMaker/All-API-Node/tree/ba49dad1e4627dd6ce8ed2e8a206bc328e487a7d) updates Helmet to `^8.3.1` and the development dependency Lefthook to `^2.3.2`. The other change since `42671ec` is a regression-test update for Luma release assets and desktop catalog rows; no route implementation changed. API **2.8.4** and Node.js **26.x** remain source declarations. The frontend was not re-reviewed. No fetches, app runs, builds, tests, live requests or secret inspection were performed; the deployed backend revision was not verified.
 

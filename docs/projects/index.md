@@ -11,7 +11,7 @@ Choose a project for its setup guide, technical details and source code. For too
 | [License Generator](./license-generator/index.md) | Offline license-file generation with a Python CLI and PyQt6 GUI | [Quickstart](./license-generator/getting-started.md) | [Tool](https://github.com/FreetimeMaker/License-Generator) |
 | [Luma Store](./luma-store/index.md) | Multi-platform app discovery, Android publishing and developer tools | [Quickstart](./luma-store/getting-started.md) | [Android](https://github.com/FreetimeMaker/Luma-Store-Android), [Website](https://github.com/FreetimeMaker/Luma-Store-Website) |
 | [SuperSMP Companion](./supersmp-companion/index.md) | Unofficial Android companion | [Android](./supersmp-companion/getting-started.md) | [App](https://github.com/FreetimeMaker/SuperSMP-Companion-App) |
-| [MD-Blog](./md-blog/index.md) | Static Markdown blog with an All API backend and bundled fallback | [Quickstart](./md-blog/getting-started.md) | [Blog](https://github.com/FreetimeMaker/MD-Blog) |
+| [MD-Blog](./md-blog/index.md) | Static Markdown blog built from local Markdown | [Quickstart](./md-blog/getting-started.md) | [Blog](https://github.com/FreetimeMaker/MD-Blog) |
 | [Multi AI Chat](./multi-ai-chat/index.md) | Multi-provider chat plugin for JetBrains IDEs | [Quickstart](./multi-ai-chat/getting-started.md) | [Plugin](https://github.com/FreetimeMaker/Multi-AI-Chat) |
 | [XMRiGUI](./xmrigui/index.md) | Desktop frontend for XMRig | [Linux](./xmrigui/getting-started.md), [Windows](./xmrigui/windows.md) | [Linux app](https://github.com/FreetimeMaker/XMRiGUI-Linux) |
 
@@ -20,7 +20,7 @@ Looking for package sources? See [Repositories](./repositories/index.md) for cli
 ## Integration paths
 
 - [Build a Luma client](./luma-store/custom-clients.md) against the [All API catalog](./all-api/api-reference.md), or [submit an Android app](./luma-store/submissions.md).
-- [Configure MD-Blog](./md-blog/getting-started.md) with API-backed content and a bundled Markdown fallback.
+- [Configure MD-Blog](./md-blog/getting-started.md) with local Markdown content.
 - [Use Freetime Core in an app](./freetime-core/modules.md). Existing apps can pin different library versions; check their project guides before upgrading.
 
 ::: callout info "Source versus release"
